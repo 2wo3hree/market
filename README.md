@@ -34,6 +34,13 @@ git clone ssh://git@studentgit.kata.academy/o.mukhamadullina/market_system_2.git
 ```
 
 ### Запустить сервисы:
+
+Создать сеть:
+```bash
+sudo docker network create market_network
+```
+
+Поочередно запустить контейнеры:
 ```bash
 cd <service name>
 docker compose up
