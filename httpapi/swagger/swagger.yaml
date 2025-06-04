@@ -1,0 +1,272 @@
+definitions:
+  dto.Category:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      is_archive:
+        type: boolean
+      name:
+        type: string
+      parent_id:
+        type: integer
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  dto.CategoryRequest:
+    properties:
+      description:
+        type: string
+      is_archive:
+        type: string
+      name:
+        type: string
+      parent_id:
+        type: integer
+    type: object
+  dto.CategoryResponse:
+    properties:
+      details:
+        $ref: '#/definitions/httptools.Details'
+      item:
+        $ref: '#/definitions/dto.Category'
+    type: object
+  dto.SearchCategoriesRequest:
+    properties:
+      description:
+        type: string
+      is_archive:
+        type: string
+      limit:
+        type: integer
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      parent_id:
+        type: integer
+    type: object
+  httptools.Details:
+    properties:
+      total:
+        type: integer
+    type: object
+  httptools.Response:
+    properties:
+      message:
+        type: string
+    type: object
+  httptools.SuccessResponse:
+    properties:
+      success:
+        type: boolean
+    type: object
+info:
+  contact: {}
+paths:
+  /v1/catalog/category:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание новой категории / подкатегории товара
+      operationId: catalog-category-create
+      parameters:
+      - description: category info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.CategoryResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание новую категорию / подкатегорию товара
+      tags:
+      - Category
+  /v1/catalog/category/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении категории / подкатегории
+        товара
+      operationId: catalog-category-delete
+      parameters:
+      - description: category id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении категории / подкатегории товара
+      tags:
+      - Category
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта категории / подкатегории товара по
+        идентификатору
+      operationId: catalog-category-item
+      parameters:
+      - description: category id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.CategoryResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает категорию / подкатегорию товара по идентификатору
+      tags:
+      - Category
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление категории / подкатегории товара
+      operationId: catalog-category-update
+      parameters:
+      - description: permission id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: repository info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.CategoryResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляение категории / подкатегории товара
+      tags:
+      - Category
+  /v1/catalog/category/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск  категорий / подкатегорий товаров
+      operationId: catalog-category-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SearchCategoriesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            items:
+              $ref: '#/definitions/dto.Category'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список  категорий / подкатегорий товаров
+      tags:
+      - Category
+  /v1/catalog/ping/:
+    get:
+      consumes:
+      - application/json
+      description: запрос ping ответ catalog сервера о работоспособности
+      operationId: health-catalog-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: возвращает bool ответ catalog сервера о работоспособности
+      tags:
+      - Health
+swagger: "2.0"

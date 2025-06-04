@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+
+  http-api:
+    container_name: http-api
+    build:
+      context: ../
+      dockerfile: ./httpapi/Dockerfile
+    volumes:
+      - /home/olga/dop/market_system/tools:/dis/tools
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
+    networks:
+      - market_network
+
+networks:
+  market_network:
+    external: true
