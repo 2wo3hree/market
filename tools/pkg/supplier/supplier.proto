@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+option go_package ="github.com/market/tools/catalog/catalog.proto";
+
+package catalog;
+
+service CatalogCategoryGrpc {
+  rpc SearchGrpc(CategorySearchRequest) returns (CategorySearchResponse) {}
+  rpc ItemGrpc(CategoryItemRequest) returns (CategoryResponse) {}
+  rpc CreateGrpc(CategoryCreateRequest) returns (CategoryResponse) {}
+  rpc UpdateGrpc(CategoryUpdateRequest) returns (CategoryResponse) {}
+  rpc DeleteGrpc(CategoryDeleteRequest) returns (CategoryDeleteResponse){}
+}
+
+message CategorySearchRequest {
+  string name = 1;
+  string description = 2;
+  int64 parentId = 3;
+  string isArchive = 4;
+  string orderBy = 5;
+  int64 limit = 6;
+  int64 offset = 7;
+}
+
+message CategorySearchResponse{
+  repeated CategoryResponse data = 1;
+}
+
+message CategoryResponse{
+  int64 id = 1;
+  string name = 2;
+  int64 parentId = 3;
+  string description = 4;
+  bool isArchive = 5;
+  string createdAt = 6;
+  int64 createdBy = 7;
+  string updatedAt = 8;
+  int64 updatedBy = 9;
+}
+
+message CategoryItemRequest {
+  int64 id = 1;
+}
+
+message CategoryCreateRequest{
+  string name = 1;
+  int64 parentId = 2;
+  string description = 3;
+  int64 createdBy = 4;
+}
+
+message CategoryUpdateRequest{
+  int64 id = 1;
+  string name = 2;
+  int64 parentId = 3;
+  string description = 4;
+  bool isArchive = 5;
+  int64 updatedBy = 6;
+}
+
+message CategoryDeleteRequest{
+  int64 id = 1;
+  int64 deletedBy = 2;
+}
+
+message CategoryDeleteResponse{
+  string time = 1;
+}
+
+service CatalogHealthGrpc {
+  rpc PingGrpc(PingRequest) returns (PingResponse) {}
+}
+
+message PingRequest {}
+
+message PingResponse{
+  bool data = 1;
+}
