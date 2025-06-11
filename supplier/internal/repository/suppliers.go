@@ -30,7 +30,7 @@ func NewSupplierRepository(db *pgxpool.Pool, logger *zap.Logger) SuppliersReposi
 	}
 }
 
-// TODO: REALISE THE SEARCH BY ADDRESS, DESCRIPTION, (maybe phones, LON & LAT)
+// TODO: REALISE THE SEARCH BY ADDRESS, DESCRIPTION, (maybe add phones, LON & LAT)
 func (br *supplierRepository) Search(ctx context.Context, filter *models.SuppliersFilter) ([]*models.Supplier, error) {
 	
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
@@ -94,6 +94,7 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
 	defer rows.Close()
 
 	result := make([]*models.Supplier, 0)
+	
 	for rows.Next() {
 		item := &models.Supplier{}
 		if err = rows.Scan(
@@ -115,36 +116,59 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
 	return result, nil
 }
 
-// Item - возвращает категорию по идентификатору
+// Item returns  supplier by Id
 func (br *supplierRepository) Item(ctx context.Context, id int64) (*models.Supplier, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
-	var item models.Category
+	var item models.Supplier
 
-	query := `SELECT id, name, parent_id, description, is_archive, created_at, created_by, updated_at, updated_by 
+	query := `SELECT id, name, address, status, description, created_at, created_by, updated_at, updated_by 
 			FROM categories WHERE id=$1 AND deleted_at IS NULL`
-	if err := br.GetDb(ctxDb).QueryRow(ctxDb, query, id).Scan(&item.Id, &item.Name, &item.ParentId, &item.Description,
-		&item.IsArchive, &item.CreatedAt, &item.CreatedBy, &item.UpdatedAt, &item.UpdatedBy); err != nil {
+	
+	if err := br.GetDb(ctxDb).QueryRow(ctxDb, query, id).Scan(
+		&item.Id, 
+		&item.Name, 
+		&item.Address, 
+		&item.Status, 
+		&item.Description,
+		&item.CreatedAt, 
+		&item.CreatedBy, 
+		&item.UpdatedAt, 
+		&item.UpdatedBy,
+	); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
 		}
+
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
+
 	br.logger.Info("Db", zap.Any("item", item))
 
 	return &item, nil
 }
 
-// Create создает новую категорию товара
+// Create new supplier
 func (br *supplierRepository) Create(ctx context.Context, item *models.Supplier) (*models.Supplier, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
-	query := `INSERT INTO categories(name, parent_id, description, is_archive, created_by) 
+	query := `INSERT INTO categories(name, address, status, description, created_by) 
 		VALUES($1, $2, $3, $4, $5) RETURNING id, created_at`
-	if err := br.GetDb(ctxDb).QueryRow(ctxDb, query, item.Name, item.ParentId, item.Description, false, item.CreatedBy).
-		Scan(&item.Id, &item.CreatedAt); err != nil {
+
+	if err := br.GetDb(ctxDb).QueryRow(
+		ctxDb, 
+		query, 
+		item.Name, 
+		item.Address, 
+		item.Status,
+		item.Description, 
+		item.CreatedBy,
+		).Scan(
+			&item.Id, 
+			&item.CreatedAt,
+		); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
@@ -156,18 +180,29 @@ func (br *supplierRepository) Update(ctx context.Context, item *models.Supplier)
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
-	query := `UPDATE suppliers SET name=$1, parent_id=$2, description=$3, is_archive=$4,
+	query := `UPDATE suppliers SET name=$1, address=$2, status=$3, description=$4,
 		updated_by=$5, updated_at=CURRENT_TIMESTAMP WHERE id=$6 AND deleted_at IS NULL 
 		RETURNING updated_at, created_at, created_by`
-	if err := br.GetDb(ctxDb).QueryRow(ctxDb, query, item.Name, item.Description, 
-		item.UpdatedBy, item.Id).Scan(&item.UpdatedAt, &item.CreatedAt, &item.CreatedBy); err != nil {
+	
+	if err := br.GetDb(ctxDb).QueryRow(
+	ctxDb, 
+	query, 
+	item.Name, 
+	item.Description, 
+	item.UpdatedBy, 
+	item.Id,
+	).Scan(
+		&item.UpdatedAt, 
+		&item.CreatedAt, 
+		&item.CreatedBy,
+	); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
 	return item, nil
 }
 
-// Soft delete the supplier
+// Soft delete the supplier by Id
 func (br *supplierRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -176,6 +211,7 @@ func (br *supplierRepository) Delete(ctx context.Context, deletedBy, id int64) (
 
 	query := `UPDATE suppliers SET deleted_at=CURRENT_TIMESTAMP, deleted_by=$1 
 		WHERE id=$2 AND deleted_at IS NULL RETURNING deleted_at`
+
 	if err := br.GetDb(ctxDb).QueryRow(ctxDb, query, deletedBy, id).Scan(&deletedAt); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
