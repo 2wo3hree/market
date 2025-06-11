@@ -1,0 +1,22 @@
+package repository
+
+import (
+	"context"
+	"time"
+
+	"github.com/market/tools/pkg/dbtools"
+
+	"supplier/internal/models"
+)
+
+const DefaultRepositoryTimeout = 2 * time.Second
+
+// SuppliersRepository interface for suppliers
+type SuppliersRepository interface {
+	dbtools.TxRepository
+	Search(ctx context.Context, filter *models.SuppliersFilter) ([]*models.Supplier, error)
+	Item(ctx context.Context, id int64) (*models.Supplier, error)
+	Create(ctx context.Context, item *models.Supplier) (*models.Supplier, error)
+	Update(ctx context.Context, item *models.Supplier) (*models.Supplier, error)
+	Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error)
+}
