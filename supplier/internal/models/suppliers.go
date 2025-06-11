@@ -11,14 +11,12 @@ type Suppliers []*Supplier
 type Supplier struct {
 	Id          int64         `json:"id"`
 	Name        string        `json:"name"`
-	
 	Address     string        `json:"address"`
 	PhoneOne 	int			  `json:"phone1"`
 	PhoneTwo 	int			  `json:"phone2"`
 	Lat 		string 		  `json:"lat"`
 	Lon 		string 		  `json:"lon"`
 	Status 		int 		  `json:"status"`
-	
 	Description string        `json:"description"`
 	CreatedAt   time.Time     `json:"created_at"`
 	CreatedBy   int           `json:"created_by"`
