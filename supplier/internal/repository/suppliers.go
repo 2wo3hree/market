@@ -68,7 +68,11 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
 	selectQuery := sqPsql.Select(
 		"id", 
 		"name", 
-		"address", 
+		"address",
+		"phone1",
+		"phone2",
+		"lat",
+		"lon", 
 		"status", 
 		"description", 
 		"created_at",
@@ -116,7 +120,7 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
 	return result, nil
 }
 
-// Item returns  supplier by Id
+// Item returns supplier by Id
 func (br *supplierRepository) Item(ctx context.Context, id int64) (*models.Supplier, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -124,7 +128,7 @@ func (br *supplierRepository) Item(ctx context.Context, id int64) (*models.Suppl
 	var item models.Supplier
 
 	query := `SELECT id, name, address, status, description, created_at, created_by, updated_at, updated_by 
-			FROM categories WHERE id=$1 AND deleted_at IS NULL`
+			FROM suppliers WHERE id=$1 AND deleted_at IS NULL`
 	
 	if err := br.GetDb(ctxDb).QueryRow(ctxDb, query, id).Scan(
 		&item.Id, 
@@ -154,7 +158,7 @@ func (br *supplierRepository) Create(ctx context.Context, item *models.Supplier)
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
-	query := `INSERT INTO categories(name, address, status, description, created_by) 
+	query := `INSERT INTO suppliers(name, address, status, description, created_by) 
 		VALUES($1, $2, $3, $4, $5) RETURNING id, created_at`
 
 	if err := br.GetDb(ctxDb).QueryRow(
