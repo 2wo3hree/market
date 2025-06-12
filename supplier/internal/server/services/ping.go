@@ -7,7 +7,7 @@ import (
 
 	errors "github.com/market/tools/pkg/helpers"
 
-	"catalog/internal/models"
+	"supplier/internal/models"
 )
 
 type HealthService struct {

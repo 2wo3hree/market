@@ -20,14 +20,14 @@ type SupplierService struct {
 	logger *zap.Logger
 }
 
-func NewCategoryService(repo repository.CategoryRepository, logger *zap.Logger) CategoryServices {
-	return &CategoryService{
+func NewCategoryService(repo repository.SuppliersRepository, logger *zap.Logger) SuppliersServices {
+	return &SuppliersService{
 		repo:   repo,
 		logger: logger,
 	}
 }
 
-func (c *CategoryService) Search(in *models.CategorySearchIn, out *models.CategorySearchOut) error {
+func (c *SuppliersService) Search(in *models.SuppliersSearchIn, out *models.SuppliersSearchOut) error {
 	info := "rpc catalog service category search items"
 
 	if in == nil || in.Name == "" || in.Timeout == 0 {
@@ -39,7 +39,7 @@ func (c *CategoryService) Search(in *models.CategorySearchIn, out *models.Catego
 	realCtx, cancel := context.WithTimeout(ctx, in.Timeout-DiffTimeout)
 	defer cancel()
 
-	ch := make(chan *[]*models.Category)
+	ch := make(chan *[]*models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {

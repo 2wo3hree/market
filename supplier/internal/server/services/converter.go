@@ -21,36 +21,37 @@ func toCategoryFilter(request *pb.CategorySearchRequest) *models.SuppliersFilter
 			Offset: request.GetOffset(),
 		},
 		Name:        request.GetName(),
+		Address:     request.GetParentId(),
+		Status:   	 models.StatusOneActive,
 		Description: request.GetDescription(),
-		ParentId:    request.GetParentId(),
-		IsArchive:   isArchive,
 		OrderBy:     request.GetOrderBy(),
 	}
 }
 
-func toCategoryCreateIn(request *pb.CategoryCreateRequest) *models.Category {
-	return &models.Category{
+func toCategoryCreateIn(request *pb.CategoryCreateRequest) *models.Suppliers {
+	return &models.Suppliers{
 		Name:        request.GetName(),
-		ParentId:    request.GetParentId(),
+		Address:     request.GetParentId(),
+		Status:   	 models.StatusOneActive,
 		Description: request.GetDescription(),
 		CreatedBy:   int(request.GetCreatedBy()),
 	}
 }
 
-func toCategoryUpdateIn(request *pb.CategoryUpdateRequest) *models.Category {
-	return &models.Category{
+func toCategoryUpdateIn(request *pb.CategoryUpdateRequest) *models.Suppliers {
+	return &models.Suppliers{
 		Id:          request.GetId(),
 		Name:        request.GetName(),
-		ParentId:    request.GetParentId(),
+		Address:     request.GetParentId(),
+		Status:   	 models.StatusOneActive,
 		Description: request.GetDescription(),
-		IsArchive:   request.GetIsArchive(),
 		UpdatedBy:   dbtools.ToSqlNullInt64(request.GetUpdatedBy()),
 	}
 }
 
 // ====================================================================================================================
 
-func convertToSearchResponse(result *[]*models.Category) *pb.CategorySearchResponse {
+func convertToSearchResponse(result *[]*models.Suppliers) *pb.SupplierSearchResponse {
 	data := make([]*pb.CategoryResponse, len(*result))
 	for i, val := range *result {
 

@@ -24,17 +24,17 @@ type Server interface {
 }
 
 // SetServer установка rpc сервера и регистрация сервисов
-func SetServer(repo repository.CategoryRepository, cfg configcore.ServerConfig, logger *zap.Logger) (Server, error) {
+func SetServer(repo repository.SuppliersRepository, cfg configcore.ServerConfig, logger *zap.Logger) (Server, error) {
 
 	if cfg.ServerType == "grpc" {
 		srvRPC := grpc.NewServer() //дефолтный gRPC-сервер
 
-		categorySrv := services.NewCategoryServerGrpc(repo, logger) //сервисы для gRPC-сервера
+		supplierSrv := services.NewCategoryServerGrpc(repo, logger) //сервисы для gRPC-сервера
 		healthSrv := services.NewHealthServiceGrpc(logger)
 
 		//регистрация каждого сервиса в сервере в прото-файле
-		pb.RegisterCatalogCategoryGrpcServer(srvRPC, categorySrv)
-		pb.RegisterCatalogHealthGrpcServer(srvRPC, healthSrv)
+		pb.RegisterSupplierCategoryGrpcServer(srvRPC, supplierSrv)
+		pb.RegisterSupplierHealthGrpcServer(srvRPC, healthSrv)
 
 		//встраивание зарегистрированного сервера в структуру приложения
 		serverGRPC := rpctools.NewServerGRPC(srvRPC, logger)
@@ -45,12 +45,12 @@ func SetServer(repo repository.CategoryRepository, cfg configcore.ServerConfig, 
 		return serverGRPC, nil
 
 	} else {
-		categoryService := services.NewCategoryService(repo, logger) //сервисы для RPC-сервера
+		supplierService := services.NewSupplierService(repo, logger) //сервисы для RPC-сервера
 		healthService := services.NewHealthService(logger)
 		srv := rpc.NewServer() //дефолтный RPC-сервер (rpc и json-rpc)
 
 		//регистрация каждого сервиса в сервере
-		err := srv.Register(categoryService)
+		err := srv.Register(supplierService)
 		if err != nil {
 			logger.Fatal("error register catalog category rpc server methods", zap.Error(err))
 			return nil, err
