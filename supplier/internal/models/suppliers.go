@@ -5,6 +5,14 @@ import (
 	"time"
 )
 
+type SupplierStatus int
+
+const (
+	StatusOneActive SupplierStatus = iota + 1
+	StatusTwoBlocked
+	StatusThreePending
+)
+
 // Suppliers keeps info about suppliers
 type Suppliers []*Supplier
 
@@ -16,7 +24,7 @@ type Supplier struct {
 	PhoneTwo 	int			  `json:"phone2"`
 	Lat 		string 		  `json:"lat"`
 	Lon 		string 		  `json:"lon"`
-	Status 		int 		  `json:"status"`
+	Status 		SupplierStatus`json:"status"`
 	Description string        `json:"description"`
 	CreatedAt   time.Time     `json:"created_at"`
 	CreatedBy   int           `json:"created_by"`
