@@ -4,12 +4,15 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
+	fiberSwagger "github.com/swaggo/fiber-swagger"
+
+	_ "httpapi/swagger"
+
 	"github.com/market/tools/pkg/httptools"
 
 	"httpapi/internal/config"
 	"httpapi/internal/server/handlers"
 	"httpapi/internal/server/middleware"
-	_ "httpapi/swagger"
 )
 
 // NewHttpServer конструктор сущности для запуска
@@ -43,4 +46,22 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 	// верси Catalog API v1
 	catalogRouterV1 := router.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
+}
+
+// AddAuthApiRoutes добавляет роуты к внутреннему серверу auth
+func AddAuthApiRoutes(app *fiber.App, response *httptools.Responder, authHandlers *handlers.AuthHandlers,
+	healthHandlers *handlers.HealthHandlers, logger *zap.Logger) {
+
+	// общий роутер для сервера
+	//router := app.Use(recover.New())
+	router := app.Use(middleware.Logging(logger))
+
+	// верси Auth API v1
+	authRouterV1 := router.Group("/v1/auth/")
+	addAuthRoutesV1(authRouterV1, *response, authHandlers, healthHandlers)
+}
+
+func AddSwaggerRoute(app *fiber.App, logger *zap.Logger) {
+	router := app.Use(middleware.Logging(logger))
+	router.Get("/swagger/*", fiberSwagger.WrapHandler)
 }
