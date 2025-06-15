@@ -4,18 +4,13 @@ import (
 	"github.com/market/tools/pkg/helpers"
 )
 
-// Suppliers filter for choosing suppliers via location (lat, lon)
+// Suppliers filter for choosing suppliers via geolocation (lat, lon)
 type SuppliersFilter struct {
-	helpers.Pagination
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	Address     string `json:"address"`
-	Status      int    `json:"status"`
-	PhoneOne 	int	   `json:"phone1"`
-	PhoneTwo 	int	   `json:"phone2"`
-	Lat 		string `json:"lat"`
-	Lon 		string `json:"lon"`
-	OrderBy     string `json:"order_by"`
+    helpers.Pagination
+    Name        string `json:"name"`
+    Address     string `json:"address"`
+    Status      SupplierStatus `json:"status"`
+    NearLat     string `json:"near_lat"`
+    NearLon     string `json:"near_lon"`
+    Radius      int    `json:"radius"`
 }
-
-// TODO: Check this SuppliersFilter for YAGNI (do we need it?)
