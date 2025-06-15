@@ -13,7 +13,7 @@ services:
     env_file:
       - .env
     ports:
-      - "${CATALOG_DB_PORT}:${DB_PORT}"
+      - "${SUPPLIER_DB_PORT}:${DB_PORT}"
     volumes:
       - "./data/postgres:/var/lib/postgresql/data:rw"
     healthcheck:
@@ -40,7 +40,7 @@ services:
     networks:
       - market_network
 
-  catalog:
+  supplier:
     container_name: supplier
     build:
       context: ../

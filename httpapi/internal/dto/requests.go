@@ -76,3 +76,75 @@ func (r *SearchCategoriesRequest) ToModel() *models.CategorySearchIn {
 		Offset:      r.Offset,
 	}
 }
+
+// SuppliersRequest запрос на создание / редактирование supplier или suppliers
+type SuppliersRequest struct {
+	Name        string        `json:"name"`
+	Address     string        `json:"address"`
+	PhoneOne 	int			  `json:"phone1"`
+	PhoneTwo 	int			  `json:"phone2"`
+	Lat 		string 		  `json:"lat"`
+	Lon 		string 		  `json:"lon"`
+	Status 		SupplierStatus`json:"status"`
+	Description string        `json:"description"`
+}
+
+// ToModelSupplier преобразование структуры запроса в модель
+func (r *SuppliersRequest) ToModelSupplier() *models.SuppliersCreateIn {
+	return &models.SuppliersCreateIn{
+		Name:        r.Name,
+		Address:     r.Address,
+		Description: r.Description,
+	}
+}
+
+func (r *SuppliersRequest) ConvertSuppliersForUpdate(data *models.SuppliersOut, updatedBy int) *models.SuppliersUpdateIn {
+	item := &models.SuppliersUpdateIn{
+		Id:          data.Id,
+		Name:        data.Name,
+		Address: 	 data.Address,
+		Status: 	 data.Status,
+		Description: data.Description,
+		UpdatedBy:   updatedBy,
+	}
+
+	if r.Name != "" {
+		item.Name = r.Name
+	}
+
+	if r.Address > "" {
+		item.Address = r.Address
+	}
+
+	if r.Description != "" {
+		item.Description = r.Description
+	}
+
+	return item
+}
+
+// SearchSuppliersRequest запрос на получение списка suppliers
+type SearchSuppliersRequest struct {
+	Name        string        `json:"name"`
+	Address     string        `json:"address"`
+	PhoneOne 	int			  `json:"phone1"`
+	PhoneTwo 	int			  `json:"phone2"`
+	Lat 		string 		  `json:"lat"`
+	Lon 		string 		  `json:"lon"`
+	Status 		SupplierStatus`json:"status"`
+	Description string        `json:"description"`
+}
+
+// ToModelSupplier преобразование в модель сервиса для поиска списка suppliers
+func (r *SearchSuppliersRequest) ToModelSupplier() *models.SupplierSearchIn {
+	return &models.SuppliersSearchIn{
+		Name:     	 r.Name,
+		Address:  	 r.Address,
+		PhoneOne: 	 r.PhoneOne,
+		PhoneTwo: 	 r.PhoneTwo,
+		Lat: 	  	 r.Lat,
+		Lon: 	  	 r.Lon,
+		Status:   	 r.Status,
+		Description: r.Description,
+	}
+}

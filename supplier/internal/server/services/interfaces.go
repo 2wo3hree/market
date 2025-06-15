@@ -9,13 +9,13 @@ import (
 const DefaultServiceTimeout = 3 * time.Second
 const DiffTimeout = 500 * time.Microsecond
 
-// CategoryServices интерфейс сервиса для работы с каталогом продукции
-type CategoryServices interface {
-	Search(in *models.CategorySearchIn, out *models.CategorySearchOut) error
-	Item(in *models.CategoryItemIn, out *models.CategoryOut) error
-	Create(in *models.CategoryCreateIn, out *models.CategoryOut) error
-	Update(in *models.CategoryUpdateIn, out *models.CategoryOut) error
-	Delete(in *models.CategoryDeleteIn, out *models.CategoryDeleteOut) error
+// SuppliersServices интерфейс сервиса для работы с Suppliers
+type SuppliersServices interface {
+	Search(in *models.SuppliersSearchIn, out *models.SuppliersSearchOut) error
+	Item(in *models.SuppliersItemIn, out *models.SuppliersOut) error
+	Create(in *models.SuppliersCreateIn, out *models.SuppliersOut) error
+	Update(in *models.SuppliersUpdateIn, out *models.SuppliersOut) error
+	Delete(in *models.SuppliersDeleteIn, out *models.SuppliersDeleteOut) error
 }
 
 // HealthServices интерфейс проверки работоспособности сервера

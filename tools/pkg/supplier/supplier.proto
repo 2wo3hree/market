@@ -1,55 +1,55 @@
 syntax = "proto3";
 
-option go_package ="github.com/market/tools/catalog/catalog.proto";
+option go_package ="github.com/market/tools/supplier/supplier.proto";
 
-package catalog;
+package supplier;
 
-service CatalogCategoryGrpc {
-  rpc SearchGrpc(CategorySearchRequest) returns (CategorySearchResponse) {}
-  rpc ItemGrpc(CategoryItemRequest) returns (CategoryResponse) {}
-  rpc CreateGrpc(CategoryCreateRequest) returns (CategoryResponse) {}
-  rpc UpdateGrpc(CategoryUpdateRequest) returns (CategoryResponse) {}
-  rpc DeleteGrpc(CategoryDeleteRequest) returns (CategoryDeleteResponse){}
+service SupplierAddressGrpc {
+  rpc SearchGrpc(AddressSearchRequest) returns (AddressSearchResponse) {}
+  rpc ItemGrpc(AddressItemRequest) returns (AddressResponse) {}
+  rpc CreateGrpc(AddressCreateRequest) returns (AddressResponse) {}
+  rpc UpdateGrpc(AddressUpdateRequest) returns (AddressResponse) {}
+  rpc DeleteGrpc(AddressDeleteRequest) returns (AddressDeleteResponse){}
 }
 
-message CategorySearchRequest {
+message AddressSearchRequest {
   string name = 1;
   string description = 2;
-  int64 parentId = 3;
-  string isArchive = 4;
+  int lat = 54;
+  int lon = 45;
   string orderBy = 5;
   int64 limit = 6;
   int64 offset = 7;
 }
 
-message CategorySearchResponse{
-  repeated CategoryResponse data = 1;
+message AddressSearchResponse{
+  repeated AddressResponse data = 1;
 }
 
-message CategoryResponse{
+message AddressResponse{
   int64 id = 1;
   string name = 2;
-  int64 parentId = 3;
   string description = 4;
-  bool isArchive = 5;
+  int lat = 54;
+  int lon = 45;
   string createdAt = 6;
   int64 createdBy = 7;
   string updatedAt = 8;
   int64 updatedBy = 9;
 }
 
-message CategoryItemRequest {
+message AddressItemRequest {
   int64 id = 1;
 }
 
-message CategoryCreateRequest{
+message AddressCreateRequest{
   string name = 1;
   int64 parentId = 2;
   string description = 3;
   int64 createdBy = 4;
 }
 
-message CategoryUpdateRequest{
+message AddressUpdateRequest{
   int64 id = 1;
   string name = 2;
   int64 parentId = 3;
@@ -58,16 +58,16 @@ message CategoryUpdateRequest{
   int64 updatedBy = 6;
 }
 
-message CategoryDeleteRequest{
+message AddressDeleteRequest{
   int64 id = 1;
   int64 deletedBy = 2;
 }
 
-message CategoryDeleteResponse{
+message AddressDeleteResponse{
   string time = 1;
 }
 
-service CatalogHealthGrpc {
+service AddressHealthGrpc {
   rpc PingGrpc(PingRequest) returns (PingResponse) {}
 }
 

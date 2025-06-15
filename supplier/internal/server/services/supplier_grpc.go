@@ -8,30 +8,30 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
-	pb "github.com/market/tools/pkg/catalog/grpc/gen"
+	pb "github.com/market/tools/pkg/supplier/grpc/gen"
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
 
-	"catalog/internal/models"
-	"catalog/internal/repository"
+	"supplier/internal/models"
+	"supplier/internal/repository"
 )
 
-type CategoryServiceGrpc struct {
-	pb.UnimplementedCatalogCategoryGrpcServer
-	repo   repository.CategoryRepository
+type SuppliersServiceGrpc struct {
+	pb.UnimplementedSupplierSuppliersGrpcServer
+	repo   repository.SuppliersRepository
 	logger *zap.Logger
 }
 
-func NewCategoryServerGrpc(repo repository.CategoryRepository, logger *zap.Logger) *CategoryServiceGrpc {
-	return &CategoryServiceGrpc{
-		UnimplementedCatalogCategoryGrpcServer: pb.UnimplementedCatalogCategoryGrpcServer{},
+func NewSuppliersServerGrpc(repo repository.SuppliersRepository, logger *zap.Logger) *SuppliersServiceGrpc {
+	return &SuppliersServiceGrpc{
+		UnimplementedSupplierSuppliersGrpcServer: pb.UnimplementedSupplierSuppliersGrpcServer{},
 		repo:                                   repo,
 		logger:                                 logger,
 	}
 }
 
-func (g *CategoryServiceGrpc) SearchGrpc(ctx context.Context, request *pb.CategorySearchRequest) (*pb.CategorySearchResponse, error) {
-	info := "grpc catalog service category search items"
+func (g *SuppliersServiceGrpc) SearchGrpc(ctx context.Context, request *pb.SuppliersSearchRequest) (*pb.SuppliersSearchResponse, error) {
+	info := "grpc supplier service suppliers search items"
 
 	if request == nil {
 		g.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
@@ -41,14 +41,14 @@ func (g *CategoryServiceGrpc) SearchGrpc(ctx context.Context, request *pb.Catego
 	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
 	defer cancel()
 
-	ch := make(chan *[]*models.Category)
+	ch := make(chan *[]*models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
 		defer close(ch)
 		defer close(chErr)
 
-		result, err := g.repo.Search(ctxRepo, toCategoryFilter(request))
+		result, err := g.repo.Search(ctxRepo, toSuppliersFilter(request))
 		if err != nil {
 			chErr <- err
 			return
@@ -58,12 +58,12 @@ func (g *CategoryServiceGrpc) SearchGrpc(ctx context.Context, request *pb.Catego
 		return
 	}()
 
-	items, err := httptools.SelectChannels[[]*models.Category](ctx, ch, chErr, info, request, g.logger)
+	items, err := httptools.SelectChannels[[]*models.Suppliers](ctx, ch, chErr, info, request, g.logger)
 	return convertToSearchResponse(items), err
 }
 
-func (g *CategoryServiceGrpc) ItemGrpc(ctx context.Context, request *pb.CategoryItemRequest) (*pb.CategoryResponse, error) {
-	info := "grpc catalog service category get item"
+func (g *SuppliersServiceGrpc) ItemGrpc(ctx context.Context, request *pb.SuppliersItemRequest) (*pb.SuppliersResponse, error) {
+	info := "grpc supplier service suppliers get item"
 
 	if request == nil {
 		g.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
@@ -73,7 +73,7 @@ func (g *CategoryServiceGrpc) ItemGrpc(ctx context.Context, request *pb.Category
 	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
 	defer cancel()
 
-	ch := make(chan *models.Category)
+	ch := make(chan *models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
@@ -90,12 +90,12 @@ func (g *CategoryServiceGrpc) ItemGrpc(ctx context.Context, request *pb.Category
 		return
 	}()
 
-	item, err := httptools.SelectChannels[models.Category](ctx, ch, chErr, info, request, g.logger)
-	return convertToCategoryResponse(item), err
+	item, err := httptools.SelectChannels[models.Suppliers](ctx, ch, chErr, info, request, g.logger)
+	return convertToSuppliersResponse(item), err
 }
 
-func (g *CategoryServiceGrpc) CreateGrpc(ctx context.Context, request *pb.CategoryCreateRequest) (*pb.CategoryResponse, error) {
-	info := "grpc catalog service category create item"
+func (g *SuppliersServiceGrpc) CreateGrpc(ctx context.Context, request *pb.SuppliersCreateRequest) (*pb.SuppliersResponse, error) {
+	info := "grpc supplier service suppliers create item"
 
 	if request == nil {
 		g.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
@@ -105,14 +105,14 @@ func (g *CategoryServiceGrpc) CreateGrpc(ctx context.Context, request *pb.Catego
 	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
 	defer cancel()
 
-	ch := make(chan *models.Category)
+	ch := make(chan *models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
 		defer close(ch)
 		defer close(chErr)
 
-		result, err := g.repo.Create(ctxRepo, toCategoryCreateIn(request))
+		result, err := g.repo.Create(ctxRepo, toSuppliersCreateIn(request))
 		if err != nil {
 			chErr <- err
 			return
@@ -122,12 +122,12 @@ func (g *CategoryServiceGrpc) CreateGrpc(ctx context.Context, request *pb.Catego
 		return
 	}()
 
-	item, err := httptools.SelectChannels[models.Category](ctx, ch, chErr, info, request, g.logger)
-	return convertToCategoryResponse(item), err
+	item, err := httptools.SelectChannels[models.Suppliers](ctx, ch, chErr, info, request, g.logger)
+	return convertToSuppliersResponse(item), err
 }
 
-func (g *CategoryServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.CategoryUpdateRequest) (*pb.CategoryResponse, error) {
-	info := "grpc catalog service category update item"
+func (g *SuppliersServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.SuppliersUpdateRequest) (*pb.SuppliersResponse, error) {
+	info := "grpc supplier service suppliers update item"
 
 	if request == nil {
 		g.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
@@ -137,14 +137,14 @@ func (g *CategoryServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.Catego
 	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
 	defer cancel()
 
-	ch := make(chan *models.Category)
+	ch := make(chan *models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
 		defer close(ch)
 		defer close(chErr)
 
-		result, err := g.repo.Update(ctxRepo, toCategoryUpdateIn(request))
+		result, err := g.repo.Update(ctxRepo, toSuppliersUpdateIn(request))
 		if err != nil {
 			chErr <- err
 			return
@@ -154,12 +154,12 @@ func (g *CategoryServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.Catego
 		return
 	}()
 
-	item, err := httptools.SelectChannels[models.Category](ctx, ch, chErr, info, request, g.logger)
-	return convertToCategoryResponse(item), err
+	item, err := httptools.SelectChannels[models.Suppliers](ctx, ch, chErr, info, request, g.logger)
+	return convertToSuppliersResponse(item), err
 }
 
-func (g *CategoryServiceGrpc) DeleteGrpc(ctx context.Context, request *pb.CategoryDeleteRequest) (*pb.CategoryDeleteResponse, error) {
-	info := "grpc catalog service category delete item"
+func (g *SuppliersServiceGrpc) DeleteGrpc(ctx context.Context, request *pb.SuppliersDeleteRequest) (*pb.SuppliersDeleteResponse, error) {
+	info := "grpc supplier service suppliers delete item"
 
 	if request == nil {
 		g.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
@@ -187,5 +187,5 @@ func (g *CategoryServiceGrpc) DeleteGrpc(ctx context.Context, request *pb.Catego
 	}()
 
 	item, err := httptools.SelectChannels[time.Time](ctx, ch, chErr, info, request, g.logger)
-	return convertToCategoryDeleteResponse(item), err
+	return convertToSuppliersDeleteResponse(item), err
 }

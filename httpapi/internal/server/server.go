@@ -44,3 +44,17 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 	catalogRouterV1 := router.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
 }
+
+// AddSupplierApiRoutes добавляет роуты к внутреннему серверу supplier
+// TODO: ADD SupplierHandlers or check
+func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplierHandlers *handlers.SupplierHandlers,
+	healthHandlers *handlers.HealthHandlers, logger *zap.Logger) {
+
+	// общий роутер для сервера
+	//router := app.Use(recover.New())
+	router := app.Use(middleware.Logging(logger))
+
+	// верси Supplier API v1
+	supplierRouterV1 := router.Group("/v1/supplier/")
+	addSupplierRoutesV1(supplierRouterV1, *response, supplierHandlers, healthHandlers)
+}

@@ -3,25 +3,25 @@ package services
 import (
 	"context"
 
-	pb "github.com/market/tools/pkg/catalog/grpc/gen"
+	pb "github.com/market/tools/pkg/supplier/grpc/gen"
 	errors "github.com/market/tools/pkg/helpers"
 	"go.uber.org/zap"
 )
 
 type HealthServiceGrpc struct {
-	pb.UnimplementedCatalogHealthGrpcServer
+	pb.UnimplementedSupplierHealthGrpcServer
 	logger *zap.Logger
 }
 
 func NewHealthServiceGrpc(logger *zap.Logger) *HealthServiceGrpc {
 	return &HealthServiceGrpc{
-		UnimplementedCatalogHealthGrpcServer: pb.UnimplementedCatalogHealthGrpcServer{},
+		UnimplementedSupplierHealthGrpcServer: pb.UnimplementedSupplierHealthGrpcServer{},
 		logger:                               logger,
 	}
 }
 
 func (c *HealthServiceGrpc) PingGrpc(ctx context.Context, in *pb.PingRequest) (*pb.PingResponse, error) {
-	info := "grpc catalog health service ping"
+	info := "grpc supplier health service ping"
 
 	ctx, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
 	defer cancel()

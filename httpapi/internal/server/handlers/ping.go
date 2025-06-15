@@ -59,3 +59,29 @@ func (h *HealthHandlers) PingCatalogServer(c *fiber.Ctx) (any, error) {
 	//observability.GetCounter(git_api_service, branch, "search").Add(c.Context(), 1)
 	return httptools.NewSuccessResponse(result.Data), nil
 }
+
+//  PingSupplierServer возвращает bool ответ supplier сервера о работоспособности
+//
+//	@Summary		возвращает bool ответ supplier сервера о работоспособности
+//	@Description	запрос ping ответ supplier сервера о работоспособности
+//	@ID				health-supplier-ping
+//	@Tags 			Health
+//	@Accept			json
+//	@Produce		json
+//	@Success		200		{object}	httptools.SuccessResponse				"Success"
+//	@Router			/v1/supplier/ping/	[get]
+func (h *HealthHandlers) PingSupplierServer(c *fiber.Ctx) (any, error) {
+	info := "ping supplier service"
+
+	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
+	defer cancel()
+
+	result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
+	if err != nil {
+		h.logger.Error(info, zap.Error(err))
+		return false, err
+	}
+
+	//observability.GetCounter(git_api_service, branch, "search").Add(c.Context(), 1)
+	return httptools.NewSuccessResponse(result.Data), nil
+}

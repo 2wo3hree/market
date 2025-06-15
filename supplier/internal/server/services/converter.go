@@ -3,14 +3,14 @@ package services
 import (
 	"time"
 
-	pb "github.com/market/tools/pkg/catalog/grpc/gen"
+	pb "github.com/market/tools/pkg/supplier/grpc/gen"
 	"github.com/market/tools/pkg/dbtools"
 	"github.com/market/tools/pkg/helpers"
 
 	"supplier/internal/models"
 )
 
-func toCategoryFilter(request *pb.CategorySearchRequest) *models.SuppliersFilter {
+func toSuppliersFilter(request *pb.SuppliersSearchRequest) *models.SuppliersFilter {
 	isArchive := false
 	if request.GetIsArchive() == "true" {
 		isArchive = true
@@ -28,7 +28,7 @@ func toCategoryFilter(request *pb.CategorySearchRequest) *models.SuppliersFilter
 	}
 }
 
-func toCategoryCreateIn(request *pb.CategoryCreateRequest) *models.Suppliers {
+func toSuppliersCreateIn(request *pb.SuppliersCreateRequest) *models.Suppliers {
 	return &models.Suppliers{
 		Name:        request.GetName(),
 		Address:     request.GetParentId(),
@@ -38,7 +38,7 @@ func toCategoryCreateIn(request *pb.CategoryCreateRequest) *models.Suppliers {
 	}
 }
 
-func toCategoryUpdateIn(request *pb.CategoryUpdateRequest) *models.Suppliers {
+func toSuppliersUpdateIn(request *pb.SuppliersUpdateRequest) *models.Suppliers {
 	return &models.Suppliers{
 		Id:          request.GetId(),
 		Name:        request.GetName(),
@@ -52,10 +52,10 @@ func toCategoryUpdateIn(request *pb.CategoryUpdateRequest) *models.Suppliers {
 // ====================================================================================================================
 
 func convertToSearchResponse(result *[]*models.Suppliers) *pb.SupplierSearchResponse {
-	data := make([]*pb.CategoryResponse, len(*result))
+	data := make([]*pb.SuppliersResponse, len(*result))
 	for i, val := range *result {
 
-		data[i] = &pb.CategoryResponse{
+		data[i] = &pb.SuppliersResponse{
 			Id:          val.Id,
 			Name:        val.Name,
 			ParentId:    val.ParentId,
@@ -69,21 +69,23 @@ func convertToSearchResponse(result *[]*models.Suppliers) *pb.SupplierSearchResp
 			data[i].UpdatedBy = val.UpdatedBy.Int64
 		}
 	}
-	return &pb.CategorySearchResponse{
+	return &pb.SuppliersSearchResponse{
 		Data: data,
 	}
 }
 
-func convertToCategoryResponse(result *models.Category) *pb.CategoryResponse {
+func convertToSuppliersResponse(result *models.Suppliers) *pb.SuppliersResponse {
 	if result == nil {
-		return &pb.CategoryResponse{}
+		return &pb.SuppliersResponse{}
 	}
-	res := &pb.CategoryResponse{
+	res := &pb.SuppliersResponse{
 		Id:          result.Id,
 		Name:        result.Name,
-		ParentId:    result.ParentId,
-		Description: result.Description,
+
+		Address:    result.Address,
 		IsArchive:   result.IsArchive,
+
+		Description: result.Description,
 		CreatedAt:   result.CreatedAt.String(),
 		CreatedBy:   int64(result.CreatedBy),
 	}
@@ -94,8 +96,8 @@ func convertToCategoryResponse(result *models.Category) *pb.CategoryResponse {
 	return res
 }
 
-func convertToCategoryDeleteResponse(result *time.Time) *pb.CategoryDeleteResponse {
-	return &pb.CategoryDeleteResponse{
+func convertToSuppliersDeleteResponse(result *time.Time) *pb.SuppliersDeleteResponse {
+	return &pb.SuppliersDeleteResponse{
 		Time: result.String(),
 	}
 }

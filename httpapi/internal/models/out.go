@@ -1,6 +1,7 @@
 package models
 
 import (
+	"database/sql"
 	"time"
 
 	pb "github.com/market/tools/pkg/catalog/grpc/gen"
@@ -106,6 +107,115 @@ func ConvertToCategoryDeleteOut(res *pb.CategoryDeleteResponse) *CategoryDeleteO
 		return nil
 	}
 	return &CategoryDeleteOut{
+		Time: &ts,
+	}
+}
+
+
+// SuppliersSearchOut ответ со списком Suppliers
+type SuppliersSearchOut struct {
+	Data []*SuppliersOut `json:"data"`
+}
+
+// SuppliersOut ответ с suppliers
+type SuppliersOut struct {
+	Id          int64         `json:"id"`
+	Name        string        `json:"name"`
+	Address     string        `json:"address"`
+	PhoneOne 	int			  `json:"phone1"`
+	PhoneTwo 	int			  `json:"phone2"`
+	Lat 		string 		  `json:"lat"`
+	Lon 		string 		  `json:"lon"`
+	Status 		SupplierStatus`json:"status"`
+	Description string        `json:"description"`
+	CreatedAt   time.Time     `json:"created_at"`
+	CreatedBy   int           `json:"created_by"`
+	UpdatedAt   sql.NullTime  `json:"updated_at"`
+	UpdatedBy   sql.NullInt64 `json:"updated_by"`
+	DeletedAt   sql.NullTime  `json:"deleted_at"`
+	DeletedBy   sql.NullInt64 `json:"deleted_by"`
+}
+
+// SuppliersDeleteOut ответ на удаление suppliers
+type SuppliersDeleteOut struct {
+	Time *time.Time `json:"time"`
+}
+
+func ConvertToSuppliersSearchOut(res *pb.SuppliersSearchResponse) *SuppliersSearchOut {
+	if res == nil {
+		return nil
+	}
+	items := make([]*SuppliersOut, 0, len(res.GetData()))
+
+	for _, data := range res.Data {
+		ts, err := time.Parse("2006-01-02 15:04:05.999999 -0700 MST", data.GetCreatedAt())
+		if err != nil {
+			return nil
+		}
+		item := &SuppliersOut{
+			Id:          data.GetId(),
+			Name:        data.GetName(),
+			Address:     data.GetAddress(),
+			Description: data.GetDescription(),
+			CreatedAt:   ts,
+			CreatedBy:   int(data.GetCreatedBy()),
+		}
+
+		if data.GetUpdatedAt() != "" {
+			ts, err = time.Parse("2006-01-02 15:04:05.999999 -0700 MST", data.GetUpdatedAt())
+			if err != nil {
+				return nil
+			}
+			item.UpdatedAt = &ts
+			item.UpdatedBy = int(data.GetUpdatedBy())
+		}
+		items = append(items, item)
+	}
+
+	return &SuppliersSearchOut{
+		Data: items,
+	}
+}
+
+func ConvertToSuppliersOut(res *pb.SuppliersResponse) *SuppliersOut {
+	if res == nil {
+		return nil
+	}
+	ts, err := time.Parse("2006-01-02 15:04:05.999999 -0700 MST", res.GetCreatedAt())
+	if err != nil {
+		return nil
+	}
+
+	item := &CategoryOut{
+		Id:          res.GetId(),
+		Name:        res.GetName(),
+		Address:     res.GetAddress(),
+		Description: res.GetDescription(),
+		CreatedAt:   ts,
+		CreatedBy:   int(res.GetCreatedBy()),
+	}
+
+	if res.GetUpdatedAt() != "" {
+		ts, err = time.Parse("2006-01-02 15:04:05.999999 -0700 MST", res.GetUpdatedAt())
+		if err != nil {
+			return nil
+		}
+		item.UpdatedAt = &ts
+		item.UpdatedBy = int(res.GetUpdatedBy())
+	}
+
+	return item
+}
+
+func ConvertToSuppliersDeleteOut(res *pb.SuppliersDeleteResponse) *SuppliersDeleteOut {
+	if res == nil {
+		return nil
+	}
+	ts, err := time.Parse("2006-01-02 15:04:05.999999 -0700 MST", res.GetTime())
+	if err != nil {
+		return nil
+	}
+	return &SuppliersDeleteOut{
 		Time: &ts,
 	}
 }

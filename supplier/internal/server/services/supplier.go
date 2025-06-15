@@ -15,12 +15,12 @@ import (
 	"supplier/internal/repository"
 )
 
-type SupplierService struct {
+type SuppliersService struct {
 	repo   repository.SuppliersRepository
 	logger *zap.Logger
 }
 
-func NewCategoryService(repo repository.SuppliersRepository, logger *zap.Logger) SuppliersServices {
+func NewSuppliersService(repo repository.SuppliersRepository, logger *zap.Logger) SuppliersServices {
 	return &SuppliersService{
 		repo:   repo,
 		logger: logger,
@@ -28,7 +28,7 @@ func NewCategoryService(repo repository.SuppliersRepository, logger *zap.Logger)
 }
 
 func (c *SuppliersService) Search(in *models.SuppliersSearchIn, out *models.SuppliersSearchOut) error {
-	info := "rpc catalog service category search items"
+	info := "rpc supplier service suppliers search items"
 
 	if in == nil || in.Name == "" || in.Timeout == 0 {
 		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
@@ -56,14 +56,14 @@ func (c *SuppliersService) Search(in *models.SuppliersSearchIn, out *models.Supp
 		return
 	}()
 
-	items, err := httptools.SelectChannels[[]*models.Category](ctx, ch, chErr, info, in, c.logger)
-	*out = *models.ConvertCategoryToSearchOut(items)
+	items, err := httptools.SelectChannels[[]*models.Suppliers](ctx, ch, chErr, info, in, c.logger)
+	*out = *models.ConvertSuppliersToSearchOut(items)
 
 	return err
 }
 
-func (c *CategoryService) Item(in *models.CategoryItemIn, out *models.CategoryOut) error {
-	info := "rpc catalog service category get item"
+func (c *SuppliersService) Item(in *models.SuppliersItemIn, out *models.SuppliersOut) error {
+	info := "rpc supplier service suppliers get item"
 
 	if in == nil || in.Id == 0 {
 		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
@@ -74,7 +74,7 @@ func (c *CategoryService) Item(in *models.CategoryItemIn, out *models.CategoryOu
 	realCtx, cancel := context.WithTimeout(ctx, in.Timeout-DiffTimeout)
 	defer cancel()
 
-	ch := make(chan *models.Category)
+	ch := make(chan *models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
@@ -91,14 +91,14 @@ func (c *CategoryService) Item(in *models.CategoryItemIn, out *models.CategoryOu
 		return
 	}()
 
-	item, err := httptools.SelectChannels[models.Category](ctx, ch, chErr, info, in, c.logger)
-	*out = *models.ConvertCategoryToOut(item)
+	item, err := httptools.SelectChannels[models.Suppliers](ctx, ch, chErr, info, in, c.logger)
+	*out = *models.ConvertSuppliersToOut(item)
 
 	return err
 }
 
-func (c *CategoryService) Create(in *models.CategoryCreateIn, out *models.CategoryOut) error {
-	info := "rpc catalog service category create item"
+func (c *SuppliersService) Create(in *models.SuppliersCreateIn, out *models.SuppliersOut) error {
+	info := "rpc supplier service suppliers create item"
 
 	if in == nil || in.Name == "" || in.CreatedBy == 0 {
 		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
@@ -109,7 +109,7 @@ func (c *CategoryService) Create(in *models.CategoryCreateIn, out *models.Catego
 	realCtx, cancel := context.WithTimeout(ctx, in.Timeout-DiffTimeout)
 	defer cancel()
 
-	ch := make(chan *models.Category)
+	ch := make(chan *models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
@@ -126,14 +126,14 @@ func (c *CategoryService) Create(in *models.CategoryCreateIn, out *models.Catego
 		return
 	}()
 
-	item, err := httptools.SelectChannels[models.Category](ctx, ch, chErr, info, in, c.logger)
-	*out = *models.ConvertCategoryToOut(item)
+	item, err := httptools.SelectChannels[models.Suppliers](ctx, ch, chErr, info, in, c.logger)
+	*out = *models.ConvertSuppliersToOut(item)
 
 	return err
 }
 
-func (c *CategoryService) Update(in *models.CategoryUpdateIn, out *models.CategoryOut) error {
-	info := "rpc catalog service category update item"
+func (c *SuppliersService) Update(in *models.SuppliersUpdateIn, out *models.SuppliersOut) error {
+	info := "rpc supplier service suppliers update item"
 
 	if in == nil || in.Id == 0 || in.Name == "" || in.UpdatedBy == 0 {
 		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
@@ -144,7 +144,7 @@ func (c *CategoryService) Update(in *models.CategoryUpdateIn, out *models.Catego
 	realCtx, cancel := context.WithTimeout(ctx, in.Timeout-DiffTimeout)
 	defer cancel()
 
-	ch := make(chan *models.Category)
+	ch := make(chan *models.Suppliers)
 	chErr := make(chan error)
 
 	go func() {
@@ -161,14 +161,14 @@ func (c *CategoryService) Update(in *models.CategoryUpdateIn, out *models.Catego
 		return
 	}()
 
-	item, err := httptools.SelectChannels[models.Category](ctx, ch, chErr, info, in, c.logger)
-	*out = *models.ConvertCategoryToOut(item)
+	item, err := httptools.SelectChannels[models.Suppliers](ctx, ch, chErr, info, in, c.logger)
+	*out = *models.ConvertSuppliersToOut(item)
 
 	return err
 }
 
-func (c *CategoryService) Delete(in *models.CategoryDeleteIn, out *models.CategoryDeleteOut) error {
-	info := "rpc catalog service category delete item"
+func (c *SuppliersService) Delete(in *models.SuppliersDeleteIn, out *models.SuppliersDeleteOut) error {
+	info := "rpc supplier service suppliers delete item"
 
 	if in == nil || in.Id == 0 || in.DeletedBy == 0 {
 		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
@@ -197,7 +197,7 @@ func (c *CategoryService) Delete(in *models.CategoryDeleteIn, out *models.Catego
 	}()
 
 	item, err := httptools.SelectChannels[time.Time](ctx, ch, chErr, info, in, c.logger)
-	*out = models.CategoryDeleteOut{Time: item}
+	*out = models.SuppliersDeleteOut{Time: item}
 
 	return err
 }

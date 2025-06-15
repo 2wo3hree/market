@@ -24,7 +24,7 @@ COPY --from=builder dist/main /main
 COPY --from=builder dist/.env /.env
 
 # Открываем порт 8080
-EXPOSE 8080
+EXPOSE 8083
 
 # Запускаем приложение
 CMD ["/main"]

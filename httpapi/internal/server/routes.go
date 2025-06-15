@@ -24,3 +24,20 @@ func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catal
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingCatalogServer))
 }
+
+// addSupplierRoutesV1 добавляем роутинг для версии supplier API v1
+func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supplierHandlers *handlers.SupplierHandlers,
+	healthHandlers *handlers.HealthHandlers) {
+
+	router.Get("/swagger/*", fiberSwagger.WrapHandler)
+
+	supplierGroup := router.Group("/suppliers") // TODO - ask and check the TZ
+	supplierGroup.Add("POST", "/search", response.OutputJSONWrapper(supplierHandlers.Search))
+	supplierGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Item))
+	supplierGroup.Add("PUT", "", response.OutputJSONWrapper(supplierHandlers.Create))
+	supplierGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Update))
+	supplierGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Delete))
+
+	healthGroup := router.Group("/ping")
+	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingSupplierServer))
+}

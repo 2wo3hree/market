@@ -21,7 +21,7 @@ func NewHealthService(logger *zap.Logger) HealthServices {
 }
 
 func (c *HealthService) Ping(in *models.PingIn, out *models.PingOut) error {
-	info := "rpc catalog health service ping"
+	info := "rpc supplier health service ping"
 
 	ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout)
 	defer cancel()

@@ -99,6 +99,94 @@ func ConvertToCategoryDeleteIn(deletedBy int64, id int) *CategoryDeleteIn {
 
 // =============================================
 
+
+// SuppliersSearchIn запрос на получение списка Suppliers
+type SuppliersSearchIn struct {
+	Name        string        `json:"name"`
+	Address     string        `json:"address"`
+	Description string        `json:"description"`
+	Limit       int64         `json:"limit"`
+	Offset      int64         `json:"offset"`
+	Timeout     time.Duration `json:"timeout"`
+}
+
+func (r *SuppliersSearchIn) ToPbModel() *pb.SuppliersSearchRequest {
+	return &pb.SuppliersSearchRequest{
+		Name:        r.Name,
+		Address:     r.Address,
+		Description: r.Description,
+		Limit:       r.Limit,
+		Offset:      r.Offset,
+	}
+}
+
+// SuppliersItemIn запрос на поиск Suppliers
+type SuppliersItemIn struct {
+	Id      int64         `json:"id"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// SuppliersCreateIn запрос на создание Suppliers
+type SuppliersCreateIn struct {
+	Name        string        `json:"name"`
+	Address     string        `json:"address"`
+	Description string        `json:"description"`
+	CreatedBy   int           `json:"created_by"`
+	Timeout     time.Duration `json:"timeout"`
+}
+
+func (r *SuppliersCreateIn) ToPbModel() *pb.SuppliersCreateRequest {
+	return &pb.SuppliersCreateRequest{
+		Name:        r.Name,
+		Address:     r.Address,
+		Description: r.Description,
+		CreatedBy:   int64(r.CreatedBy),
+	}
+}
+
+// SuppliersUpdateIn запрос на редактирование Suppliers
+type SuppliersUpdateIn struct {
+	Id          int64         `json:"id"`
+	Name        string        `json:"name"`
+	Address     string        `json:"address"`
+	Description string        `json:"description"`
+	UpdatedBy   int           `json:"updated_by"`
+	Timeout     time.Duration `json:"timeout"`
+}
+
+func (r *SuppliersUpdateIn) ToPbModel() *pb.SuppliersUpdateRequest {
+	return &pb.SuppliersUpdateRequest{
+		Id:          r.Id,
+		Name:        r.Name,
+		Address:     r.Address,
+		Description: r.Description,
+		UpdatedBy:   int64(r.UpdatedBy),
+	}
+}
+
+// SuppliersDeleteIn запрос на soft удаление категории товара
+type SuppliersDeleteIn struct {
+	Id        int64         `json:"id"`
+	DeletedBy int64         `json:"deleted_by"`
+	Timeout   time.Duration `json:"timeout"`
+}
+
+func (r *SuppliersDeleteIn) ToPbModel() *pb.SuppliersDeleteRequest {
+	return &pb.SuppliersDeleteRequest{
+		Id:        r.Id,
+		DeletedBy: r.DeletedBy,
+	}
+}
+
+func ConvertToSuppliersDeleteIn(deletedBy int64, id int) *SuppliersDeleteIn {
+	return &SuppliersDeleteIn{
+		Id:        int64(id),
+		DeletedBy: deletedBy,
+	}
+}
+
+// =============================================
+
 type PingIn struct {
 	Data struct{} `json:"data"`
 }
