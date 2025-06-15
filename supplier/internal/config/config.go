@@ -10,4 +10,5 @@ type Config struct {
 	DatabaseURI           string `envconfig:"DATABASE_URI"`
 	LogLevel              string `envconfig:"LOG_LEVEL" default:"info"`
 	ObservabilitySettings configcore.Observer
+	KafkaBrokers 		  string `envconfig:"KAFKA_BROKERS"`
 }
