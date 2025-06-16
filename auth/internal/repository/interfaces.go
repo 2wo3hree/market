@@ -11,6 +11,7 @@ import (
 
 const DefaultRepositoryTimeout = 2 * time.Second
 
+// UserRepository - интерфейс для работы с пользователями
 type UserRepository interface {
 	dbtools.TxRepository
 	Search(ctx context.Context, filter *models.UsersFilter) ([]*models.User, error)

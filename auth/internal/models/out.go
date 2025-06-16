@@ -4,7 +4,7 @@ import (
 	"time"
 )
 
-// UserSearchOut - response with a list of users
+// UserSearchOut - ответ с списком пользователей
 type UserSearchOut struct {
 	Data []*UserOut
 }
@@ -25,7 +25,7 @@ func ConvertUserToSearchOut(items *[]*User) *UserSearchOut {
 	}
 }
 
-// UserOut - response with user
+// UserOut - ответ с данными пользователя
 type UserOut struct {
 	Id             int64      `json:"id"`
 	ExternalId     string     `json:"external_id"`
@@ -48,7 +48,7 @@ type UserOut struct {
 	UpdatedBy      int64      `json:"updated_by"`
 }
 
-// ConvertUserToOut - converts User to UserOut
+// ConvertUserToOut - конвертирует User в UserOut
 func ConvertUserToOut(item *User) *UserOut {
 	if item == nil {
 		return &UserOut{}
@@ -86,12 +86,12 @@ func ConvertUserToOut(item *User) *UserOut {
 	return out
 }
 
-// UserDeleteOut - response to delete a user
+// UserDeleteOut - ответ с данными о удалении пользователя
 type UserDeleteOut struct {
 	Time *time.Time
 }
 
-// PingOut - response to check server health
+// PingOut - ответ с данными о проверке сервера
 type PingOut struct {
 	Data bool `json:"data"`
 }

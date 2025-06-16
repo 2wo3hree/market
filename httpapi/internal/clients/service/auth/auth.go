@@ -15,11 +15,13 @@ import (
 
 const DefaultHandlersTimeout = 5 * time.Second
 
+// authUserService - сервис для работы аутентификации пользователей
 type authUserService struct {
 	client *rpc.Client
 	logger *zap.Logger
 }
 
+// NewAuthClient - создает новый клиент для работы с сервисом аутентификации пользователей
 func NewAuthClient(client *rpc.Client, logger *zap.Logger) UserServices {
 	return &authUserService{
 		client: client,
@@ -27,6 +29,7 @@ func NewAuthClient(client *rpc.Client, logger *zap.Logger) UserServices {
 	}
 }
 
+// Search - ищет пользователей по заданным фильтрам
 func (rr *authUserService) Search(ctx context.Context, in *models.UserSearchIn) (*models.UserSearchOut, error) {
 	info := "client rpc auth service user search"
 	deadline, ok := ctx.Deadline()
@@ -56,6 +59,7 @@ func (rr *authUserService) Search(ctx context.Context, in *models.UserSearchIn) 
 	return httptools.SelectChannels[models.UserSearchOut](ctx, ch, chErr, info, in, rr.logger)
 }
 
+// Item - получает пользователя по идентификатору
 func (rr *authUserService) Item(ctx context.Context, id int64) (*models.UserOut, error) {
 	info := "client rpc auth service user get item"
 
@@ -86,6 +90,7 @@ func (rr *authUserService) Item(ctx context.Context, id int64) (*models.UserOut,
 	return httptools.SelectChannels[models.UserOut](ctx, ch, chErr, info, in, rr.logger)
 }
 
+// Create - создает пользователя
 func (rr *authUserService) Create(ctx context.Context, in *models.UserCreateIn) (*models.UserOut, error) {
 	info := "client rpc auth service user create item"
 	deadline, ok := ctx.Deadline()
@@ -114,6 +119,7 @@ func (rr *authUserService) Create(ctx context.Context, in *models.UserCreateIn) 
 	return httptools.SelectChannels[models.UserOut](ctx, ch, chErr, info, in, rr.logger)
 }
 
+// Update - обновляет пользователя
 func (rr *authUserService) Update(ctx context.Context, in *models.UserUpdateIn) (*models.UserOut, error) {
 	info := "client rpc auth service user update item"
 
@@ -143,6 +149,7 @@ func (rr *authUserService) Update(ctx context.Context, in *models.UserUpdateIn) 
 	return httptools.SelectChannels[models.UserOut](ctx, ch, chErr, info, in, rr.logger)
 }
 
+// Delete - удаляет пользователя
 func (rr *authUserService) Delete(ctx context.Context, in *models.UserDeleteIn) (*models.UserDeleteOut, error) {
 	info := "client rpc auth service user delete item"
 

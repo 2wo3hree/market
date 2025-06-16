@@ -18,11 +18,13 @@ import (
 	"auth/internal/models"
 )
 
+// usersRepository - реализация UserRepository для работы с пользователями
 type usersRepository struct {
 	dbtools.TxRepository
 	logger *zap.Logger
 }
 
+// NewUserRepository - создает новый экземпляр UserRepository для работы с пользователями
 func NewUserRepository(db *pgxpool.Pool, logger *zap.Logger) UserRepository {
 	return &usersRepository{
 		TxRepository: dbtools.NewTxRepository(db),
@@ -30,6 +32,7 @@ func NewUserRepository(db *pgxpool.Pool, logger *zap.Logger) UserRepository {
 	}
 }
 
+// Search - поиск пользователей по фильтру
 func (rr *usersRepository) Search(ctx context.Context, filter *models.UsersFilter) ([]*models.User, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -177,6 +180,7 @@ func (rr *usersRepository) Search(ctx context.Context, filter *models.UsersFilte
 	return result, nil
 }
 
+// Item - получение пользователя по идентификатору
 func (rr *usersRepository) Item(ctx context.Context, id int64) (*models.User, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -245,6 +249,7 @@ func (rr *usersRepository) Item(ctx context.Context, id int64) (*models.User, er
 	return &item, nil
 }
 
+// Create - создание пользователя
 func (rr *usersRepository) Create(ctx context.Context, item *models.User) (*models.User, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -402,6 +407,7 @@ func (rr *usersRepository) Update(ctx context.Context, item *models.User) (*mode
 	return item, nil
 }
 
+// Delete - удаление пользователя
 func (rr *usersRepository) Delete(ctx context.Context, deleteBy int64, id int64) (*time.Time, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()

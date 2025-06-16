@@ -26,7 +26,7 @@ func main() {
 		log.Panic("Can't load config file", err)
 	}
 
-	// Создаем логгер
+	// cоздаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
 
 	// инициализация rpc/grpc клиентов к сервисам

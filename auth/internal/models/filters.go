@@ -4,7 +4,7 @@ import (
 	"github.com/market/tools/pkg/helpers"
 )
 
-// UsersFilter - filters to filter users from db
+// UsersFilter - фильтры для фильтрации пользователей из базы данных
 type UsersFilter struct {
 	helpers.Pagination
 	ExternalId     string `json:"external_id"`

@@ -34,7 +34,7 @@ func main() {
 
 	serverRpc, err := server.SetServer(repo, cfg.AuthServerConfig, logger)
 	if err != nil {
-		// TODO: edit panic message when implement a grpc or jsonrpc server
+		// TODO: изменить когда реализуем grpc или jsonrpc сервер
 		logger.Panic("set user rpc server error", zap.Error(err))
 	}
 

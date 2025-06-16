@@ -18,7 +18,7 @@ const (
 	Fatal  = "fatal"
 )
 
-// NewLogger - zap.Logger constructor
+// NewLogger - zap.Logger конструктор
 func NewLogger(cfg config.Config, sync zapcore.WriteSyncer) *zap.Logger {
 	levels := map[string]zapcore.Level{
 		Debug:  zapcore.DebugLevel,

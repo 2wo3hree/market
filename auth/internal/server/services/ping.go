@@ -10,16 +10,19 @@ import (
 	"auth/internal/models"
 )
 
+// HealthService - структура для проверки состояния сервера
 type HealthService struct {
 	logger *zap.Logger
 }
 
+// NewHealthService - создает новый экземпляр HealthService
 func NewHealthService(logger *zap.Logger) HealthServices {
 	return &HealthService{
 		logger: logger,
 	}
 }
 
+// Ping - проверяет состояние сервера
 func (rr *HealthService) Ping(in *models.PingIn, out *models.PingOut) error {
 	info := "rpc auth health service ping"
 

@@ -11,6 +11,7 @@ import (
 	"httpapi/internal/config"
 )
 
+// SetAuthClient - устанавливает клиент сервиса пользователей и клиент сервиса проверки работоспособности сервиса пользователей
 func SetAuthClient(cfg config.AuthServiceConfig, logger *zap.Logger) (auth.UserServices, auth.HealthServices, error) {
 	if cfg.ServerPort == "" || cfg.ServerHost == "" {
 		logger.Warn("empty server port or host", zap.String("host", cfg.ServerHost), zap.String("port", cfg.ServerPort))
@@ -33,6 +34,7 @@ func SetAuthClient(cfg config.AuthServiceConfig, logger *zap.Logger) (auth.UserS
 	return nil, nil, errors.New("unknown client type protocol")
 }
 
+// rpcAuthCilentAddress - обертка для создания адреса
 func rpcAuthCilentAddress(cfg config.AuthServiceConfig) string {
 	return net.JoinHostPort(cfg.ServerHost, cfg.ServerPort)
 }

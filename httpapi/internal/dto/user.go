@@ -8,7 +8,7 @@ import (
 
 type Users []*User
 
-// User -модель пользователя
+// User - модель пользователя
 type User struct {
 	Id             int64      `json:"id"`
 	ExternalId     string     `json:"external_id"`
@@ -31,7 +31,7 @@ type User struct {
 	UpdatedBy      int64      `json:"updated_by"`
 }
 
-// NewUser -конструктор сущностни
+// NewUser - конструктор сущности
 func NewUser(data *models.UserOut) *User {
 	if data == nil {
 		return nil

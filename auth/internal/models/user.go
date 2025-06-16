@@ -7,7 +7,7 @@ import (
 
 type Users []*User
 
-// User - user model
+// User - модель пользователя
 type User struct {
 	Id             int64          `json:"id"`
 	ExternalId     sql.NullString `json:"external_id"`

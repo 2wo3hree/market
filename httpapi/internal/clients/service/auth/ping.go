@@ -9,19 +9,22 @@ import (
 	"httpapi/internal/models"
 )
 
-type userHelthClient struct {
+// userHealthClient - структура клиента для проверки работоспособности сервиса пользователей
+type userHealthClient struct {
 	client *rpc.Client
 	logger *zap.Logger
 }
 
+// NewAuthHealthClient - создает новый клиент для проверки работоспособности сервиса пользователей
 func NewAuthHealthClient(client *rpc.Client, logger *zap.Logger) HealthServices {
-	return &userHelthClient{
+	return &userHealthClient{
 		client: client,
 		logger: logger,
 	}
 }
 
-func (rr *userHelthClient) Ping(ctx context.Context, in *models.PingIn) (*models.PingOut, error) {
+// Ping - проверяет работоспособность сервиса пользователей
+func (rr *userHealthClient) Ping(ctx context.Context, in *models.PingIn) (*models.PingOut, error) {
 	info := "client rpc user service ping"
 
 	ctxCli, cancel := context.WithTimeout(ctx, DefaultClientServiceTimeout)

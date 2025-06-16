@@ -15,11 +15,13 @@ import (
 	"auth/internal/repository"
 )
 
+// UserService - структура сервиса для работы с пользователями
 type UserService struct {
 	repo   repository.UserRepository
 	logger *zap.Logger
 }
 
+// NewUserService - конструктор сервиса для работы с пользователями
 func NewUserService(repo repository.UserRepository, logger *zap.Logger) UserServices {
 	return &UserService{
 		repo:   repo,
@@ -27,6 +29,7 @@ func NewUserService(repo repository.UserRepository, logger *zap.Logger) UserServ
 	}
 }
 
+// Search - поиск пользователей по фильтру
 func (rr *UserService) Search(in *models.UserSearchIn, out *models.UserSearchOut) error {
 	info := "rpc user service user search items"
 
@@ -61,6 +64,7 @@ func (rr *UserService) Search(in *models.UserSearchIn, out *models.UserSearchOut
 	return err
 }
 
+// Item - получение пользователя по идентификатору
 func (rr *UserService) Item(in *models.UserItemIn, out *models.UserOut) error {
 	info := "rpc user service user get item"
 
@@ -95,6 +99,7 @@ func (rr *UserService) Item(in *models.UserItemIn, out *models.UserOut) error {
 	return err
 }
 
+// Create - создание пользователя
 func (rr *UserService) Create(in *models.UserCreateIn, out *models.UserOut) error {
 	info := "rpc user service user create item"
 
@@ -129,6 +134,7 @@ func (rr *UserService) Create(in *models.UserCreateIn, out *models.UserOut) erro
 	return err
 }
 
+// Update - обновление данных пользователя
 func (rr *UserService) Update(in *models.UserUpdateIn, out *models.UserOut) error {
 	info := "rpc user service user update item"
 
@@ -163,6 +169,7 @@ func (rr *UserService) Update(in *models.UserUpdateIn, out *models.UserOut) erro
 	return err
 }
 
+// Delete - удаление пользователя
 func (rr *UserService) Delete(in *models.UserDeleteIn, out *models.UserDeleteOut) error {
 	info := "rpc user service user delete item"
 

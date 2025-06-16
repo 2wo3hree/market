@@ -17,10 +17,12 @@ import (
 	"auth/internal/server/services"
 )
 
+// Server - интерфейс сервера
 type Server interface {
 	Serve(ctx context.Context, cfg configcore.ServerConfig) error
 }
 
+// SetServer - создает и настраивает сервер, регистрирует сервисы
 func SetServer(repo repository.UserRepository, cfg configcore.ServerConfig, logger *zap.Logger) (Server, error) {
 	if cfg.ServerType == "rpc" {
 		userService := services.NewUserService(repo, logger)
@@ -45,10 +47,11 @@ func SetServer(repo repository.UserRepository, cfg configcore.ServerConfig, logg
 		return serverRPC, nil
 	}
 
-	// TODO: implement grpc server
+	// TODO: реализовать grpc сервер
 	return nil, errors.New("unknown client type protocol")
 }
 
+// Run - запускает сервер
 func Run(cfg configcore.ServerConfig, server Server, logger *zap.Logger) error {
 	ctx, cancel := context.WithCancel(context.Background())
 

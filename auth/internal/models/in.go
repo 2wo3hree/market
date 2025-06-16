@@ -7,9 +7,7 @@ import (
 	"github.com/market/tools/pkg/helpers"
 )
 
-//go:generate easytags $GOFILE
-
-// UserSearchIn - request to find users by filters
+// UserSearchIn - запрос на поиск пользователей по фильтрамйй
 type UserSearchIn struct {
 	ExternalId     string        `json:"external_id"`
 	ExternalType   string        `json:"external_type"`
@@ -31,12 +29,12 @@ type UserSearchIn struct {
 	Timeout        time.Duration `json:"timeout"`
 }
 
-// func (rr *UserSearchIn) String() string {
-// 	// TODO: write correct output
-// 	return rr.Username
-// }
+func (rr *UserSearchIn) String() string {
+	// TODO: написать корректный вывод
+	return rr.Username
+}
 
-// ToFilter - converts UsesSEarchIn to UsersFilter
+// ToFilter - конвертирует UserSearchIn в UsersFilter
 func (rr *UserSearchIn) ToFilter() *UsersFilter {
 	return &UsersFilter{
 		Pagination:     *convert(rr.Limit, rr.Offset),
@@ -58,13 +56,13 @@ func (rr *UserSearchIn) ToFilter() *UsersFilter {
 	}
 }
 
-// UserItemIn - request to find a user
+// UserItemIn - запрос на получение информации о пользователе
 type UserItemIn struct {
 	Id      int64         `json:"id"`
 	Timeout time.Duration `json:"timeout"`
 }
 
-// UserCreateIn - request to create a user
+// UserCreateIn - запрос на создание пользователя
 type UserCreateIn struct {
 	ExternalId     string        `json:"external_id"`
 	ExternalType   string        `json:"external_type"`
@@ -84,12 +82,12 @@ type UserCreateIn struct {
 	Timeout        time.Duration `json:"timeout"`
 }
 
-// func (rr *UserCreateIn) String() string {
-// 	// TODO: write correct output
-// 	return rr.Username
-// }
+func (rr *UserCreateIn) String() string {
+	// TODO: написать корректный вывод
+	return rr.Username
+}
 
-// ToModel - converts UserCreateIn to User
+// ToModel -конвертирует UserCreateIn в User
 func (rr *UserCreateIn) ToModel() *User {
 	return &User{
 		ExternalId:     dbtools.ToSqlNullString(rr.ExternalId),
@@ -109,7 +107,7 @@ func (rr *UserCreateIn) ToModel() *User {
 	}
 }
 
-// UserUpdateIn - request to update a user
+// UserUpdateIn - запрос на обновление пользователя
 type UserUpdateIn struct {
 	Id             int64         `json:"id"`
 	ExternalId     string        `json:"external_id"`
@@ -131,12 +129,12 @@ type UserUpdateIn struct {
 	Timeout        time.Duration `json:"timeout"`
 }
 
-// func (rr *UserUpdateIn) String() string {
-// 	// TODO: write correct output
-// 	return rr.Username
-// }
+func (rr *UserUpdateIn) String() string {
+	// TODO: написать корректный вывод
+	return rr.Username
+}
 
-// ToModel - converts UserUpdateIn to User
+// ToModel - конвертирует UserUpdateIn в User
 func (rr *UserUpdateIn) ToModel() *User {
 	return &User{
 		Id:             rr.Id,
@@ -158,19 +156,19 @@ func (rr *UserUpdateIn) ToModel() *User {
 	}
 }
 
-// UserDeleteIn - request to delete a user
+// UserDeleteIn - запрос на удаление пользователя
 type UserDeleteIn struct {
 	Id        int64         `json:"id"`
 	DeletedBy int64         `json:"delete_by"`
 	Timeout   time.Duration `json:"timeout"`
 }
 
-// PingIn - request to check server health
+// PingIn - запрос на проверку состояния сервера
 type PingIn struct {
 	Data struct{} `json:"data"`
 }
 
-// convert - converts limit and offset vars to helpers.Pagination
+// convert - конвертирует limit и offset в helpers.Pagination
 func convert(limit, offset int64) *helpers.Pagination {
 	return &helpers.Pagination{
 		Limit:  limit,

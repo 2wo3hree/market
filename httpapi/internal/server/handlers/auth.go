@@ -25,7 +25,7 @@ type AuthHandlers struct {
 	logger  *zap.Logger
 }
 
-// NewAuthHandlers - AuthHandlers constructor
+// NewAuthHandlers - AuthHandlers конструктор
 func NewAuthHandlers(decoder godecoder.Decoder, authService auth.UserServices, timeout time.Duration, logger *zap.Logger) *AuthHandlers {
 
 	ts := timeout
@@ -40,7 +40,7 @@ func NewAuthHandlers(decoder godecoder.Decoder, authService auth.UserServices, t
 	}
 }
 
-// Search - returns list of filtred users
+// Search - возвращает список пользователей по фильтру
 
 // @Summary		returns list of users
 // @Description	request to find users by filter
@@ -80,7 +80,7 @@ func (rr *AuthHandlers) Search(c *fiber.Ctx) (any, error) {
 	return httptools.NewItemsResponse(dto.NewUser, result.Data, errors.NoError), nil
 }
 
-// Item - returns a user by id
+// Item - возвращает пользователя по id
 
 // @Summary		returns a user by id
 // @Description	request to find a user
@@ -120,7 +120,7 @@ func (rr *AuthHandlers) Item(c *fiber.Ctx) (any, error) {
 	return httptools.NewItemResponse(dto.NewUser(item), 0), nil
 }
 
-// Create - creates a user
+// Create - создает пользователя
 
 // @Summary		create a user
 // @Description	request to create a user
@@ -178,7 +178,7 @@ func (rr *AuthHandlers) Create(c *fiber.Ctx) (any, error) {
 	return httptools.NewItemResponse(dto.NewUser(item), errors.NoError), nil
 }
 
-// Update - updates a user
+// Update - обновляет пользователя
 
 // @Summary		update a user
 // @Description	request to update a user
@@ -247,7 +247,7 @@ func (rr *AuthHandlers) Update(c *fiber.Ctx) (any, error) {
 	return httptools.NewItemResponse(dto.NewUser(item), errors.NoError), nil
 }
 
-// Delete - deletes a user
+// Delete - удаляет пользователя
 
 // @Summary		delete a user
 // @Description	request to delete a user
