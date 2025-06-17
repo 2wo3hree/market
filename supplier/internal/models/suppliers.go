@@ -20,8 +20,8 @@ type Supplier struct {
 	Id          int64         `json:"id"`
 	Name        string        `json:"name"`
 	Address     string        `json:"address"`
-	PhoneOne    string        `json:"phone1"`
-    PhoneTwo    string        `json:"phone2"`
+	Phone1    	string        `json:"phone1"`
+    Phone2    	string        `json:"phone2"`
 	Lat 		string 		  `json:"lat"`
 	Lon 		string 		  `json:"lon"`
 	Status 		SupplierStatus`json:"status"`
