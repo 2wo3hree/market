@@ -11,9 +11,9 @@ const (
     StatusActive  SupplierStatus = 1
     StatusBlocked SupplierStatus = 2
     StatusPending SupplierStatus = 3
+    StatusDeleted SupplierStatus = 4
 )
 
-// Suppliers keeps info about suppliers
 type Suppliers []*Supplier
 
 type Supplier struct {
@@ -32,4 +32,14 @@ type Supplier struct {
 	UpdatedBy   sql.NullInt64 `json:"updated_by"`
 	DeletedAt   sql.NullTime  `json:"deleted_at"`
 	DeletedBy   sql.NullInt64 `json:"deleted_by"`
+}
+
+type SupplierProduct struct {
+    ID               int64     `json:"id"`
+    SupplierID       int64     `json:"supplier_id"`
+    ProductID        int64     `json:"product_id"`
+    Price            int64     `json:"price"`
+    DiscountRatio    int       `json:"discount_ratio"`
+    MinOrderQuantity int       `json:"min_order_quantity"`
+    CreatedAt        time.Time `json:"created_at"`
 }
