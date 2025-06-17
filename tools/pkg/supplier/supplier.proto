@@ -1,78 +1,129 @@
 syntax = "proto3";
 
-option go_package ="github.com/market/tools/supplier/supplier.proto";
+option go_package = "./pkg/supplier/grpc/gen";
 
 package supplier;
 
-service SupplierAddressGrpc {
-  rpc SearchGrpc(AddressSearchRequest) returns (AddressSearchResponse) {}
-  rpc ItemGrpc(AddressItemRequest) returns (AddressResponse) {}
-  rpc CreateGrpc(AddressCreateRequest) returns (AddressResponse) {}
-  rpc UpdateGrpc(AddressUpdateRequest) returns (AddressResponse) {}
-  rpc DeleteGrpc(AddressDeleteRequest) returns (AddressDeleteResponse){}
+service SupplierGrpcService {
+    rpc SearchGrpc(SupplierSearchRequest) returns (SupplierSearchResponse) {}
+    rpc ItemGrpc(SupplierItemRequest) returns (SupplierResponse) {}
+    rpc CreateGrpc(SupplierCreateRequest) returns (SupplierResponse) {}
+    rpc UpdateGrpc(SupplierUpdateRequest) returns (SupplierResponse) {}
+    rpc DeleteGrpc(SupplierDeleteRequest) returns (SupplierDeleteResponse) {}
+    rpc GetProductsGrpc(SupplierProductsRequest) returns (SupplierProductsResponse) {}
+    rpc HandleOrderProcessedGrpc(OrderProcessedEvent) returns (Empty) {}
 }
 
-message AddressSearchRequest {
-  string name = 1;
-  string description = 2;
-  int lat = 54;
-  int lon = 45;
-  string orderBy = 5;
-  int64 limit = 6;
-  int64 offset = 7;
+// Health check service
+service SupplierHealthGrpc {
+    rpc PingGrpc(PingRequest) returns (PingResponse) {}
 }
 
-message AddressSearchResponse{
-  repeated AddressResponse data = 1;
+// Main messages
+message SupplierSearchRequest {
+    string name = 1;
+    string address = 2;
+    int32 status = 3;
+    string description = 4;
+    // Pagination
+    int64 limit = 5;
+    int64 offset = 6;
 }
 
-message AddressResponse{
-  int64 id = 1;
-  string name = 2;
-  string description = 4;
-  int lat = 54;
-  int lon = 45;
-  string createdAt = 6;
-  int64 createdBy = 7;
-  string updatedAt = 8;
-  int64 updatedBy = 9;
+message SupplierSearchResponse {
+    repeated SupplierResponse data = 1;
 }
 
-message AddressItemRequest {
-  int64 id = 1;
+message SupplierResponse {
+    int64 id = 1;
+    string name = 2;
+    string address = 3;
+    string phone1 = 4;
+    string phone2 = 5;
+    string lat = 6;
+    string lon = 7;
+    int32 status = 8;
+    string description = 9;
+    string created_at = 10;
+    int64 created_by = 11;
+    string updated_at = 12;
+    int64 updated_by = 13;
 }
 
-message AddressCreateRequest{
-  string name = 1;
-  int64 parentId = 2;
-  string description = 3;
-  int64 createdBy = 4;
+message SupplierItemRequest {
+    int64 id = 1;
 }
 
-message AddressUpdateRequest{
-  int64 id = 1;
-  string name = 2;
-  int64 parentId = 3;
-  string description = 4;
-  bool isArchive = 5;
-  int64 updatedBy = 6;
+message SupplierCreateRequest {
+    string name = 1;
+    string address = 2;
+    string phone1 = 3;
+    string phone2 = 4;
+    string lat = 5;
+    string lon = 6;
+    int32 status = 7;
+    string description = 8;
+    int64 created_by = 9;
 }
 
-message AddressDeleteRequest{
-  int64 id = 1;
-  int64 deletedBy = 2;
+message SupplierUpdateRequest {
+    int64 id = 1;
+    string name = 2;
+    string address = 3;
+    string phone1 = 4;
+    string phone2 = 5;
+    string lat = 6;
+    string lon = 7;
+    int32 status = 8;
+    string description = 9;
+    int64 updated_by = 10;
 }
 
-message AddressDeleteResponse{
-  string time = 1;
+message SupplierDeleteRequest {
+    int64 id = 1;
+    int64 deleted_by = 2;
 }
 
-service AddressHealthGrpc {
-  rpc PingGrpc(PingRequest) returns (PingResponse) {}
+message SupplierDeleteResponse {
+    string time = 1;
 }
 
+// Product-related messages
+message SupplierProductsRequest {
+    int64 supplier_id = 1;
+}
+
+message SupplierProductsResponse {
+    repeated SupplierProduct products = 1;
+}
+
+message SupplierProduct {
+    int64 id = 1;
+    int64 product_id = 2;
+    int64 price = 3;
+    int32 discount_ratio = 4;
+    int32 min_order_quantity = 5;
+    string description = 6;
+}
+
+// Order processing
+message OrderProcessedEvent {
+    int64 supplier_id = 1;
+    int64 order_id = 2;
+    bool need_restock = 3;
+    repeated OrderItem items = 4;
+}
+
+message OrderItem {
+    int64 product_id = 1;
+    int64 price = 2;
+    int32 quantity = 3;
+}
+
+message Empty {}
+
+// Health check
 message PingRequest {}
-
-message PingResponse{
-  bool data = 1;
+message PingResponse {
+    bool data = 1;
 }
