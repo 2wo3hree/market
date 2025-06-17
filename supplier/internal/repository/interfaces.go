@@ -11,7 +11,7 @@ import (
 
 const DefaultRepositoryTimeout = 2 * time.Second
 
-// SuppliersRepository interface for suppliers
+// SuppliersRepository handles layer operations for suppliers
 type SuppliersRepository interface {
     dbtools.TxRepository
     Search(ctx context.Context, filter *models.SuppliersFilter) ([]*models.Supplier, error)
