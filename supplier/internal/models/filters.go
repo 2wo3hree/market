@@ -4,7 +4,7 @@ import (
 	"github.com/market/tools/pkg/helpers"
 )
 
-// Suppliers filter for choosing suppliers via geolocation (lat, lon)
+// Suppliers filter for choosing suppliers via geolocation (lat, lon), radius in meters
 type SuppliersFilter struct {
     helpers.Pagination
     Name        string         `json:"name"`
