@@ -16,17 +16,11 @@ import (
 	"supplier/internal/models"
 )
 
-const (
-	supplierProductsTable = "supplier_products"
-	suppliersTable        = "suppliers"
-)
-
 // supplierRepository is structure for supplier entity
 type supplierRepository struct {
     dbtools.TxRepository
     logger *zap.Logger
 }
-
 
 // NewSupplierRepository is a constructor for supplier
 func NewSupplierRepository(db *pgxpool.Pool, logger *zap.Logger) SuppliersRepository {
@@ -49,7 +43,7 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
         "id", "name", "address", "phone1", "phone2",
         "lat", "lon", "status", "description",
         "created_at", "created_by", "updated_at", "updated_by",
-    ).From(suppliersTable).
+    ).From("suppliers").
     Where(sq.Eq{"deleted_at": nil})
 
     // name/address filters
@@ -494,6 +488,7 @@ func (br *supplierRepository) UpdateSupplierProduct(ctx context.Context, product
     return err
 }
 
+// createSupplierProducts inserts multiple products for a supplier in a single operation
 func (br *supplierRepository) createSupplierProducts(
     ctx context.Context,
     db dbtools.IQuery,
