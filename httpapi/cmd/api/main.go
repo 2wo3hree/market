@@ -6,6 +6,7 @@ import (
 	"os"
 	"sync"
 
+	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
 
 	"github.com/market/tools/pkg/configcore"
@@ -66,10 +67,12 @@ func main() {
 	})
 	responder := httptools.NewRespond(logger, decoder)
 
+	validator := validator.New(validator.WithRequiredStructEnabled())
+
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
-	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger)
+	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
 	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), timeoutWrite, logger)
 
 	// инициализация http сервера

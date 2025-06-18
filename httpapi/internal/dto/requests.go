@@ -1,7 +1,16 @@
 package dto
 
 import (
+	"errors"
+
 	"httpapi/internal/models"
+
+	"github.com/go-playground/validator/v10"
+)
+
+var (
+	ErrExternalIdError   = errors.New("external_id is required")
+	ErrExternalTypeError = errors.New("external_type is required")
 )
 
 // CategoryRequest запрос на создание / редактирование категории или подкатегории товара
@@ -81,21 +90,25 @@ func (r *SearchCategoriesRequest) ToModel() *models.CategorySearchIn {
 
 // UserRequest запрос на создание / редактирование пользователя
 type UserRequest struct {
-	ExternalId     string `json:"external_id"`
-	ExternalType   string `json:"external_type"`
+	ExternalId     string `json:"external_id" validate:"required_with=ExternalType"`
+	ExternalType   string `json:"external_type" validate:"required_with=ExternalId"`
 	IsBlocked      bool   `json:"is_blocked"`
-	Phone1         int64  `json:"phone1"`
+	Phone1         int64  `json:"phone1" validate:"required_without=ExternalId,omitempty,gt=8999999999,lte=9999999999"`
 	Phone1Verified bool   `json:"phone1_verified"`
-	Phone2         int64  `json:"phone2"`
+	Phone2         int64  `json:"phone2" validate:"omitempty,gt=8999999999,lte=9999999999"`
 	Phone2Verified bool   `json:"phone2_verified"`
-	Email          string `json:"email"`
+	Email          string `json:"email" validate:"required_without=ExternalId,omitempty,email"`
 	EmailVerified  bool   `json:"email_verified"`
-	Password       string `json:"password"`
-	Address        string `json:"address"`
-	Username       string `json:"username"`
-	FirstName      string `json:"first_name"`
-	MiddleName     string `json:"middle_name"`
-	LastName       string `json:"last_name"`
+	Password       string `json:"password" validate:"required_without=ExternalId,omitempty,min=8,max=20"`
+	Address        string `json:"address" validate:"omitempty,min=2,max=100"`
+	Username       string `json:"username" validate:"required_without=ExternalId,omitempty,min=2,max=20"`
+	FirstName      string `json:"first_name" validate:"omitempty,min=2,max=20"`
+	MiddleName     string `json:"middle_name" validate:"omitempty,min=2,max=20"`
+	LastName       string `json:"last_name" validate:"omitempty,min=2,max=20"`
+}
+
+func (rr *UserRequest) IsValid(validator *validator.Validate) error {
+	return validator.Struct(rr)
 }
 
 // ToModel преобразование в модель сервиса для создания пользователя
@@ -116,23 +129,6 @@ func (rr *UserRequest) ToModel(passHash string) *models.UserCreateIn {
 		MiddleName:     rr.MiddleName,
 		LastName:       rr.LastName,
 	}
-}
-
-// TODO: implement correct validation
-// Validate - validate user request
-func (rr *UserRequest) IsValid() bool {
-	if rr.Phone1 == 0 ||
-		(rr.Phone1 != 0 && rr.Phone1 < 9000000000) ||
-		(rr.Phone2 != 0 && rr.Phone2 < 9000000000) ||
-		rr.Email == "" ||
-		rr.Password == "" ||
-		rr.Address == "" ||
-		rr.Username == "" ||
-		rr.FirstName == "" ||
-		rr.LastName == "" {
-		return false
-	}
-	return true
 }
 
 // ConvertForUpdate преобразование в модель сервиса для обновления пользователя

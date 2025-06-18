@@ -7,6 +7,7 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/crypto/bcrypt"
 
+	validate "github.com/go-playground/validator/v10"
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/godecoder"
 	errors "github.com/market/tools/pkg/helpers"
@@ -20,23 +21,25 @@ import (
 // AuthHandlers handlers для взаимодействия auth api
 type AuthHandlers struct {
 	godecoder.Decoder
-	service auth.UserServices
-	timeout time.Duration
-	logger  *zap.Logger
+	service   auth.UserServices
+	timeout   time.Duration
+	logger    *zap.Logger
+	validator *validate.Validate
 }
 
 // NewAuthHandlers - AuthHandlers конструктор
-func NewAuthHandlers(decoder godecoder.Decoder, authService auth.UserServices, timeout time.Duration, logger *zap.Logger) *AuthHandlers {
+func NewAuthHandlers(decoder godecoder.Decoder, authService auth.UserServices, timeout time.Duration, logger *zap.Logger, validator *validate.Validate) *AuthHandlers {
 
 	ts := timeout
 	if ts.Seconds() == 0 {
 		ts = DefaultHandlersTimeout
 	}
 	return &AuthHandlers{
-		Decoder: decoder,
-		service: authService,
-		timeout: ts,
-		logger:  logger,
+		Decoder:   decoder,
+		service:   authService,
+		timeout:   ts,
+		logger:    logger,
+		validator: validator,
 	}
 }
 
@@ -150,7 +153,7 @@ func (rr *AuthHandlers) Create(c *fiber.Ctx) (any, error) {
 	//		return httptools.NewItemResponse(nil, code), errFinal
 	//}
 
-	if !req.IsValid() {
+	if err := req.IsValid(rr.validator); err != nil {
 		code, errFinal := errors.Require(info, errors.New(errors.StatusInvalidArgumentError), req, rr.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
 	}

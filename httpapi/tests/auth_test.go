@@ -23,16 +23,16 @@ func TestCreateUpdateUser(t *testing.T) {
 		user       dto.UserRequest
 		wantStatus int
 	}{
-		{"with correct data 1", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 2", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 3", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 4", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 5", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 6", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 7", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 8", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 9", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 10", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 1", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "euioui@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 2", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "hdhu@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 3", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "kxjbkxb@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 4", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "oeui@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 5", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wiuehah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 6", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "thttth@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 7", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "ntnhtn@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 8", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "vmxbmw@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 9", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "qjkxkx@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 10", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "bxmkxb@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
 	}
 
 	for _, tt := range testCreateData {
@@ -52,16 +52,16 @@ func TestCreateUpdateUser(t *testing.T) {
 		user       dto.UserRequest
 		wantStatus int
 	}{
-		{"update with correct data 1", 1, dto.UserRequest{"", "", true, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 2", 2, dto.UserRequest{"", "", false, 9999999999, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 3", 3, dto.UserRequest{"", "", false, 9008889988, false, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 4", 4, dto.UserRequest{"", "", false, 9008889988, true, 0, true, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 5", 5, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "hola@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 6", 6, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", false, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 7", 7, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "pwd", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 8", 8, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some another address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 9", 9, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "sam", "Mitchel", "", "Jones"}, 200},
-		{"update with correct data 10", 10, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Sam", "Nickolas", "Met"}, 200},
+		{"update with correct data 1", 1, dto.UserRequest{"", "", true, 9008889988, true, 0, false, "yfgp@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 2", 2, dto.UserRequest{"", "", false, 9999999999, true, 0, false, "cfygcy@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 3", 3, dto.UserRequest{"", "", false, 9008889988, false, 0, false, "pyfgp@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 4", 4, dto.UserRequest{"", "", false, 9008889988, true, 0, true, "idhuihd@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 5", 5, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "dtidht@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 6", 6, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "ndhtn@yandex.ru", false, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 7", 7, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "xbmkk@yandex.ru", true, "pwd", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 8", 8, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "qjxkbq@yandex.ru", true, "password", "some another address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 9", 9, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "pyfy@yandex.ru", true, "password", "some address", "sam", "Mitchel", "", "Jones"}, 200},
+		{"update with correct data 10", 10, dto.UserRequest{"", "", false, 9008889988, true, 0, false, "kmxbxm@yandex.ru", true, "password", "some address", "mitch", "Sam", "Nickolas", "Met"}, 200},
 	}
 
 	for _, tt := range testUpdateData {
@@ -181,10 +181,10 @@ func TestCreateUserWithWrongData(t *testing.T) {
 		{"with uncorrect Phone2", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(1, 8999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), gofakeit.LastName()}, 400},
 		{"with empty Email", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000001, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(900000000, 9999999999)), gofakeit.Bool(), "", gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), gofakeit.LastName()}, 400},
 		{"with empty Password", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), "", gofakeit.Address().Address, gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), gofakeit.LastName()}, 400},
-		{"with empty Address", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), "", gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), gofakeit.LastName()}, 400},
+		{"with empty Address", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), "", gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), gofakeit.LastName()}, 200},
 		{"with empty Username", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, "", gofakeit.FirstName(), gofakeit.MiddleName(), gofakeit.LastName()}, 400},
-		{"with empty Firstname", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, gofakeit.Username(), "", gofakeit.MiddleName(), gofakeit.LastName()}, 400},
-		{"with empty Lastname", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), ""}, 400},
+		{"with empty Firstname", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, gofakeit.Username(), "", gofakeit.MiddleName(), gofakeit.LastName()}, 200},
+		{"with empty Lastname", dto.UserRequest{"", "", gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), int64(gofakeit.Number(9000000000, 9999999999)), gofakeit.Bool(), gofakeit.Email(), gofakeit.Bool(), gofakeit.Password(true, true, true, false, false, 20), gofakeit.Address().Address, gofakeit.Username(), gofakeit.FirstName(), gofakeit.MiddleName(), ""}, 200},
 	}
 
 	for _, tt := range testData {
@@ -208,19 +208,19 @@ func TestSearchUser(t *testing.T) {
 		user       dto.UserRequest
 		wantStatus int
 	}{
-		{"with correct data 0", dto.UserRequest{"", "", true, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 1", dto.UserRequest{"", "", false, 9999999999, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 2", dto.UserRequest{"", "", false, 9008889988, false, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 3", dto.UserRequest{"", "", false, 9008889988, true, 9999999999, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 4", dto.UserRequest{"", "", false, 9008889988, true, 0, true, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 5", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "bla@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 6", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", false, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 7", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "pwd", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 8", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "bad", "mitch", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 9", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "Halk", "Mitchel", "", "Jones"}, 200},
-		{"with correct data 10", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Halk", "", "Jones"}, 200},
-		{"with correct data 11", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "Halk", "Jones"}, 200},
-		{"with correct data 12", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "wah@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Halk"}, 200},
+		{"with correct data 0", dto.UserRequest{"", "", true, 9008889988, true, 0, false, "iwdhwidhwid@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 1", dto.UserRequest{"", "", false, 9999999999, true, 0, false, "widhwid@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 2", dto.UserRequest{"", "", false, 9008889988, false, 0, false, "widhgggwid@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 3", dto.UserRequest{"", "", false, 9008889988, true, 9999999999, false, "iwdyw@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 4", dto.UserRequest{"", "", false, 9008889988, true, 0, true, "wxbmwx@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 5", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "pfgpyg@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 6", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "lgcrlg@yandex.ru", false, "password", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 7", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "rfcrfgggcr@yandex.ru", true, "pwd666556343", "some address", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 8", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "fgycfgcyfgc@yandex.ru", true, "password", "bad", "mitch", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 9", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "ndhtndh@yandex.ru", true, "password", "some address", "Halk", "Mitchel", "", "Jones"}, 200},
+		{"with correct data 10", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "idhtidht@yandex.ru", true, "password", "some address", "mitch", "Halk", "", "Jones"}, 200},
+		{"with correct data 11", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "idhuidh@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "Halk", "Jones"}, 200},
+		{"with correct data 12", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "kxbmkbx@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Halk"}, 200},
 	}
 	for _, tt := range testCreateData {
 		body, _ := jsoniter.Marshal(tt.user)

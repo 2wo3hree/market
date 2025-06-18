@@ -32,6 +32,14 @@ CREATE TABLE IF NOT EXISTS users (
         deleted_by INTEGER
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS user_external_type_uniq ON users USING btree (external_id, external_type)
+WHERE
+    deleted_at IS NULL;
+
+CREATE UNIQUE INDEX IF NOT EXISTS user_email_uniq ON users USING btree (email)
+WHERE
+    deleted_at IS NULL;
+
 -- +goose StatementEnd
 -- +goose Down
 -- +goose StatementBegin
