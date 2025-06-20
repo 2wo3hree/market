@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/rpc"
 	"os"
+	"os/signal"
+	"syscall"
 
 	"go.uber.org/zap"
 	"golang.org/x/sync/errgroup"
@@ -59,6 +61,8 @@ func Run(cfg configcore.ServerConfig, server Server, logger *zap.Logger) error {
 
 	shutdownChan := make(chan struct{})
 	sig := make(chan os.Signal, 1)
+
+	signal.Notify(sig, syscall.SIGINT, syscall.SIGTERM)
 
 	g.Go(func() error {
 		sigInt := <-sig

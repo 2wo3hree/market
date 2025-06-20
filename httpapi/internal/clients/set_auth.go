@@ -19,13 +19,13 @@ func SetAuthClient(cfg config.AuthServiceConfig, logger *zap.Logger) (auth.UserS
 	}
 
 	if cfg.ServerType == "rpc" {
-		clientConn, err := rpc.Dial("tcp", rpcAuthCilentAddress(cfg))
+		clientConn, err := rpc.Dial("tcp", rpcAuthClientAddress(cfg))
 		if err != nil {
-			logger.Error("failed to create client to catalog service connect", zap.Error(err), zap.String("type", cfg.ServerType))
+			logger.Error("failed to create client to auth service connect", zap.Error(err), zap.String("type", cfg.ServerType))
 			return nil, nil, err
 		}
 
-		logger.Info("catalog client started", zap.String("host", cfg.ServerHost),
+		logger.Info("auth client started", zap.String("host", cfg.ServerHost),
 			zap.String("port", cfg.ServerPort), zap.String("protocol", cfg.ServerType))
 		return auth.NewAuthClient(clientConn, logger), auth.NewAuthHealthClient(clientConn, logger), nil
 	}
@@ -34,7 +34,7 @@ func SetAuthClient(cfg config.AuthServiceConfig, logger *zap.Logger) (auth.UserS
 	return nil, nil, errors.New("unknown client type protocol")
 }
 
-// rpcAuthCilentAddress - обертка для создания адреса
-func rpcAuthCilentAddress(cfg config.AuthServiceConfig) string {
+// rpcAuthClientAddress - обертка для создания адреса
+func rpcAuthClientAddress(cfg config.AuthServiceConfig) string {
 	return net.JoinHostPort(cfg.ServerHost, cfg.ServerPort)
 }
