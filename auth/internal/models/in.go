@@ -7,7 +7,7 @@ import (
 	"github.com/market/tools/pkg/helpers"
 )
 
-// UserSearchIn - запрос на поиск пользователей по фильтрамйй
+// UserSearchIn - запрос на поиск пользователей по фильтрам
 type UserSearchIn struct {
 	ExternalId     string        `json:"external_id"`
 	ExternalType   string        `json:"external_type"`
