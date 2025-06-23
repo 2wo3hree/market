@@ -40,13 +40,21 @@ services:
     networks:
       - market_network
 
+  kafka:
+    image: bitnami/kafka
+    environment:
+      KAFKA_BROKERS: kafka:9092
+    ports:
+      - "9092:9092"
+
   supplier:
     container_name: supplier
     build:
       context: ../
       dockerfile: ./supplier/Dockerfile
     volumes:
-      - /home/s1nray/Desktop/market2/market_system_2/tools:/app/tools
+      # - ../../tools:/app/tools
+      - ./tools:/app/tools
     env_file:
       - .env
     ports:
@@ -54,6 +62,7 @@ services:
     depends_on:
       - db
       - migrator
+      - kafka
     networks:
       - market_network
 

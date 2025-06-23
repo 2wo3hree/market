@@ -23,48 +23,18 @@ func NewServerGRPC(srv *grpc.Server, logger *zap.Logger) *ServerGRPC {
 }
 
 func (s *ServerGRPC) Serve(ctx context.Context, cfg configcore.ServerConfig) error {
-	chErr := make(chan error)
-
-	go func() {
-		l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
+	l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
 		if err != nil {
 			s.logger.Error("grpc server register error", zap.Error(err))
-			chErr <- err
-			return
+			return err
 		}
 
-		for {
-			select {
-			case <-ctx.Done():
-				s.logger.Warn("grpc server: context canceled")
-				chErr <- ctx.Err()
-				return
-
-			default:
-				if ctx.Err() != nil {
-					s.logger.Error("grpc server: context error", zap.Error(err))
-					chErr <- ctx.Err()
-					return
-				}
-
-				go func() {
-					err = s.srv.Serve(l)
-					if err != nil {
-						s.logger.Error("grpc server: connection error", zap.Error(err))
-						chErr <- err
-						return
-					}
-				}()
-			}
-		}
+	go func() {
+		<-ctx.Done()
+		s.logger.Warn("grpc server: shutting down...")
+		s.srv.GracefulStop()
 	}()
-
-	select {
-	case err := <-chErr:
-		return err
-	case <-ctx.Done():
-	}
-
-	s.srv.GracefulStop()
-	return nil
+	
+	s.logger.Info("grps server started", zap.String("port", cfg.ServerPort))
+	return s.srv.Serve(l)
 }

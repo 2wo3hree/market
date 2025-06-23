@@ -14,13 +14,13 @@ import (
 )
 
 // suppliersClientGrpc структура GRPC-клиента (третья конкретная фабрика)
-type suppliersClientGrpc struct {
-	pb.SupplierSuppliersGrpcClient
+type supplierClientGrpc struct {
+	pb.SupplierGrpcClient
 	logger *zap.Logger
 }
 
 func NewSupplierClientGrpc(clientConn grpc.ClientConnInterface, logger *zap.Logger) SuppliersServices {
-	return &suppliersClientGrpc{
+	return &supplierClientGrpc{
 		SupplierSuppliersGrpcClient: pb.NewSupplierSuppliersGrpcClient(clientConn),
 		logger:                    logger,
 	}
@@ -69,7 +69,7 @@ func (c *suppliersClientGrpc) Item(ctx context.Context, in int64) (*models.Suppl
 	go func() {
 		defer close(ch)
 		defer close(chErr)
-		response, err := c.ItemGrpc(ctxCli, &pb.SuppliersItemRequest{Id: in})
+		response, err := c.ItemGrpc(ctxCli, &pb.SupplierItemRequest{Id: in})
 
 		if err != nil {
 			chErr <- err

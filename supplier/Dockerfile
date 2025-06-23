@@ -2,13 +2,12 @@
 FROM golang:1.24-alpine as builder
 
 # Устанавливаем рабочую директорию внутри контейнера
-WORKDIR /app/catalog
+WORKDIR /app/supplier
 
 # Копируем исходники приложения в рабочую директорию
 COPY . .
 
 # Скачиваем все зависимости
-# RUN cd ./catalog && go mod tidy
 RUN cd ./supplier && go mod tidy
 
 # Собираем приложение
@@ -23,7 +22,7 @@ FROM alpine:latest
 COPY --from=builder app/main /main
 COPY --from=builder app/.env /.env
 
-# Открываем порт 9500
+# Открываем порт 9503
 EXPOSE 9503
 
 # Запускаем приложение

@@ -23,7 +23,7 @@ type supplierRepository struct {
 }
 
 // NewSupplierRepository is a constructor for supplier
-func NewSupplierRepository(db *pgxpool.Pool, logger *zap.Logger) SuppliersRepository {
+func NewSupplierRepository(db *pgxpool.Pool, logger *zap.Logger) SupplierRepository {
     return &supplierRepository{
         TxRepository: dbtools.NewTxRepository(db),
         logger:       logger,
@@ -39,7 +39,7 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
     ctx, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
     defer cancel()
 
-    query := sq.Select(
+    searchQuery := sq.Select(
         "id", "name", "address", "phone1", "phone2",
         "lat", "lon", "status", "description",
         "created_at", "created_by", "updated_at", "updated_by",
@@ -48,18 +48,19 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
 
     // name/address filters
     if filter.Name != "" {
-        query = query.Where(sq.ILike{"name": "%" + filter.Name + "%"})
+        searchQuery = searchQuery.Where(sq.ILike{"name": "%" + filter.Name + "%"})
     }
     if filter.Address != "" {
-        query = query.Where(sq.ILike{"address": "%" + filter.Address + "%"})
+        searchQuery = searchQuery.Where(sq.ILike{"address": "%" + filter.Address + "%"})
     }
     if filter.Status != 0 {
-        query = query.Where(sq.Eq{"status": filter.Status})
+        searchQuery = searchQuery.Where(sq.Eq{"status": filter.Status})
     }
 
     // geospatial filter if coordinates provided
     if filter.NearLat != "" && filter.NearLon != "" && filter.Radius > 0 {
-        query = query.Where(
+        // SQL query to find out the supplier via lat/lon and radius
+        searchQuery = searchQuery.Where(
             `ST_DWithin(
                 ST_MakePoint(lon::float, lat::float)::geography,
                 ST_MakePoint(?, ?)::geography,
@@ -72,9 +73,9 @@ func (br *supplierRepository) Search(ctx context.Context, filter *models.Supplie
     }
 
     // pagination
-    query = query.Limit(filter.GetLimit()).Offset(filter.GetOffset())
+    searchQuery = searchQuery.Limit(filter.GetLimit()).Offset(filter.GetOffset())
 
-    sql, args, err := query.PlaceholderFormat(sq.Dollar).ToSql()
+    sql, args, err := searchQuery.PlaceholderFormat(sq.Dollar).ToSql()
     if err != nil {
         return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
     }
@@ -120,7 +121,7 @@ func (br *supplierRepository) Item(ctx context.Context, id int64) (*models.Suppl
     ctx, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
     defer cancel()
 
-    query := `
+    itemQuery := `
         SELECT id, name, address, phone1, phone2, lat, lon, 
         status, description, created_at, created_by
         FROM suppliers WHERE id=$1 AND deleted_at IS NULL
@@ -128,7 +129,7 @@ func (br *supplierRepository) Item(ctx context.Context, id int64) (*models.Suppl
 
     var supplier models.Supplier
     err := br.GetDb(ctx).QueryRow(ctx,
-        query,
+        itemQuery,
         id,
     ).Scan(
         &supplier.Id, 
@@ -173,7 +174,7 @@ func (br *supplierRepository) Create(ctx context.Context, supplier *models.Suppl
     err := br.WithTx(ctx, func(ctx context.Context) error {
         
         // Insert supplier
-        query := `
+        insertQuery := `
             INSERT INTO suppliers(
                 name, address, phone1, phone2, lat, lon,
                 status, description, created_by
@@ -183,7 +184,7 @@ func (br *supplierRepository) Create(ctx context.Context, supplier *models.Suppl
 
         err := br.GetDb(ctx).QueryRow(
             ctx, 
-            query,
+            insertQuery,
             supplier.Name, 
             supplier.Address,
             supplier.Phone1, 
@@ -391,6 +392,42 @@ func (br *supplierRepository) Delete(ctx context.Context, deletedBy, id int64) (
     return &deletedAt, nil
 }
 
+// This method counts total number of suppliers
+func (r *supplierRepository) Count(ctx context.Context, filter *models.SuppliersFilter) (int64, error) {
+    if ctx.Err() != nil {
+        return 0, ctx.Err()
+    }
+    
+    ctx, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+    defer cancel()
+
+    countQuery := sq.Select("COUNT(*)").From("suppliers").
+        Where(sq.Eq{"deleted_at": nil})
+
+    if filter.Name != "" {
+        countQuery = countQuery.Where(sq.ILike{"name": "%" + filter.Name + "%"})
+    }
+    if filter.Address != "" {
+        countQuery = countQuery.Where(sq.ILike{"address": "%" + filter.Address + "%"})
+    }
+    if filter.Status != 0 {
+        countQuery = countQuery.Where(sq.Eq{"status": filter.Status})
+    }
+
+    sql, args, err := countQuery.PlaceholderFormat(sq.Dollar).ToSql()
+    if err != nil {
+        return 0, fmt.Errorf("failed to build count query: %w", err)
+    }
+
+    var count int64
+    err = r.GetDb(ctx).QueryRow(ctx, sql, args...).Scan(&count)
+    if err != nil {
+        return 0, fmt.Errorf("failed to count suppliers: %w", err)
+    }
+
+    return count, nil
+}
+
 // GetSupplierProducts returns all products for a supplier
 func (br *supplierRepository) GetSupplierProducts(ctx context.Context, supplierId int64) ([]*models.SupplierProduct, error) {
     if ctx.Err() != nil {
@@ -400,7 +437,7 @@ func (br *supplierRepository) GetSupplierProducts(ctx context.Context, supplierI
     ctx, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
     defer cancel()
 
-    query := `
+    getSupplierProductsquery := `
         SELECT id, product_id, price, discount_ratio, min_order_quantity, created_at
         FROM supplier_products 
         WHERE supplier_id=$1 AND deleted_at IS NULL
@@ -408,7 +445,7 @@ func (br *supplierRepository) GetSupplierProducts(ctx context.Context, supplierI
 
     rows, err := br.GetDb(ctx).Query(
         ctx,
-        query,
+        getSupplierProductsquery,
         supplierId,
     )
 
@@ -443,7 +480,7 @@ func (br *supplierRepository) AddProductToSupplier(ctx context.Context, product 
     ctx, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
     defer cancel()
     
-    query := `
+    addProductToSupplierquery := `
         INSERT INTO supplier_products(
             supplier_id, product_id, price,
             discount_ratio, min_order_quantity
@@ -452,7 +489,7 @@ func (br *supplierRepository) AddProductToSupplier(ctx context.Context, product 
     `
 
     return br.GetDb(ctx).QueryRow(ctx,
-        query,
+        addProductToSupplierquery,
         product.SupplierId, 
 		product.ProductId, 
 		product.Price,
@@ -469,7 +506,7 @@ func (br *supplierRepository) UpdateSupplierProduct(ctx context.Context, product
     ctx, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
     defer cancel()
 
-    query := `
+    updateSupplierProductquery := `
         UPDATE supplier_products 
         SET price = $1,
             discount_ratio = $2,
@@ -478,7 +515,7 @@ func (br *supplierRepository) UpdateSupplierProduct(ctx context.Context, product
     `
 
     _, err := br.GetDb(ctx).Exec(ctx,
-        query,
+        updateSupplierProductquery,
         product.Price,
         product.DiscountRatio,
         product.MinOrderQuantity,
