@@ -18,6 +18,22 @@ type SupplierOut struct {
 	Products    []SupplierProductOut `json:"products,omitempty"`
 }
 
+type SupplierProductOut struct {
+    ProductId        int64  `json:"product_id"`
+    Price            int64  `json:"price"`
+    DiscountRatio    int    `json:"discount_ratio"`
+    MinOrderQuantity int    `json:"min_order_quantity"`
+}
+
+type SupplierListOut struct {
+    Data  []*SupplierOut `json:"data"`
+    Total int64          `json:"total"`
+}
+
+type PingOut struct {
+	Data bool `json:"data"`
+}
+
 func ConvertSupplierToOut(s *Supplier) *SupplierOut {
     if s == nil {
         return nil
@@ -57,6 +73,19 @@ func ConvertSupplierToOut(s *Supplier) *SupplierOut {
     return out
 }
 
+func ConvertSuppliersToSearchOut(suppliers []*Supplier, total int64) *SupplierListOut {
+    out := &SupplierListOut{
+        Data:  make([]*SupplierOut, len(suppliers)),
+        Total: total,
+    }
+    
+    for i, s := range suppliers {
+        out.Data[i] = ConvertSupplierToOut(s)
+    }
+    
+    return out
+}
+
 func ConvertSupplierProductToOut(p *SupplierProduct) SupplierProductOut {
     return SupplierProductOut{
         ProductId:        p.ProductId,
@@ -64,16 +93,4 @@ func ConvertSupplierProductToOut(p *SupplierProduct) SupplierProductOut {
         DiscountRatio:    p.DiscountRatio,
         MinOrderQuantity: p.MinOrderQuantity,
     }
-}
-
-type SupplierProductOut struct {
-    ProductId        int64  `json:"product_id"`
-    Price            int64  `json:"price"`
-    DiscountRatio    int    `json:"discount_ratio"`
-    MinOrderQuantity int    `json:"min_order_quantity"`
-}
-
-type SupplierListOut struct {
-    Data  []*SupplierOut `json:"data"`
-    Total int64          `json:"total"`
 }

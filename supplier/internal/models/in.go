@@ -1,6 +1,9 @@
 package models
 
-import "database/sql"
+import (
+	"database/sql"
+	"time"
+)
 
 type SupplierCreateIn struct {
 	Name        string `json:"name" validate:"required"`
@@ -45,4 +48,37 @@ type SupplierProductAddIn struct {
 	Price            int64 `json:"price" validate:"required,gt=0"`
 	DiscountRatio    int   `json:"discount_ratio" validate:"gte=0,lte=100"`
 	MinOrderQuantity int   `json:"min_order_quantity" validate:"gt=0"`
+}
+
+type SupplierSearchIn struct {
+    Name        string         `json:"name"`
+    Address     string         `json:"address"`
+    Status      SupplierStatus `json:"status"`
+    NearLat     string         `json:"near_lat"`
+    NearLon     string         `json:"near_lon"`
+    Radius      int            `json:"radius"`
+    Timeout     time.Duration  `json:"-"`
+}
+
+func (s *SupplierSearchIn) ToFilter() *SuppliersFilter {
+    return &SuppliersFilter{
+        Name:    s.Name,
+        Address: s.Address,
+        Status:  s.Status,
+        NearLat: s.NearLat,
+        NearLon: s.NearLon,
+        Radius:  s.Radius,
+    }
+}
+
+type SupplierDeleteIn struct {
+    Id        int64 `json:"id" validate:"required"`
+    DeletedBy int64 `json:"deleted_by" validate:"required"`
+    Timeout   time.Duration `json:"-"`
+}
+
+// =============================================
+
+type PingIn struct {
+	Data struct{} `json:"data"`
 }

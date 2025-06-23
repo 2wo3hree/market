@@ -105,3 +105,21 @@ func SupplierStatusFromString(s string) SupplierStatus {
     }
 
 }
+
+func (s *Supplier) GetPhone2() string {
+   
+    if s.Phone2.Valid {
+        return s.Phone2.String
+    }
+
+    return ""
+}
+
+func (s *Supplier) GetDescription() string {
+    
+    if s.Description.Valid {
+        return s.Description.String
+    }
+    
+    return ""
+}
