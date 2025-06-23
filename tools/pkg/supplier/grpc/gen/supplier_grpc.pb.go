@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v3.21.12
-// source: pkg/supplier/supplier.proto
+// source: tools/pkg/supplier/supplier.proto
 
 package gen
 
@@ -345,7 +345,7 @@ var SupplierGrpcService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "pkg/supplier/supplier.proto",
+	Metadata: "tools/pkg/supplier/supplier.proto",
 }
 
 const (
@@ -451,5 +451,5 @@ var SupplierHealthGrpc_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "pkg/supplier/supplier.proto",
+	Metadata: "tools/pkg/supplier/supplier.proto",
 }

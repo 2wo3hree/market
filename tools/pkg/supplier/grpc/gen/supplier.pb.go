@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.6
 // 	protoc        v3.21.12
-// source: pkg/supplier/supplier.proto
+// source: tools/pkg/supplier/supplier.proto
 
 package gen
 
@@ -21,23 +21,26 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Main messages
+// Main messages (Request/Response)
 type SupplierSearchRequest struct {
-	state       protoimpl.MessageState `protogen:"open.v1"`
-	Name        string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Address     string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
-	Status      int32                  `protobuf:"varint,3,opt,name=status,proto3" json:"status,omitempty"`
-	Description string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Name    string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Address string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Status  int32                  `protobuf:"varint,3,opt,name=status,proto3" json:"status,omitempty"`
+	// Geo-filters
+	NearLat string `protobuf:"bytes,4,opt,name=near_lat,json=nearLat,proto3" json:"near_lat,omitempty"`
+	NearLon string `protobuf:"bytes,5,opt,name=near_lon,json=nearLon,proto3" json:"near_lon,omitempty"`
+	Radius  int32  `protobuf:"varint,6,opt,name=radius,proto3" json:"radius,omitempty"`
 	// Pagination
-	Limit         int64 `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
-	Offset        int64 `protobuf:"varint,6,opt,name=offset,proto3" json:"offset,omitempty"`
+	Limit         int64 `protobuf:"varint,7,opt,name=limit,proto3" json:"limit,omitempty"`
+	Offset        int64 `protobuf:"varint,8,opt,name=offset,proto3" json:"offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SupplierSearchRequest) Reset() {
 	*x = SupplierSearchRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[0]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -49,7 +52,7 @@ func (x *SupplierSearchRequest) String() string {
 func (*SupplierSearchRequest) ProtoMessage() {}
 
 func (x *SupplierSearchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[0]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -62,7 +65,7 @@ func (x *SupplierSearchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierSearchRequest.ProtoReflect.Descriptor instead.
 func (*SupplierSearchRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{0}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *SupplierSearchRequest) GetName() string {
@@ -86,11 +89,25 @@ func (x *SupplierSearchRequest) GetStatus() int32 {
 	return 0
 }
 
-func (x *SupplierSearchRequest) GetDescription() string {
+func (x *SupplierSearchRequest) GetNearLat() string {
 	if x != nil {
-		return x.Description
+		return x.NearLat
 	}
 	return ""
+}
+
+func (x *SupplierSearchRequest) GetNearLon() string {
+	if x != nil {
+		return x.NearLon
+	}
+	return ""
+}
+
+func (x *SupplierSearchRequest) GetRadius() int32 {
+	if x != nil {
+		return x.Radius
+	}
+	return 0
 }
 
 func (x *SupplierSearchRequest) GetLimit() int64 {
@@ -110,13 +127,14 @@ func (x *SupplierSearchRequest) GetOffset() int64 {
 type SupplierSearchResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*SupplierResponse    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SupplierSearchResponse) Reset() {
 	*x = SupplierSearchResponse{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[1]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -128,7 +146,7 @@ func (x *SupplierSearchResponse) String() string {
 func (*SupplierSearchResponse) ProtoMessage() {}
 
 func (x *SupplierSearchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[1]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -141,7 +159,7 @@ func (x *SupplierSearchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierSearchResponse.ProtoReflect.Descriptor instead.
 func (*SupplierSearchResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{1}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *SupplierSearchResponse) GetData() []*SupplierResponse {
@@ -149,6 +167,13 @@ func (x *SupplierSearchResponse) GetData() []*SupplierResponse {
 		return x.Data
 	}
 	return nil
+}
+
+func (x *SupplierSearchResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
 }
 
 type SupplierResponse struct {
@@ -166,13 +191,14 @@ type SupplierResponse struct {
 	CreatedBy     int64                  `protobuf:"varint,11,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
 	UpdatedAt     string                 `protobuf:"bytes,12,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	UpdatedBy     int64                  `protobuf:"varint,13,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
+	Products      []*SupplierProduct     `protobuf:"bytes,14,rep,name=products,proto3" json:"products,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SupplierResponse) Reset() {
 	*x = SupplierResponse{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[2]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -184,7 +210,7 @@ func (x *SupplierResponse) String() string {
 func (*SupplierResponse) ProtoMessage() {}
 
 func (x *SupplierResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[2]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -197,7 +223,7 @@ func (x *SupplierResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierResponse.ProtoReflect.Descriptor instead.
 func (*SupplierResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{2}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *SupplierResponse) GetId() int64 {
@@ -291,6 +317,13 @@ func (x *SupplierResponse) GetUpdatedBy() int64 {
 	return 0
 }
 
+func (x *SupplierResponse) GetProducts() []*SupplierProduct {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
 type SupplierItemRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -300,7 +333,7 @@ type SupplierItemRequest struct {
 
 func (x *SupplierItemRequest) Reset() {
 	*x = SupplierItemRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[3]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +345,7 @@ func (x *SupplierItemRequest) String() string {
 func (*SupplierItemRequest) ProtoMessage() {}
 
 func (x *SupplierItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[3]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +358,7 @@ func (x *SupplierItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierItemRequest.ProtoReflect.Descriptor instead.
 func (*SupplierItemRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{3}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *SupplierItemRequest) GetId() int64 {
@@ -352,7 +385,7 @@ type SupplierCreateRequest struct {
 
 func (x *SupplierCreateRequest) Reset() {
 	*x = SupplierCreateRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[4]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -364,7 +397,7 @@ func (x *SupplierCreateRequest) String() string {
 func (*SupplierCreateRequest) ProtoMessage() {}
 
 func (x *SupplierCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[4]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -377,7 +410,7 @@ func (x *SupplierCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierCreateRequest.ProtoReflect.Descriptor instead.
 func (*SupplierCreateRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{4}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *SupplierCreateRequest) GetName() string {
@@ -461,7 +494,7 @@ type SupplierUpdateRequest struct {
 
 func (x *SupplierUpdateRequest) Reset() {
 	*x = SupplierUpdateRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[5]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -473,7 +506,7 @@ func (x *SupplierUpdateRequest) String() string {
 func (*SupplierUpdateRequest) ProtoMessage() {}
 
 func (x *SupplierUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[5]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -486,7 +519,7 @@ func (x *SupplierUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierUpdateRequest.ProtoReflect.Descriptor instead.
 func (*SupplierUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{5}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SupplierUpdateRequest) GetId() int64 {
@@ -569,7 +602,7 @@ type SupplierDeleteRequest struct {
 
 func (x *SupplierDeleteRequest) Reset() {
 	*x = SupplierDeleteRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[6]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -581,7 +614,7 @@ func (x *SupplierDeleteRequest) String() string {
 func (*SupplierDeleteRequest) ProtoMessage() {}
 
 func (x *SupplierDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[6]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -594,7 +627,7 @@ func (x *SupplierDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierDeleteRequest.ProtoReflect.Descriptor instead.
 func (*SupplierDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{6}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *SupplierDeleteRequest) GetId() int64 {
@@ -620,7 +653,7 @@ type SupplierDeleteResponse struct {
 
 func (x *SupplierDeleteResponse) Reset() {
 	*x = SupplierDeleteResponse{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[7]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -632,7 +665,7 @@ func (x *SupplierDeleteResponse) String() string {
 func (*SupplierDeleteResponse) ProtoMessage() {}
 
 func (x *SupplierDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[7]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -645,7 +678,7 @@ func (x *SupplierDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierDeleteResponse.ProtoReflect.Descriptor instead.
 func (*SupplierDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{7}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *SupplierDeleteResponse) GetTime() string {
@@ -665,7 +698,7 @@ type SupplierProductsRequest struct {
 
 func (x *SupplierProductsRequest) Reset() {
 	*x = SupplierProductsRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[8]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -677,7 +710,7 @@ func (x *SupplierProductsRequest) String() string {
 func (*SupplierProductsRequest) ProtoMessage() {}
 
 func (x *SupplierProductsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[8]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -690,7 +723,7 @@ func (x *SupplierProductsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierProductsRequest.ProtoReflect.Descriptor instead.
 func (*SupplierProductsRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{8}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SupplierProductsRequest) GetSupplierId() int64 {
@@ -709,7 +742,7 @@ type SupplierProductsResponse struct {
 
 func (x *SupplierProductsResponse) Reset() {
 	*x = SupplierProductsResponse{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[9]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -721,7 +754,7 @@ func (x *SupplierProductsResponse) String() string {
 func (*SupplierProductsResponse) ProtoMessage() {}
 
 func (x *SupplierProductsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[9]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -734,7 +767,7 @@ func (x *SupplierProductsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierProductsResponse.ProtoReflect.Descriptor instead.
 func (*SupplierProductsResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{9}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SupplierProductsResponse) GetProducts() []*SupplierProduct {
@@ -747,18 +780,19 @@ func (x *SupplierProductsResponse) GetProducts() []*SupplierProduct {
 type SupplierProduct struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Id               int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	ProductId        int64                  `protobuf:"varint,2,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
-	Price            int64                  `protobuf:"varint,3,opt,name=price,proto3" json:"price,omitempty"`
-	DiscountRatio    int32                  `protobuf:"varint,4,opt,name=discount_ratio,json=discountRatio,proto3" json:"discount_ratio,omitempty"`
-	MinOrderQuantity int32                  `protobuf:"varint,5,opt,name=min_order_quantity,json=minOrderQuantity,proto3" json:"min_order_quantity,omitempty"`
-	Description      string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	SupplierId       int64                  `protobuf:"varint,2,opt,name=supplier_id,json=supplierId,proto3" json:"supplier_id,omitempty"`
+	ProductId        int64                  `protobuf:"varint,3,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	Price            int64                  `protobuf:"varint,4,opt,name=price,proto3" json:"price,omitempty"`
+	DiscountRatio    int32                  `protobuf:"varint,5,opt,name=discount_ratio,json=discountRatio,proto3" json:"discount_ratio,omitempty"`
+	MinOrderQuantity int32                  `protobuf:"varint,6,opt,name=min_order_quantity,json=minOrderQuantity,proto3" json:"min_order_quantity,omitempty"`
+	CreatedAt        string                 `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
 func (x *SupplierProduct) Reset() {
 	*x = SupplierProduct{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[10]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -770,7 +804,7 @@ func (x *SupplierProduct) String() string {
 func (*SupplierProduct) ProtoMessage() {}
 
 func (x *SupplierProduct) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[10]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -783,12 +817,19 @@ func (x *SupplierProduct) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierProduct.ProtoReflect.Descriptor instead.
 func (*SupplierProduct) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{10}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *SupplierProduct) GetId() int64 {
 	if x != nil {
 		return x.Id
+	}
+	return 0
+}
+
+func (x *SupplierProduct) GetSupplierId() int64 {
+	if x != nil {
+		return x.SupplierId
 	}
 	return 0
 }
@@ -821,11 +862,119 @@ func (x *SupplierProduct) GetMinOrderQuantity() int32 {
 	return 0
 }
 
-func (x *SupplierProduct) GetDescription() string {
+func (x *SupplierProduct) GetCreatedAt() string {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return ""
+}
+
+type SuppliersFilter struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Status        int32                  `protobuf:"varint,3,opt,name=status,proto3" json:"status,omitempty"`
+	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	NearLat       string                 `protobuf:"bytes,5,opt,name=near_lat,json=nearLat,proto3" json:"near_lat,omitempty"`
+	NearLon       string                 `protobuf:"bytes,6,opt,name=near_lon,json=nearLon,proto3" json:"near_lon,omitempty"`
+	Radius        int32                  `protobuf:"varint,7,opt,name=radius,proto3" json:"radius,omitempty"`
+	Limit         int64                  `protobuf:"varint,8,opt,name=limit,proto3" json:"limit,omitempty"`
+	Offset        int64                  `protobuf:"varint,9,opt,name=offset,proto3" json:"offset,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SuppliersFilter) Reset() {
+	*x = SuppliersFilter{}
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuppliersFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuppliersFilter) ProtoMessage() {}
+
+func (x *SuppliersFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuppliersFilter.ProtoReflect.Descriptor instead.
+func (*SuppliersFilter) Descriptor() ([]byte, []int) {
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *SuppliersFilter) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SuppliersFilter) GetAddress() string {
+	if x != nil {
+		return x.Address
+	}
+	return ""
+}
+
+func (x *SuppliersFilter) GetStatus() int32 {
+	if x != nil {
+		return x.Status
+	}
+	return 0
+}
+
+func (x *SuppliersFilter) GetDescription() string {
 	if x != nil {
 		return x.Description
 	}
 	return ""
+}
+
+func (x *SuppliersFilter) GetNearLat() string {
+	if x != nil {
+		return x.NearLat
+	}
+	return ""
+}
+
+func (x *SuppliersFilter) GetNearLon() string {
+	if x != nil {
+		return x.NearLon
+	}
+	return ""
+}
+
+func (x *SuppliersFilter) GetRadius() int32 {
+	if x != nil {
+		return x.Radius
+	}
+	return 0
+}
+
+func (x *SuppliersFilter) GetLimit() int64 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+func (x *SuppliersFilter) GetOffset() int64 {
+	if x != nil {
+		return x.Offset
+	}
+	return 0
 }
 
 // Order processing
@@ -841,7 +990,7 @@ type OrderProcessedEvent struct {
 
 func (x *OrderProcessedEvent) Reset() {
 	*x = OrderProcessedEvent{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[11]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -853,7 +1002,7 @@ func (x *OrderProcessedEvent) String() string {
 func (*OrderProcessedEvent) ProtoMessage() {}
 
 func (x *OrderProcessedEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[11]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -866,7 +1015,7 @@ func (x *OrderProcessedEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderProcessedEvent.ProtoReflect.Descriptor instead.
 func (*OrderProcessedEvent) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{11}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *OrderProcessedEvent) GetSupplierId() int64 {
@@ -908,7 +1057,7 @@ type OrderItem struct {
 
 func (x *OrderItem) Reset() {
 	*x = OrderItem{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[12]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -920,7 +1069,7 @@ func (x *OrderItem) String() string {
 func (*OrderItem) ProtoMessage() {}
 
 func (x *OrderItem) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[12]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -933,7 +1082,7 @@ func (x *OrderItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderItem.ProtoReflect.Descriptor instead.
 func (*OrderItem) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{12}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *OrderItem) GetProductId() int64 {
@@ -965,7 +1114,7 @@ type Empty struct {
 
 func (x *Empty) Reset() {
 	*x = Empty{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[13]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -977,7 +1126,7 @@ func (x *Empty) String() string {
 func (*Empty) ProtoMessage() {}
 
 func (x *Empty) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[13]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -990,7 +1139,7 @@ func (x *Empty) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Empty.ProtoReflect.Descriptor instead.
 func (*Empty) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{13}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{14}
 }
 
 // Health check
@@ -1002,7 +1151,7 @@ type PingRequest struct {
 
 func (x *PingRequest) Reset() {
 	*x = PingRequest{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[14]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1014,7 +1163,7 @@ func (x *PingRequest) String() string {
 func (*PingRequest) ProtoMessage() {}
 
 func (x *PingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[14]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1027,7 +1176,7 @@ func (x *PingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingRequest.ProtoReflect.Descriptor instead.
 func (*PingRequest) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{14}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{15}
 }
 
 type PingResponse struct {
@@ -1039,7 +1188,7 @@ type PingResponse struct {
 
 func (x *PingResponse) Reset() {
 	*x = PingResponse{}
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[15]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1051,7 +1200,7 @@ func (x *PingResponse) String() string {
 func (*PingResponse) ProtoMessage() {}
 
 func (x *PingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_supplier_supplier_proto_msgTypes[15]
+	mi := &file_tools_pkg_supplier_supplier_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1064,7 +1213,7 @@ func (x *PingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingResponse.ProtoReflect.Descriptor instead.
 func (*PingResponse) Descriptor() ([]byte, []int) {
-	return file_pkg_supplier_supplier_proto_rawDescGZIP(), []int{15}
+	return file_tools_pkg_supplier_supplier_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PingResponse) GetData() bool {
@@ -1074,20 +1223,23 @@ func (x *PingResponse) GetData() bool {
 	return false
 }
 
-var File_pkg_supplier_supplier_proto protoreflect.FileDescriptor
+var File_tools_pkg_supplier_supplier_proto protoreflect.FileDescriptor
 
-const file_pkg_supplier_supplier_proto_rawDesc = "" +
+const file_tools_pkg_supplier_supplier_proto_rawDesc = "" +
 	"\n" +
-	"\x1bpkg/supplier/supplier.proto\x12\bsupplier\"\xad\x01\n" +
+	"!tools/pkg/supplier/supplier.proto\x12\bsupplier\"\xd9\x01\n" +
 	"\x15SupplierSearchRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
 	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\x05R\x06status\x12 \n" +
-	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x14\n" +
-	"\x05limit\x18\x05 \x01(\x03R\x05limit\x12\x16\n" +
-	"\x06offset\x18\x06 \x01(\x03R\x06offset\"H\n" +
+	"\x06status\x18\x03 \x01(\x05R\x06status\x12\x19\n" +
+	"\bnear_lat\x18\x04 \x01(\tR\anearLat\x12\x19\n" +
+	"\bnear_lon\x18\x05 \x01(\tR\anearLon\x12\x16\n" +
+	"\x06radius\x18\x06 \x01(\x05R\x06radius\x12\x14\n" +
+	"\x05limit\x18\a \x01(\x03R\x05limit\x12\x16\n" +
+	"\x06offset\x18\b \x01(\x03R\x06offset\"^\n" +
 	"\x16SupplierSearchResponse\x12.\n" +
-	"\x04data\x18\x01 \x03(\v2\x1a.supplier.SupplierResponseR\x04data\"\xda\x02\n" +
+	"\x04data\x18\x01 \x03(\v2\x1a.supplier.SupplierResponseR\x04data\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\x91\x03\n" +
 	"\x10SupplierResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -1106,7 +1258,8 @@ const file_pkg_supplier_supplier_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\f \x01(\tR\tupdatedAt\x12\x1d\n" +
 	"\n" +
-	"updated_by\x18\r \x01(\x03R\tupdatedBy\"%\n" +
+	"updated_by\x18\r \x01(\x03R\tupdatedBy\x125\n" +
+	"\bproducts\x18\x0e \x03(\v2\x19.supplier.SupplierProductR\bproducts\"%\n" +
 	"\x13SupplierItemRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\"\xf2\x01\n" +
 	"\x15SupplierCreateRequest\x12\x12\n" +
@@ -1143,15 +1296,28 @@ const file_pkg_supplier_supplier_proto_rawDesc = "" +
 	"\vsupplier_id\x18\x01 \x01(\x03R\n" +
 	"supplierId\"Q\n" +
 	"\x18SupplierProductsResponse\x125\n" +
-	"\bproducts\x18\x01 \x03(\v2\x19.supplier.SupplierProductR\bproducts\"\xcd\x01\n" +
+	"\bproducts\x18\x01 \x03(\v2\x19.supplier.SupplierProductR\bproducts\"\xeb\x01\n" +
 	"\x0fSupplierProduct\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1d\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1f\n" +
+	"\vsupplier_id\x18\x02 \x01(\x03R\n" +
+	"supplierId\x12\x1d\n" +
 	"\n" +
-	"product_id\x18\x02 \x01(\x03R\tproductId\x12\x14\n" +
-	"\x05price\x18\x03 \x01(\x03R\x05price\x12%\n" +
-	"\x0ediscount_ratio\x18\x04 \x01(\x05R\rdiscountRatio\x12,\n" +
-	"\x12min_order_quantity\x18\x05 \x01(\x05R\x10minOrderQuantity\x12 \n" +
-	"\vdescription\x18\x06 \x01(\tR\vdescription\"\x9f\x01\n" +
+	"product_id\x18\x03 \x01(\x03R\tproductId\x12\x14\n" +
+	"\x05price\x18\x04 \x01(\x03R\x05price\x12%\n" +
+	"\x0ediscount_ratio\x18\x05 \x01(\x05R\rdiscountRatio\x12,\n" +
+	"\x12min_order_quantity\x18\x06 \x01(\x05R\x10minOrderQuantity\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\a \x01(\tR\tcreatedAt\"\xf5\x01\n" +
+	"\x0fSuppliersFilter\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
+	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\x05R\x06status\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x19\n" +
+	"\bnear_lat\x18\x05 \x01(\tR\anearLat\x12\x19\n" +
+	"\bnear_lon\x18\x06 \x01(\tR\anearLon\x12\x16\n" +
+	"\x06radius\x18\a \x01(\x05R\x06radius\x12\x14\n" +
+	"\x05limit\x18\b \x01(\x03R\x05limit\x12\x16\n" +
+	"\x06offset\x18\t \x01(\x03R\x06offset\"\x9f\x01\n" +
 	"\x13OrderProcessedEvent\x12\x1f\n" +
 	"\vsupplier_id\x18\x01 \x01(\x03R\n" +
 	"supplierId\x12\x19\n" +
@@ -1183,19 +1349,19 @@ const file_pkg_supplier_supplier_proto_rawDesc = "" +
 	"\bPingGrpc\x12\x15.supplier.PingRequest\x1a\x16.supplier.PingResponse\"\x00B\x19Z\x17./pkg/supplier/grpc/genb\x06proto3"
 
 var (
-	file_pkg_supplier_supplier_proto_rawDescOnce sync.Once
-	file_pkg_supplier_supplier_proto_rawDescData []byte
+	file_tools_pkg_supplier_supplier_proto_rawDescOnce sync.Once
+	file_tools_pkg_supplier_supplier_proto_rawDescData []byte
 )
 
-func file_pkg_supplier_supplier_proto_rawDescGZIP() []byte {
-	file_pkg_supplier_supplier_proto_rawDescOnce.Do(func() {
-		file_pkg_supplier_supplier_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_pkg_supplier_supplier_proto_rawDesc), len(file_pkg_supplier_supplier_proto_rawDesc)))
+func file_tools_pkg_supplier_supplier_proto_rawDescGZIP() []byte {
+	file_tools_pkg_supplier_supplier_proto_rawDescOnce.Do(func() {
+		file_tools_pkg_supplier_supplier_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_tools_pkg_supplier_supplier_proto_rawDesc), len(file_tools_pkg_supplier_supplier_proto_rawDesc)))
 	})
-	return file_pkg_supplier_supplier_proto_rawDescData
+	return file_tools_pkg_supplier_supplier_proto_rawDescData
 }
 
-var file_pkg_supplier_supplier_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
-var file_pkg_supplier_supplier_proto_goTypes = []any{
+var file_tools_pkg_supplier_supplier_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_tools_pkg_supplier_supplier_proto_goTypes = []any{
 	(*SupplierSearchRequest)(nil),    // 0: supplier.SupplierSearchRequest
 	(*SupplierSearchResponse)(nil),   // 1: supplier.SupplierSearchResponse
 	(*SupplierResponse)(nil),         // 2: supplier.SupplierResponse
@@ -1207,59 +1373,61 @@ var file_pkg_supplier_supplier_proto_goTypes = []any{
 	(*SupplierProductsRequest)(nil),  // 8: supplier.SupplierProductsRequest
 	(*SupplierProductsResponse)(nil), // 9: supplier.SupplierProductsResponse
 	(*SupplierProduct)(nil),          // 10: supplier.SupplierProduct
-	(*OrderProcessedEvent)(nil),      // 11: supplier.OrderProcessedEvent
-	(*OrderItem)(nil),                // 12: supplier.OrderItem
-	(*Empty)(nil),                    // 13: supplier.Empty
-	(*PingRequest)(nil),              // 14: supplier.PingRequest
-	(*PingResponse)(nil),             // 15: supplier.PingResponse
+	(*SuppliersFilter)(nil),          // 11: supplier.SuppliersFilter
+	(*OrderProcessedEvent)(nil),      // 12: supplier.OrderProcessedEvent
+	(*OrderItem)(nil),                // 13: supplier.OrderItem
+	(*Empty)(nil),                    // 14: supplier.Empty
+	(*PingRequest)(nil),              // 15: supplier.PingRequest
+	(*PingResponse)(nil),             // 16: supplier.PingResponse
 }
-var file_pkg_supplier_supplier_proto_depIdxs = []int32{
+var file_tools_pkg_supplier_supplier_proto_depIdxs = []int32{
 	2,  // 0: supplier.SupplierSearchResponse.data:type_name -> supplier.SupplierResponse
-	10, // 1: supplier.SupplierProductsResponse.products:type_name -> supplier.SupplierProduct
-	12, // 2: supplier.OrderProcessedEvent.items:type_name -> supplier.OrderItem
-	0,  // 3: supplier.SupplierGrpcService.SearchGrpc:input_type -> supplier.SupplierSearchRequest
-	3,  // 4: supplier.SupplierGrpcService.ItemGrpc:input_type -> supplier.SupplierItemRequest
-	4,  // 5: supplier.SupplierGrpcService.CreateGrpc:input_type -> supplier.SupplierCreateRequest
-	5,  // 6: supplier.SupplierGrpcService.UpdateGrpc:input_type -> supplier.SupplierUpdateRequest
-	6,  // 7: supplier.SupplierGrpcService.DeleteGrpc:input_type -> supplier.SupplierDeleteRequest
-	8,  // 8: supplier.SupplierGrpcService.GetProductsGrpc:input_type -> supplier.SupplierProductsRequest
-	11, // 9: supplier.SupplierGrpcService.HandleOrderProcessedGrpc:input_type -> supplier.OrderProcessedEvent
-	14, // 10: supplier.SupplierHealthGrpc.PingGrpc:input_type -> supplier.PingRequest
-	1,  // 11: supplier.SupplierGrpcService.SearchGrpc:output_type -> supplier.SupplierSearchResponse
-	2,  // 12: supplier.SupplierGrpcService.ItemGrpc:output_type -> supplier.SupplierResponse
-	2,  // 13: supplier.SupplierGrpcService.CreateGrpc:output_type -> supplier.SupplierResponse
-	2,  // 14: supplier.SupplierGrpcService.UpdateGrpc:output_type -> supplier.SupplierResponse
-	7,  // 15: supplier.SupplierGrpcService.DeleteGrpc:output_type -> supplier.SupplierDeleteResponse
-	9,  // 16: supplier.SupplierGrpcService.GetProductsGrpc:output_type -> supplier.SupplierProductsResponse
-	13, // 17: supplier.SupplierGrpcService.HandleOrderProcessedGrpc:output_type -> supplier.Empty
-	15, // 18: supplier.SupplierHealthGrpc.PingGrpc:output_type -> supplier.PingResponse
-	11, // [11:19] is the sub-list for method output_type
-	3,  // [3:11] is the sub-list for method input_type
-	3,  // [3:3] is the sub-list for extension type_name
-	3,  // [3:3] is the sub-list for extension extendee
-	0,  // [0:3] is the sub-list for field type_name
+	10, // 1: supplier.SupplierResponse.products:type_name -> supplier.SupplierProduct
+	10, // 2: supplier.SupplierProductsResponse.products:type_name -> supplier.SupplierProduct
+	13, // 3: supplier.OrderProcessedEvent.items:type_name -> supplier.OrderItem
+	0,  // 4: supplier.SupplierGrpcService.SearchGrpc:input_type -> supplier.SupplierSearchRequest
+	3,  // 5: supplier.SupplierGrpcService.ItemGrpc:input_type -> supplier.SupplierItemRequest
+	4,  // 6: supplier.SupplierGrpcService.CreateGrpc:input_type -> supplier.SupplierCreateRequest
+	5,  // 7: supplier.SupplierGrpcService.UpdateGrpc:input_type -> supplier.SupplierUpdateRequest
+	6,  // 8: supplier.SupplierGrpcService.DeleteGrpc:input_type -> supplier.SupplierDeleteRequest
+	8,  // 9: supplier.SupplierGrpcService.GetProductsGrpc:input_type -> supplier.SupplierProductsRequest
+	12, // 10: supplier.SupplierGrpcService.HandleOrderProcessedGrpc:input_type -> supplier.OrderProcessedEvent
+	15, // 11: supplier.SupplierHealthGrpc.PingGrpc:input_type -> supplier.PingRequest
+	1,  // 12: supplier.SupplierGrpcService.SearchGrpc:output_type -> supplier.SupplierSearchResponse
+	2,  // 13: supplier.SupplierGrpcService.ItemGrpc:output_type -> supplier.SupplierResponse
+	2,  // 14: supplier.SupplierGrpcService.CreateGrpc:output_type -> supplier.SupplierResponse
+	2,  // 15: supplier.SupplierGrpcService.UpdateGrpc:output_type -> supplier.SupplierResponse
+	7,  // 16: supplier.SupplierGrpcService.DeleteGrpc:output_type -> supplier.SupplierDeleteResponse
+	9,  // 17: supplier.SupplierGrpcService.GetProductsGrpc:output_type -> supplier.SupplierProductsResponse
+	14, // 18: supplier.SupplierGrpcService.HandleOrderProcessedGrpc:output_type -> supplier.Empty
+	16, // 19: supplier.SupplierHealthGrpc.PingGrpc:output_type -> supplier.PingResponse
+	12, // [12:20] is the sub-list for method output_type
+	4,  // [4:12] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
-func init() { file_pkg_supplier_supplier_proto_init() }
-func file_pkg_supplier_supplier_proto_init() {
-	if File_pkg_supplier_supplier_proto != nil {
+func init() { file_tools_pkg_supplier_supplier_proto_init() }
+func file_tools_pkg_supplier_supplier_proto_init() {
+	if File_tools_pkg_supplier_supplier_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_supplier_supplier_proto_rawDesc), len(file_pkg_supplier_supplier_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tools_pkg_supplier_supplier_proto_rawDesc), len(file_tools_pkg_supplier_supplier_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   2,
 		},
-		GoTypes:           file_pkg_supplier_supplier_proto_goTypes,
-		DependencyIndexes: file_pkg_supplier_supplier_proto_depIdxs,
-		MessageInfos:      file_pkg_supplier_supplier_proto_msgTypes,
+		GoTypes:           file_tools_pkg_supplier_supplier_proto_goTypes,
+		DependencyIndexes: file_tools_pkg_supplier_supplier_proto_depIdxs,
+		MessageInfos:      file_tools_pkg_supplier_supplier_proto_msgTypes,
 	}.Build()
-	File_pkg_supplier_supplier_proto = out.File
-	file_pkg_supplier_supplier_proto_goTypes = nil
-	file_pkg_supplier_supplier_proto_depIdxs = nil
+	File_tools_pkg_supplier_supplier_proto = out.File
+	file_tools_pkg_supplier_supplier_proto_goTypes = nil
+	file_tools_pkg_supplier_supplier_proto_depIdxs = nil
 }
