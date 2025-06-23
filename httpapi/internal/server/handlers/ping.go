@@ -9,6 +9,7 @@ import (
 	"go.uber.org/zap"
 	"httpapi/internal/clients/service/catalog"
 	"httpapi/internal/models"
+	"httpapi/internal/tools"
 )
 
 // HealthHandlers handler для ping проверки работоспособности сервисов
@@ -24,7 +25,7 @@ func NewHealthHandlers(healthService catalog.HealthServices, timeout time.Durati
 
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 
 	return &HealthHandlers{

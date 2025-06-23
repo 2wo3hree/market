@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
 
   http-api:
@@ -8,7 +6,7 @@ services:
       context: ../
       dockerfile: ./httpapi/Dockerfile
     volumes:
-      - /home/olga/dop/market_system/tools:/dis/tools
+      - ../tools:/dis/tools
     env_file:
       - .env
     ports:
