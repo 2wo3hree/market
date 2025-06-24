@@ -36,7 +36,7 @@ func main() {
 	go func() {
 		defer wg.Done()
 
-		// set rpc/grpc client
+		// set rpc/grpc client for catalog
 		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
 		if err != nil {
 			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
@@ -44,6 +44,16 @@ func main() {
 
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
+
+		// set rpc/grpc client for supplier
+		supplierClient, supplierHealthClient, err := clients.SetSupplierClient(cfg.SupplierServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect supplier server", err)
+		}
+
+		servicesClients.SetSupplierService(supplierClient)
+		servicesClients.SetSupplierHealthService(supplierHealthClient)
+
 	}()
 	wg.Wait()
 
@@ -58,25 +68,55 @@ func main() {
 
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
-	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
-	supplierHandler := handlers.NewSupplierHandlers(decoder, servicesClients.GetSupplierService(), timeoutWrite, logger)
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), timeoutWrite, logger)
+	
+	catalogHandler := handlers.NewCatalogHandlers(
+		decoder, 
+		servicesClients.GetCatalogService(), 
+		timeoutWrite, 
+		logger,
+	)
+
+	supplierHandler := handlers.NewSupplierHandlers(
+		decoder, 
+		servicesClients.GetSupplierService(), 
+		timeoutWrite, 
+		logger,
+	)
+
+	healthHandler := handlers.NewHealthHandlers(
+		servicesClients.GetHealthService(), 
+		timeoutWrite, 
+		logger,
+	)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
+	server.AddSwaggerRoute(webServer, logger)
+	
 	server.AddCatalogApiRoutes(
 		webServer, 
 		&responder, 
 		catalogHandler, 
-		supplierHandler,
+		healthHandler, 
+		logger,
+	)
+
+	server.AddSupplierApiRoutes(
+		webServer, 
+		&responder, 
+		supplierHandler, 
 		healthHandler, 
 		logger,
 	)
 
 	// запуск публичного web-сервера
-	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
+	addr := fmt.Sprintf(
+		"%s:%s", 
+		cfg.HttpApiServerConfig.ServerHost, 
+		cfg.HttpApiServerConfig.ServerPort,
+	)
 	if err := webServer.Listen(addr); err != nil {
 		log.Panic(err)
 	}
