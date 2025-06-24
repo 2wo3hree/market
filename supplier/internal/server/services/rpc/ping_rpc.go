@@ -1,4 +1,4 @@
-package services
+package rpc
 
 import (
 	"go.uber.org/zap"
