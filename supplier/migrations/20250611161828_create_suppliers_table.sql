@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS supplier_products(
 );
 
 CREATE INDEX idx_supplier_products_supplier ON supplier_products(supplier_id) WHERE deleted_at IS NULL;
-CREATE INDEX idx_supplier_products_product ON supplier_products(products_id) WHERE deleted_at IS NULL;
+CREATE INDEX idx_supplier_products_product ON supplier_products(product_id) WHERE deleted_at IS NULL;
 -- +goose StatementEnd
 
 -- +goose Down
