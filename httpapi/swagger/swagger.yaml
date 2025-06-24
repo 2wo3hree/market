@@ -55,6 +55,80 @@ definitions:
       parent_id:
         type: integer
     type: object
+  dto.SearchWarehousesRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      limit:
+        type: integer
+      lon:
+        type: string
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+    type: object
+  dto.Warehouse:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      id:
+        type: integer
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  dto.WarehouseRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+    type: object
+  dto.WarehouseResponse:
+    properties:
+      details:
+        $ref: '#/definitions/httptools.Details'
+      item:
+        $ref: '#/definitions/dto.Warehouse'
+    type: object
   httptools.Details:
     properties:
       total:
@@ -269,4 +343,198 @@ paths:
       summary: возвращает bool ответ catalog сервера о работоспособности
       tags:
       - Health
+  /v1/warehouse:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание нового склада
+      operationId: warehouse-create
+      parameters:
+      - description: warehouse info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.WarehouseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.WarehouseResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание нового склада
+      tags:
+      - Warehouse
+  /v1/warehouse/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении склада
+      operationId: warehouse-delete
+      parameters:
+      - description: warehouse id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении склада
+      tags:
+      - Warehouse
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение склада по идентификатору
+      operationId: warehouse-item
+      parameters:
+      - description: warehouse id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.WarehouseResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает склад по идентификатору
+      tags:
+      - Warehouse
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление склада
+      operationId: warehouse-update
+      parameters:
+      - description: permission id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: repository info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.WarehouseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.WarehouseResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляение склада
+      tags:
+      - Warehouse
+  /v1/warehouse/ping/:
+    get:
+      consumes:
+      - application/json
+      description: запрос ping ответ warehouse сервера о работоспособности
+      operationId: health-warehouse-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: возвращает bool ответ warehouse сервера о работоспособности
+      tags:
+      - Health
+  /v1/warehouse/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск складов
+      operationId: warehouse-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SearchWarehousesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            items:
+              $ref: '#/definitions/dto.Warehouse'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список складов
+      tags:
+      - Warehouse
 swagger: "2.0"

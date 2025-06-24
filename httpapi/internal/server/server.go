@@ -5,6 +5,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
+	fiberSwagger "github.com/swaggo/fiber-swagger"
 
 	"httpapi/internal/config"
 	"httpapi/internal/server/handlers"
@@ -29,18 +30,34 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 	logger.Info("http server started", zap.String("host", cfg.HttpApiServerConfig.ServerHost),
 		zap.String("port", cfg.HttpApiServerConfig.ServerPort))
 
+	// Вынесем в конструктор, т.к. если инициализировать в каждом отдельном API сервиса
+	// то происходит повторение отображений записей в логах
+	app.Use(middleware.Logging(logger))
+
 	return app
 }
 
 // AddCatalogApiRoutes добавляет роуты к внутреннему серверу catalog
 func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogHandlers *handlers.CatalogHandlers,
-	healthHandlers *handlers.HealthHandlers, logger *zap.Logger) {
+	healthHandlers *handlers.HealthHandlers) {
 
 	// общий роутер для сервера
 	//router := app.Use(recover.New())
-	router := app.Use(middleware.Logging(logger))
+	//router := app.Use(middleware.Logging(logger))
 
 	// верси Catalog API v1
-	catalogRouterV1 := router.Group("/v1/catalog/")
+	catalogRouterV1 := app.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
+}
+
+func AddSwaggerRoute(app *fiber.App) {
+	app.Get("/swagger/*", fiberSwagger.WrapHandler)
+}
+
+// AddWarehouseApiRoutes добавляет роуты к внутреннему серверу warehouse
+func AddWarehouseApiRoutes(app *fiber.App, response *httptools.Responder, warehouseHandlers *handlers.WarehouseHandlers,
+	healthHandlers *handlers.HealthHandlers) {
+
+	warehouseRouterV1 := app.Group("/v1/warehouse")
+	addWarehouseRoutesV1(warehouseRouterV1, *response, warehouseHandlers, healthHandlers)
 }

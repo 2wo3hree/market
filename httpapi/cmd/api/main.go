@@ -2,14 +2,13 @@ package main
 
 import (
 	"fmt"
-	"log"
-	"os"
-	"sync"
-
 	jsoniter "github.com/json-iterator/go"
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
 	"github.com/market/tools/pkg/httptools"
+	"log"
+	"os"
+	"sync"
 
 	"httpapi/internal/clients"
 	"httpapi/internal/config"
@@ -35,14 +34,13 @@ func main() {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-
-		// set rpc/grpc client
-		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		// set rpc client
+		warehouseClient, healthClient, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
 		}
 
-		servicesClients.SetCatalogService(catalogClient)
+		servicesClients.SetWarehouseService(warehouseClient)
 		servicesClients.SetHealthService(healthClient)
 	}()
 	wg.Wait()
@@ -58,14 +56,19 @@ func main() {
 
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
+	// инициализация catalog handlers
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), timeoutWrite, logger)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
+	// инициализация warehouse handlers
+	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
+	server.AddSwaggerRoute(webServer)
+	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)

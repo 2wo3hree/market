@@ -46,7 +46,8 @@ services:
       context: ../
       dockerfile: ./catalog/Dockerfile
     volumes:
-      - /home/olga/dop/market_system/tools:/app/tools
+      # default: /home/olga/dop/market_system/tools:/app/tools
+      - /home/maria/go/market_system_2/tools:/app/tools
     env_file:
       - .env
     ports:
