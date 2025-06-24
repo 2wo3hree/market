@@ -31,7 +31,7 @@ func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supp
 
 	router.Get("/swagger/*", fiberSwagger.WrapHandler)
 
-	supplierGroup := router.Group("/suppliers") // TODO - ask and check the TZ
+	supplierGroup := router.Group("/suppliers")
 	supplierGroup.Add("POST", "/search", response.OutputJSONWrapper(supplierHandlers.Search))
 	supplierGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Item))
 	supplierGroup.Add("PUT", "", response.OutputJSONWrapper(supplierHandlers.Create))

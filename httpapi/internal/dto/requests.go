@@ -77,33 +77,34 @@ func (r *SearchCategoriesRequest) ToModel() *models.CategorySearchIn {
 	}
 }
 
-// SuppliersRequest запрос на создание / редактирование supplier или suppliers
-type SuppliersRequest struct {
-	Name        string        `json:"name"`
-	Address     string        `json:"address"`
-	PhoneOne 	int			  `json:"phone1"`
-	PhoneTwo 	int			  `json:"phone2"`
-	Lat 		string 		  `json:"lat"`
-	Lon 		string 		  `json:"lon"`
-	Status 		SupplierStatus`json:"status"`
-	Description string        `json:"description"`
+// SupplierRequest запрос на создание / редактирование supplier или suppliers
+type SupplierRequest struct {
+	Name        string         `json:"name"`
+	Address     string         `json:"address"`
+	PhoneOne    int            `json:"phone1"`
+	PhoneTwo    int            `json:"phone2"`
+	Lat         string         `json:"lat"`
+	Lon         string         `json:"lon"`
+	Status      SupplierStatus `json:"status"`
+	Description string         `json:"description"`
 }
 
+
 // ToModelSupplier преобразование структуры запроса в модель
-func (r *SuppliersRequest) ToModelSupplier() *models.SuppliersCreateIn {
-	return &models.SuppliersCreateIn{
+func (r *SupplierRequest) ToModelSupplier() *models.SupplierCreateIn {
+	return &models.SupplierCreateIn{
 		Name:        r.Name,
 		Address:     r.Address,
 		Description: r.Description,
 	}
 }
 
-func (r *SuppliersRequest) ConvertSuppliersForUpdate(data *models.SuppliersOut, updatedBy int) *models.SuppliersUpdateIn {
-	item := &models.SuppliersUpdateIn{
+func (r *SupplierRequest) ConvertSupplierForUpdate(data *models.SupplierOut, updatedBy int) *models.SupplierUpdateIn {
+	item := &models.SupplierUpdateIn{
 		Id:          data.Id,
 		Name:        data.Name,
-		Address: 	 data.Address,
-		Status: 	 data.Status,
+		Address:     data.Address,
+		Status:      data.Status,
 		Description: data.Description,
 		UpdatedBy:   updatedBy,
 	}
@@ -123,28 +124,44 @@ func (r *SuppliersRequest) ConvertSuppliersForUpdate(data *models.SuppliersOut, 
 	return item
 }
 
-// SearchSuppliersRequest запрос на получение списка suppliers
-type SearchSuppliersRequest struct {
-	Name        string        `json:"name"`
-	Address     string        `json:"address"`
-	PhoneOne 	int			  `json:"phone1"`
-	PhoneTwo 	int			  `json:"phone2"`
-	Lat 		string 		  `json:"lat"`
-	Lon 		string 		  `json:"lon"`
-	Status 		SupplierStatus`json:"status"`
-	Description string        `json:"description"`
+// SearchSupplierRequest запрос на получение списка suppliers
+type SearchSupplierRequest struct {
+	Name        string         `json:"name"`
+	Address     string         `json:"address"`
+	PhoneOne    int            `json:"phone1"`
+	PhoneTwo    int            `json:"phone2"`
+	Lat         string         `json:"lat"`
+	Lon         string         `json:"lon"`
+	Status      SupplierStatus `json:"status"`
+	Description string         `json:"description"`
 }
 
+
 // ToModelSupplier преобразование в модель сервиса для поиска списка suppliers
-func (r *SearchSuppliersRequest) ToModelSupplier() *models.SupplierSearchIn {
-	return &models.SuppliersSearchIn{
-		Name:     	 r.Name,
-		Address:  	 r.Address,
-		PhoneOne: 	 r.PhoneOne,
-		PhoneTwo: 	 r.PhoneTwo,
-		Lat: 	  	 r.Lat,
-		Lon: 	  	 r.Lon,
-		Status:   	 r.Status,
+func (r *SearchSupplierRequest) ToModelSupplier() *models.SupplierSearchIn {
+	return &models.SupplierSearchIn{
+		Name:        r.Name,
+		Address:     r.Address,
+		PhoneOne:    r.PhoneOne,
+		PhoneTwo:    r.PhoneTwo,
+		Lat:         r.Lat,
+		Lon:         r.Lon,
+		Status:      r.Status,
 		Description: r.Description,
 	}
+}
+
+
+// TODO:
+
+func (r SupplierRequest) ConvertForUpdate(suppliers *models.SupplierOut, i int) any {
+	panic("unimplemented")
+}
+
+func (r SupplierRequest) ToModel() any {
+	panic("unimplemented")
+}
+
+func (r SearchSupplierRequest) ToModel() *models.SupplierSearchIn {
+	panic("unimplemented")
 }

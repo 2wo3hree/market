@@ -100,8 +100,8 @@ func ConvertToCategoryDeleteIn(deletedBy int64, id int) *CategoryDeleteIn {
 // =============================================
 
 
-// SuppliersSearchIn запрос на получение списка Suppliers
-type SuppliersSearchIn struct {
+// SupplierSearchIn запрос на получение списка Supplier
+type SupplierSearchIn struct {
 	Name        string        `json:"name"`
 	Address     string        `json:"address"`
 	Description string        `json:"description"`
@@ -110,8 +110,8 @@ type SuppliersSearchIn struct {
 	Timeout     time.Duration `json:"timeout"`
 }
 
-func (r *SuppliersSearchIn) ToPbModel() *pb.SuppliersSearchRequest {
-	return &pb.SuppliersSearchRequest{
+func (r *SupplierSearchIn) ToPbModel() *pb.SupplierSearchRequest {
+	return &pb.SupplierSearchRequest{
 		Name:        r.Name,
 		Address:     r.Address,
 		Description: r.Description,
@@ -120,14 +120,14 @@ func (r *SuppliersSearchIn) ToPbModel() *pb.SuppliersSearchRequest {
 	}
 }
 
-// SuppliersItemIn запрос на поиск Suppliers
-type SuppliersItemIn struct {
+// SupplierItemIn запрос на поиск Supplier
+type SupplierItemIn struct {
 	Id      int64         `json:"id"`
 	Timeout time.Duration `json:"timeout"`
 }
 
-// SuppliersCreateIn запрос на создание Suppliers
-type SuppliersCreateIn struct {
+// SupplierCreateIn запрос на создание Supplier
+type SupplierCreateIn struct {
 	Name        string        `json:"name"`
 	Address     string        `json:"address"`
 	Description string        `json:"description"`
@@ -135,8 +135,8 @@ type SuppliersCreateIn struct {
 	Timeout     time.Duration `json:"timeout"`
 }
 
-func (r *SuppliersCreateIn) ToPbModel() *pb.SuppliersCreateRequest {
-	return &pb.SuppliersCreateRequest{
+func (r *SupplierCreateIn) ToPbModel() *pb.SupplierCreateRequest {
+	return &pb.SupplierCreateRequest{
 		Name:        r.Name,
 		Address:     r.Address,
 		Description: r.Description,
@@ -144,8 +144,8 @@ func (r *SuppliersCreateIn) ToPbModel() *pb.SuppliersCreateRequest {
 	}
 }
 
-// SuppliersUpdateIn запрос на редактирование Suppliers
-type SuppliersUpdateIn struct {
+// SupplierUpdateIn запрос на редактирование Supplier
+type SupplierUpdateIn struct {
 	Id          int64         `json:"id"`
 	Name        string        `json:"name"`
 	Address     string        `json:"address"`
@@ -154,8 +154,8 @@ type SuppliersUpdateIn struct {
 	Timeout     time.Duration `json:"timeout"`
 }
 
-func (r *SuppliersUpdateIn) ToPbModel() *pb.SuppliersUpdateRequest {
-	return &pb.SuppliersUpdateRequest{
+func (r *SupplierUpdateIn) ToPbModel() *pb.SupplierUpdateRequest {
+	return &pb.SupplierUpdateRequest{
 		Id:          r.Id,
 		Name:        r.Name,
 		Address:     r.Address,
@@ -164,22 +164,22 @@ func (r *SuppliersUpdateIn) ToPbModel() *pb.SuppliersUpdateRequest {
 	}
 }
 
-// SuppliersDeleteIn запрос на soft удаление категории товара
-type SuppliersDeleteIn struct {
+// SupplierDeleteIn запрос на soft удаление категории товара
+type SupplierDeleteIn struct {
 	Id        int64         `json:"id"`
 	DeletedBy int64         `json:"deleted_by"`
 	Timeout   time.Duration `json:"timeout"`
 }
 
-func (r *SuppliersDeleteIn) ToPbModel() *pb.SuppliersDeleteRequest {
-	return &pb.SuppliersDeleteRequest{
+func (r *SupplierDeleteIn) ToPbModel() *pb.SupplierDeleteRequest {
+	return &pb.SupplierDeleteRequest{
 		Id:        r.Id,
 		DeletedBy: r.DeletedBy,
 	}
 }
 
-func ConvertToSuppliersDeleteIn(deletedBy int64, id int) *SuppliersDeleteIn {
-	return &SuppliersDeleteIn{
+func ConvertToSupplierDeleteIn(deletedBy int64, id int) *SupplierDeleteIn {
+	return &SupplierDeleteIn{
 		Id:        int64(id),
 		DeletedBy: deletedBy,
 	}

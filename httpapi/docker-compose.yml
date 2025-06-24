@@ -8,7 +8,7 @@ services:
       context: ../
       dockerfile: ./httpapi/Dockerfile
     volumes:
-      - /home/s1nray/Desktop/market2/market_system_2/tools:/app/tools
+      - ./tools:/app/tools
     env_file:
       - .env
     ports:

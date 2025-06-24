@@ -12,12 +12,12 @@ const DefaultDiffTimeout = 1 * time.Second
 
 //go:generate mockgen -source=interface.go
 
-type SuppliersServices interface {
-	Search(ctx context.Context, in *models.SuppliersSearchIn) (*models.SuppliersSearchOut, error)
-	Item(ctx context.Context, in int64) (*models.SuppliersOut, error)
-	Create(ctx context.Context, in *models.SuppliersCreateIn) (*models.SuppliersOut, error)
-	Update(ctx context.Context, in *models.SuppliersUpdateIn) (*models.SuppliersOut, error)
-	Delete(ctx context.Context, in *models.SuppliersDeleteIn) (*models.SuppliersDeleteOut, error)
+type SupplierServices interface {
+	Search(ctx context.Context, in *models.SupplierSearchIn) (*models.SupplierSearchOut, error)
+	Item(ctx context.Context, in int64) (*models.SupplierOut, error)
+	Create(ctx context.Context, in *models.SupplierCreateIn) (*models.SupplierOut, error)
+	Update(ctx context.Context, in *models.SupplierUpdateIn) (*models.SupplierOut, error)
+	Delete(ctx context.Context, in *models.SupplierDeleteIn) (*models.SupplierDeleteOut, error)
 }
 
 type HealthServices interface {

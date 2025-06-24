@@ -16,7 +16,7 @@ type CategoryResponse struct {
 	Details httptools.Details `json:"details"`
 }
 
-// SuppliersResponse структура ответа со списком
+// SupplierResponse структура ответа со списком
 type SuppliersResponse struct {
 	Data    []*Supplier       `json:"data"`
 	Details httptools.Details `json:"details"`

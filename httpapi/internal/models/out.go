@@ -112,13 +112,13 @@ func ConvertToCategoryDeleteOut(res *pb.CategoryDeleteResponse) *CategoryDeleteO
 }
 
 
-// SuppliersSearchOut ответ со списком Suppliers
-type SuppliersSearchOut struct {
-	Data []*SuppliersOut `json:"data"`
+// SupplierSearchOut ответ со списком Supplier
+type SupplierSearchOut struct {
+	Data []*SupplierOut `json:"data"`
 }
 
-// SuppliersOut ответ с suppliers
-type SuppliersOut struct {
+// SupplierOut ответ с suppliers
+type SupplierOut struct {
 	Id          int64         `json:"id"`
 	Name        string        `json:"name"`
 	Address     string        `json:"address"`
@@ -136,23 +136,23 @@ type SuppliersOut struct {
 	DeletedBy   sql.NullInt64 `json:"deleted_by"`
 }
 
-// SuppliersDeleteOut ответ на удаление suppliers
-type SuppliersDeleteOut struct {
+// SupplierDeleteOut ответ на удаление suppliers
+type SupplierDeleteOut struct {
 	Time *time.Time `json:"time"`
 }
 
-func ConvertToSuppliersSearchOut(res *pb.SuppliersSearchResponse) *SuppliersSearchOut {
+func ConvertToSupplierSearchOut(res *pb.SupplierSearchResponse) *SupplierSearchOut {
 	if res == nil {
 		return nil
 	}
-	items := make([]*SuppliersOut, 0, len(res.GetData()))
+	items := make([]*SupplierOut, 0, len(res.GetData()))
 
 	for _, data := range res.Data {
 		ts, err := time.Parse("2006-01-02 15:04:05.999999 -0700 MST", data.GetCreatedAt())
 		if err != nil {
 			return nil
 		}
-		item := &SuppliersOut{
+		item := &SupplierOut{
 			Id:          data.GetId(),
 			Name:        data.GetName(),
 			Address:     data.GetAddress(),
@@ -172,12 +172,12 @@ func ConvertToSuppliersSearchOut(res *pb.SuppliersSearchResponse) *SuppliersSear
 		items = append(items, item)
 	}
 
-	return &SuppliersSearchOut{
+	return &SupplierSearchOut{
 		Data: items,
 	}
 }
 
-func ConvertToSuppliersOut(res *pb.SuppliersResponse) *SuppliersOut {
+func ConvertToSupplierOut(res *pb.SupplierResponse) *SupplierOut {
 	if res == nil {
 		return nil
 	}
@@ -186,7 +186,7 @@ func ConvertToSuppliersOut(res *pb.SuppliersResponse) *SuppliersOut {
 		return nil
 	}
 
-	item := &CategoryOut{
+	item := &SupplierOut{
 		Id:          res.GetId(),
 		Name:        res.GetName(),
 		Address:     res.GetAddress(),
@@ -207,7 +207,7 @@ func ConvertToSuppliersOut(res *pb.SuppliersResponse) *SuppliersOut {
 	return item
 }
 
-func ConvertToSuppliersDeleteOut(res *pb.SuppliersDeleteResponse) *SuppliersDeleteOut {
+func ConvertToSupplierDeleteOut(res *pb.SupplierDeleteResponse) *SupplierDeleteOut {
 	if res == nil {
 		return nil
 	}
@@ -215,7 +215,7 @@ func ConvertToSuppliersDeleteOut(res *pb.SuppliersDeleteResponse) *SuppliersDele
 	if err != nil {
 		return nil
 	}
-	return &SuppliersDeleteOut{
+	return &SupplierDeleteOut{
 		Time: &ts,
 	}
 }

@@ -1,6 +1,7 @@
 package dto
 
 import (
+	"database/sql"
 	"time"
 
 	"httpapi/internal/models"
@@ -36,12 +37,12 @@ type Supplier struct {
 }
 
 // NewSuppliers конструктор сущности
-func NewSuppliers(data *models.SuppliersOut) *Suppliers {
+func NewSupplier(data *models.SupplierOut) *Supplier {
 	if data == nil {
 		return nil
 	}
 
-	item := &Suppliers{
+	item := &Supplier{
 		Id:          data.Id,
 		Name:        data.Name,
 		Address: 	 data.Address, 
