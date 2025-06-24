@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net/http"
+	"net/rpc"
 	"os/signal"
 	"syscall"
 
@@ -17,8 +18,6 @@ import (
 
 	"supplier/internal/repository"
 	"supplier/internal/server/services"
-	"supplier/internal/server/services/grpc"
-	"supplier/internal/server/services/rpc"
 )
 
 type Server interface {
@@ -26,26 +25,60 @@ type Server interface {
 }
 
 func SetServer(repo repository.SupplierRepository, cfg configcore.ServerConfig, logger *zap.Logger) (Server, error) {
+	
 	if cfg.ServerType == "grpc" {
-		srv := grpc.NewServer()
+		
+		srvRPC := grpc.NewServer() // default gRPC server for our MAR2-4
 
-		// Register services using the central service constructors
-		pb.RegisterSupplierGrpcServiceServer(srv, services.NewSupplierServerGrpc(repo, logger))
-		pb.RegisterSupplierHealthGrpcServer(srv, services.NewHealthServiceGrpc(logger))
+		supplierSrv := services.NewSupplierServerGrpc(repo, logger) // services for gRPC server
+		healthSrv := services.NewHealthServiceGrpc(logger)
 
-		return rpctools.NewGrpcServer(srv, cfg, logger), nil
+		// register services using the central service constructors in protofile
+		pb.RegisterSupplierGrpcServiceServer(srvRPC, supplierSrv)
+		pb.RegisterSupplierHealthGrpcServer(srvRPC, healthSrv)
+
+		// registered server injection into the app structure
+		serverGRPC := rpctools.NewServerGRPC(srvRPC, logger)
+
+		logger.Info(
+			"supplier grpc server started", 
+			zap.String("host", cfg.ServerHost),
+			zap.String("port", cfg.ServerPort), 
+			zap.String("protocol", cfg.ServerType),
+		)
+		
+		return serverGRPC, nil
+	
+	} else {
+
+		supplierService := services.NewSupplierService(repo, logger) // services for our RPC server
+		heathService := services.NewHealthService(logger) // manual health check if our server works or not
+		srv := rpc.NewServer() // default RPC server (RPC and jRPC)
+		
+		// service register in server
+		err := srv.Register(supplierService)
+		if err != nil {
+			logger.Fatal("error register supplier rpc server methods", zap.Error(err))
+			return nil, err
+		}
+		err = srv.Register(heathService)
+		if err != nil {
+			logger.Fatal("error register supplier health rpc server methods", zap.Error(err))
+			return nil, err
+		}
+
+		// registered server injection into the app structure
+		serverRPC := rpctools.NewServerRPC(srv, logger)
+
+		logger.Info(
+			"supplier rpc server started", 
+			zap.String("host", cfg.ServerHost),
+			zap.String("port", cfg.ServerPort), 
+			zap.String("protocol", cfg.ServerType),
+		)
+
+		return serverRPC, nil
 	}
-
-	// Default to RPC
-	srv := rpctools.NewRpcServer()
-	if err := srv.Register(services.NewSupplierService(repo, logger)); err != nil {
-		return nil, err
-	}
-	if err := srv.Register(services.NewHealthService(logger)); err != nil {
-		return nil, err
-	}
-
-	return rpctools.NewRPCServerWrapper(srv, cfg, logger), nil
 }
 
 func Run(cfg configcore.ServerConfig, server Server, logger *zap.Logger) error {
