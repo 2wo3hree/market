@@ -103,7 +103,7 @@ func (rr *UserService) Item(in *models.UserItemIn, out *models.UserOut) error {
 func (rr *UserService) Create(in *models.UserCreateIn, out *models.UserOut) error {
 	info := "rpc user service user create item"
 
-	if in == nil || in.Username == "" || in.CreatedBy == 0 {
+	if in == nil {
 		rr.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
 		return status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
 	}

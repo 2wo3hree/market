@@ -221,6 +221,7 @@ func TestSearchUser(t *testing.T) {
 		{"with correct data 10", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "idhtidht@yandex.ru", true, "password", "some address", "mitch", "Halk", "", "Jones"}, 200},
 		{"with correct data 11", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "idhuidh@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "Halk", "Jones"}, 200},
 		{"with correct data 12", dto.UserRequest{"", "", false, 9008889988, true, 0, false, "kxbmkbx@yandex.ru", true, "password", "some address", "mitch", "Mitchel", "", "Halk"}, 200},
+		{"with correct data 13", dto.UserRequest{"euaoeuaoe", "euoeuaoeua", false, 0, true, 0, false, "", true, "", "", "", "", "", ""}, 200},
 	}
 	for _, tt := range testCreateData {
 		body, _ := jsoniter.Marshal(tt.user)
