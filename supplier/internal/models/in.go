@@ -6,15 +6,15 @@ import (
 )
 
 type SupplierCreateIn struct {
-	Name        string `json:"name" validate:"required"`
-	Address     string `json:"address" validate:"required"`
-	Phone1      string `json:"phone1" validate:"required"`
-	Phone2      string `json:"phone2,omitempty"`
-	Lat         string `json:"lat" validate:"required"`
-	Lon         string `json:"lon" validate:"required"`
-	Status      string `json:"status" validate:"oneof=active blocked pending"`
-	Description string `json:"description,omitempty"`
-	CreatedBy   int64  `json:"created_by" validate:"required"`
+    Name        string `json:"name" validate:"required"`
+    Address     string `json:"address" validate:"required"`
+    Phone1      string `json:"phone1" validate:"required"`
+    Phone2      string `json:"phone2,omitempty"`
+    Lat         string `json:"lat" validate:"required"`
+    Lon         string `json:"lon" validate:"required"`
+    Status      string `json:"status" validate:"oneof=active blocked pending"`
+    Description string `json:"description,omitempty"`
+    CreatedBy   int64  `json:"created_by" validate:"required"`
 }
 
 func (r *SupplierCreateIn) ToModel() *Supplier {
@@ -32,22 +32,24 @@ func (r *SupplierCreateIn) ToModel() *Supplier {
 }
 
 type SupplierUpdateIn struct {
-	Id          int64  `json:"id" validate:"required"`
-	Name        string `json:"name,omitempty"`
-	Address     string `json:"address,omitempty"`
-	Phone1      string `json:"phone1,omitempty"`
-	Phone2      string `json:"phone2,omitempty"`
-	Status      string `json:"status,omitempty" validate:"omitempty,oneof=active blocked pending"`
-	Description string `json:"description,omitempty"`
-	UpdatedBy   int64  `json:"updated_by" validate:"required"`
+    Id          int64  `json:"id" validate:"required"`
+    Name        string `json:"name,omitempty"`
+    Address     string `json:"address,omitempty"`
+    Phone1      string `json:"phone1,omitempty"`
+    Phone2      string `json:"phone2,omitempty"`
+    Lat         string `json:"lat,omitempty" validate:"omitempty,required"`
+    Lon         string `json:"lon,omitempty" validate:"omitempty,required"`
+    Status      string `json:"status,omitempty" validate:"omitempty,oneof=active blocked pending"`
+    Description string `json:"description,omitempty"`
+    UpdatedBy   int64  `json:"updated_by" validate:"required"`
 }
 
 type SupplierProductAddIn struct {
-	SupplierID       int64 `json:"supplier_id" validate:"required"`
-	ProductID        int64 `json:"product_id" validate:"required"`
-	Price            int64 `json:"price" validate:"required,gt=0"`
-	DiscountRatio    int   `json:"discount_ratio" validate:"gte=0,lte=100"`
-	MinOrderQuantity int   `json:"min_order_quantity" validate:"gt=0"`
+    SupplierID       int64 `json:"supplier_id" validate:"required"`
+    ProductID        int64 `json:"product_id" validate:"required"`
+    Price            int64 `json:"price" validate:"required,gt=0"`
+    DiscountRatio    int   `json:"discount_ratio" validate:"gte=0,lte=100"`
+    MinOrderQuantity int   `json:"min_order_quantity" validate:"gt=0"`
 }
 
 type SupplierSearchIn struct {
@@ -71,6 +73,16 @@ func (s *SupplierSearchIn) ToFilter() *SuppliersFilter {
     }
 }
 
+type SupplierItemIn struct {
+    Id      int64         `json:"id" validate:"required"`
+    Timeout time.Duration `json:"-"`
+}
+
+type SupplierProductsIn struct {
+    SupplierId int64         `json:"supplier_id" validate:"required"`
+    Timeout    time.Duration `json:"-"`
+}
+
 type SupplierDeleteIn struct {
     Id        int64 `json:"id" validate:"required"`
     DeletedBy int64 `json:"deleted_by" validate:"required"`
@@ -80,5 +92,5 @@ type SupplierDeleteIn struct {
 // =============================================
 
 type PingIn struct {
-	Data struct{} `json:"data"`
+    Data struct{} `json:"data"`
 }
