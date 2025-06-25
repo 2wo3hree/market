@@ -2,9 +2,10 @@ package main
 
 import (
 	"fmt"
-	"go_rpc/task4.3.1.1/api_pubsub/kafkamq"
 	"log"
 	"time"
+
+	"pubsub/kafkamq"
 )
 
 func main() {

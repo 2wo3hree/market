@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
 
   db:
@@ -46,8 +44,7 @@ services:
       context: ../
       dockerfile: ./catalog/Dockerfile
     volumes:
-      # default: /home/olga/dop/market_system/tools:/app/tools
-      - /home/maria/go/market_system_2/tools:/app/tools
+      - ../tools:/app/tools
     env_file:
       - .env
     ports:

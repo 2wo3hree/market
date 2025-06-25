@@ -1,0 +1,96 @@
+### Item category
+GET {{app.url}}/v1/catalog/category/{{catalog.item.id}}
+Content-Type: application/json
+
+
+### Search category name filter
+POST {{app.url}}/v1/catalog/category/search
+Content-Type: application/json
+
+{
+  "name": "{{catalog.search.name}}"
+}
+
+### Search category description filter
+POST {{app.url}}/v1/catalog/category/search
+Content-Type: application/json
+
+{
+  "name": "{{catalog.search.name}}",
+  "description": "{{catalog.search.description}}"
+}
+
+### Search category full filter
+POST {{app.url}}/v1/catalog/category/search
+Content-Type: application/json
+
+{
+  "name": "{{catalog.search.name}}",
+  "description": "{{catalog.search.description}}",
+  "parent_id": {{catalog.search.parent_id}},
+  "is_archive": "{{catalog.search.is_archive}}",
+  "order_by": "{{catalog.search.order_by}}",
+  "limit": {{catalog.search.limit}},
+  "offset": {{catalog.search.offset}}
+}
+
+
+
+### Create category
+PUT {{app.url}}/v1/catalog/category/
+Content-Type: application/json
+
+{
+  "name": "{{catalog.create.name}}",
+  "parent_id": {{catalog.create.parent_id}},
+  "description": "{{catalog.create.description}}"
+}
+
+
+### Update item category
+PUT {{app.url}}/v1/catalog/category/{{catalog.update_item.id}}
+Content-Type: application/json
+
+{
+  "name": "{{catalog.update_item.item.name}}",
+  "parent_id": {{catalog.update_item.item.parent_id}},
+  "description": "{{catalog.update_item.item.description}}",
+  "is_archive": "{{catalog.update_item.item.is_archive}}"
+}
+
+### Update name category
+PUT {{app.url}}/v1/catalog/category/{{catalog.update_item.id}}
+Content-Type: application/json
+
+{
+  "name": "{{catalog.update_item.item.name}}"
+}
+
+### Update description category
+PUT {{app.url}}/v1/catalog/category/{{catalog.update_item.id}}
+Content-Type: application/json
+
+{
+  "description": "{{catalog.update_item.item.description}}"
+}
+
+### Update parent_id category
+PUT {{app.url}}/v1/catalog/category/{{catalog.update_item.id}}
+Content-Type: application/json
+
+{
+  "parent_id": {{catalog.update_item.item.parent_id}}
+}
+
+### Update is_archive category
+PUT {{app.url}}/v1/catalog/category/{{catalog.update_item.id}}
+Content-Type: application/json
+
+{
+  "is_archive": "{{catalog.update_item.item.is_archive}}"
+}
+
+
+### Update is_archive category
+DELETE {{app.url}}/v1/catalog/category/{{catalog.delete.id}}
+Content-Type: application/json
