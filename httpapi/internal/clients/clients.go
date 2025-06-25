@@ -7,9 +7,9 @@ import (
 
 type ServicesClients struct {
 	catalogCategory   catalog.CategoryServices
-	supplierSuppliers supplier.SuppliersServices
+	supplier 		  supplier.SupplierServices
 	catalogHealth     catalog.HealthServices
-	supplierHealth    catalog.HealthServices
+	supplierHealth    supplier.HealthServices
 }
 
 func NewServicesClients() *ServicesClients {
@@ -23,11 +23,13 @@ func (g *ServicesClients) GetCatalogService() catalog.CategoryServices {
 	return g.catalogCategory
 }
 
-func (g *ServicesClients) SetSupplierService(supplier supplier.SuppliersServices) {
-	g.supplierSuppliers = supplier
+// -------------------------------------------
+
+func (g *ServicesClients) SetSupplierService(supplier supplier.SupplierServices) {
+	g.supplier = supplier
 }
-func (g *ServicesClients) GetSupplierService() supplier.SuppliersServices {
-	return g.supplierSuppliers
+func (g *ServicesClients) GetSupplierService() supplier.SupplierServices {
+	return g.supplier
 }
 
 // -------------------------------------------
@@ -45,6 +47,8 @@ func (g *ServicesClients) GetHealthService() catalog.HealthServices {
 	return nil
 }
 
+// -------------------------------------------
+
 func (g *ServicesClients) SetSupplierHealthService(health supplier.HealthServices) {
 	if health == nil {
 		return
@@ -53,7 +57,7 @@ func (g *ServicesClients) SetSupplierHealthService(health supplier.HealthService
 }
 func (g *ServicesClients) GetSupplierHealthService() supplier.HealthServices {
 	if g.supplierHealth != nil {
-		return g.catalogHealth
+		return g.supplierHealth
 	}
 	return nil
 }
