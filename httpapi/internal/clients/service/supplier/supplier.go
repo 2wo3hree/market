@@ -12,20 +12,20 @@ import (
 	"httpapi/internal/models"
 )
 
-// supplierSupplierClient структура RPC-клиента (первая конкретная фабрика)
-type supplierSupplierClient struct {
+// supplierClient структура RPC-клиента (первая конкретная фабрика)
+type supplierClient struct {
 	Client *rpc.Client
 	logger *zap.Logger
 }
 
 func NewSupplierClient(client *rpc.Client, logger *zap.Logger) SupplierServices {
-	return &supplierSupplierClient{
+	return &supplierClient{
 		Client: client,
 		logger: logger,
 	}
 }
 
-func (c *supplierSupplierClient) Search(ctx context.Context, in *models.SupplierSearchIn) (*models.SupplierSearchOut, error) {
+func (c *supplierClient) Search(ctx context.Context, in *models.SupplierSearchIn) (*models.SupplierSearchOut, error) {
 	info := "client rpc supplier service search items"
 
 	deadline, ok := ctx.Deadline()
@@ -55,7 +55,7 @@ func (c *supplierSupplierClient) Search(ctx context.Context, in *models.Supplier
 	return httptools.SelectChannels[models.SupplierSearchOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *supplierSupplierClient) Item(ctx context.Context, id int64) (*models.SupplierOut, error) {
+func (c *supplierClient) Item(ctx context.Context, id int64) (*models.SupplierOut, error) {
 	info := "client rpc supplier service get item"
 
 	deadline, ok := ctx.Deadline()
@@ -87,7 +87,7 @@ func (c *supplierSupplierClient) Item(ctx context.Context, id int64) (*models.Su
 	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *supplierSupplierClient) Create(ctx context.Context, in *models.SupplierCreateIn) (*models.SupplierOut, error) {
+func (c *supplierClient) Create(ctx context.Context, in *models.SupplierCreateIn) (*models.SupplierOut, error) {
 	info := "client rpc supplier service create item"
 
 	deadline, ok := ctx.Deadline()
@@ -117,7 +117,7 @@ func (c *supplierSupplierClient) Create(ctx context.Context, in *models.Supplier
 	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *supplierSupplierClient) Update(ctx context.Context, in *models.SupplierUpdateIn) (*models.SupplierOut, error) {
+func (c *supplierClient) Update(ctx context.Context, in *models.SupplierUpdateIn) (*models.SupplierOut, error) {
 	info := "client rpc supplier service update item"
 
 	deadline, ok := ctx.Deadline()
@@ -148,7 +148,7 @@ func (c *supplierSupplierClient) Update(ctx context.Context, in *models.Supplier
 	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *supplierSupplierClient) Delete(ctx context.Context, in *models.SupplierDeleteIn) (*models.SupplierDeleteOut, error) {
+func (c *supplierClient) Delete(ctx context.Context, in *models.SupplierDeleteIn) (*models.SupplierDeleteOut, error) {
 	info := "client rpc supplier service delete item"
 
 	deadline, ok := ctx.Deadline()
