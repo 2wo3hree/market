@@ -5,6 +5,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
+	fiberSwagger "github.com/swaggo/fiber-swagger"
 
 	"httpapi/internal/config"
 	"httpapi/internal/server/handlers"
@@ -57,4 +58,8 @@ func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplie
 	// верси Supplier API v1
 	supplierRouterV1 := router.Group("/v1/supplier/")
 	addSupplierRoutesV1(supplierRouterV1, *response, supplierHandlers, healthHandlers)
+}
+
+func AddSwaggerRoute(app *fiber.App, logger *zap.Logger) {
+	app.Get("/swagger/*", fiberSwagger.WrapHandler)
 }
