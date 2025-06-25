@@ -2,8 +2,6 @@ package handlers
 
 import (
 	"context"
-	"httpapi/internal/clients/service/warehouse"
-
 	"time"
 
 	"go.uber.org/zap"
@@ -13,8 +11,10 @@ import (
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
 
+	"httpapi/internal/clients/service/warehouse"
 	"httpapi/internal/dto"
 	"httpapi/internal/models"
+	"httpapi/internal/tools"
 )
 
 // WarehouseHandlers handlers для взаимодействия с warehouse api
@@ -30,7 +30,7 @@ func NewWarehouseHandlers(decoder godecoder.Decoder, warehouseService warehouse.
 	logger *zap.Logger) *WarehouseHandlers {
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 	return &WarehouseHandlers{
 		Decoder: decoder,
