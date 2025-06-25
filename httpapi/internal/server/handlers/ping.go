@@ -12,6 +12,7 @@ import (
 	"httpapi/internal/clients/service/auth"
 	"httpapi/internal/clients/service/catalog"
 	"httpapi/internal/models"
+	"httpapi/internal/tools"
 )
 
 // HealthHandlers handler для ping проверки работоспособности сервисов
@@ -28,7 +29,7 @@ func NewHealthHandlers(healthService catalog.HealthServices, authHealthService a
 
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 
 	return &HealthHandlers{

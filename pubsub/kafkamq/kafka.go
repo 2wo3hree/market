@@ -2,9 +2,11 @@ package kafkamq
 
 import (
 	"fmt"
-	"github.com/confluentinc/confluent-kafka-go/kafka"
-	"go_rpc/task4.3.1.1/api_pubsub/queue"
 	"log"
+
+	"github.com/confluentinc/confluent-kafka-go/kafka"
+
+	"pubsub/queue"
 )
 
 type MQ struct {

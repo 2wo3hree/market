@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   http-api:
     container_name: http-api

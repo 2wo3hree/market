@@ -23,48 +23,63 @@ func NewServerGRPC(srv *grpc.Server, logger *zap.Logger) *ServerGRPC {
 }
 
 func (s *ServerGRPC) Serve(ctx context.Context, cfg configcore.ServerConfig) error {
-	chErr := make(chan error)
-
-	go func() {
-		l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
-		if err != nil {
-			s.logger.Error("grpc server register error", zap.Error(err))
-			chErr <- err
-			return
-		}
-
-		for {
-			select {
-			case <-ctx.Done():
-				s.logger.Warn("grpc server: context canceled")
-				chErr <- ctx.Err()
-				return
-
-			default:
-				if ctx.Err() != nil {
-					s.logger.Error("grpc server: context error", zap.Error(err))
-					chErr <- ctx.Err()
-					return
-				}
-
-				go func() {
-					err = s.srv.Serve(l)
-					if err != nil {
-						s.logger.Error("grpc server: connection error", zap.Error(err))
-						chErr <- err
-						return
-					}
-				}()
-			}
-		}
-	}()
-
-	select {
-	case err := <-chErr:
+	l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
+	if err != nil {
+		s.logger.Error("grpc server listen error", zap.Error(err))
 		return err
-	case <-ctx.Done():
 	}
 
-	s.srv.GracefulStop()
-	return nil
+	// запустим Graceful Stop через отдельную горутину
+	go func() {
+		<-ctx.Done()
+		s.logger.Warn("grpc server: shutting down...")
+		s.srv.GracefulStop()
+	}()
+
+	return s.srv.Serve(l)
+
+	//chErr := make(chan error)
+	//
+	//go func() {
+	//	l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
+	//	if err != nil {
+	//		s.logger.Error("grpc server register error", zap.Error(err))
+	//		chErr <- err
+	//		return
+	//	}
+	//
+	//	for {
+	//		select {
+	//		case <-ctx.Done():
+	//			s.logger.Warn("grpc server: context canceled")
+	//			chErr <- ctx.Err()
+	//			return
+	//
+	//		default:
+	//			if ctx.Err() != nil {
+	//				s.logger.Error("grpc server: context error", zap.Error(err))
+	//				chErr <- ctx.Err()
+	//				return
+	//			}
+	//
+	//			go func() {
+	//				err = s.srv.Serve(l)
+	//				if err != nil {
+	//					s.logger.Error("grpc server: connection error", zap.Error(err))
+	//					chErr <- err
+	//					return
+	//				}
+	//			}()
+	//		}
+	//	}
+	//}()
+	//
+	//select {
+	//case err := <-chErr:
+	//	return err
+	//case <-ctx.Done():
+	//}
+	//
+	//s.srv.GracefulStop()
+	//return nil
 }

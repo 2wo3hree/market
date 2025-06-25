@@ -18,8 +18,6 @@ import (
 	"httpapi/internal/tools"
 )
 
-const DefaultHandlersTimeout = 5 * time.Second
-
 // CatalogHandlers handlers для взаимодействия с catalog api
 type CatalogHandlers struct {
 	godecoder.Decoder
@@ -33,7 +31,7 @@ func NewCatalogHandlers(decoder godecoder.Decoder, catalogService catalog.Catego
 	logger *zap.Logger) *CatalogHandlers {
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 	return &CatalogHandlers{
 		Decoder: decoder,
