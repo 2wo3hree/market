@@ -44,3 +44,14 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 	catalogRouterV1 := router.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
 }
+func AddOrderApiRoutes(app *fiber.App, response *httptools.Responder, orderHandlers *handlers.OrderHandlers,
+	logger *zap.Logger) {
+
+	// общий роутер для сервера
+	//router := app.Use(recover.New())
+	router := app.Use(middleware.Logging(logger))
+
+	// верси Catalog API v1
+	catalogRouterV1 := router.Group("/v1/order/")
+	addOrderRoutesV1(catalogRouterV1, *response, orderHandlers)
+}

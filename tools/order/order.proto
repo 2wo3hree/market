@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+
+
+option go_package ="github.com/market/tools/order/grpc/gen;pb";
+
+
+service OrderServiceGRPC{
+   rpc SearchGrpc(OrderSearchRequest) returns (OrderSearchResponse);
+   rpc ItemGrpc(OrderSearchItem) returns (OrderResponse);
+   rpc CreateGrpc(OrderCreateRequest) returns (OrderResponse);
+   rpc UpdateGrpc(OrderUpdateRequest) returns (OrderResponse);
+   rpc DeleteGrpc(OrderDeleteRequest) returns (OrderDeleteResponse);
+   rpc CreateOrderItemGrpc(OrderItemCreateRequest)returns(OrderItemResponse);
+   rpc UpdateOrderItemGrpc(OrderItemUpdateRequest)returns(OrderItemResponse);
+   rpc DeleOrderItemGrpc(OrderItemDeleteRequest)returns(OrderItemDeleteRequest);
+}
+
+message OrderSearchItem {
+    string req_number = 1;
+}
+
+message OrderCreateRequest {
+  int64 parent_id = 1;
+  string status = 2;
+  int64 warehouse_id = 3;
+  int64 suppliers_id = 4;
+  string description = 5;
+  int32 created_by = 6;
+  int32 quantity = 7;
+  int64 total_amount = 8;
+  int64 store_id = 9;
+
+
+}
+
+
+message OrderUpdateRequest {
+    string reqNumber = 1;
+    int64 parent_id = 2;
+    string status = 3;
+    int64 warehouse_id = 4;
+    int64 suppliers_id = 5;
+    string description = 6;
+    int32 updated_by = 7;
+    int32 quantity = 8;
+    int64 total_amount = 9;
+    int64 storeID = 10;
+  
+}
+
+message OrderSearchRequest {
+    string create_from = 1;
+    string create_to = 2; 
+    int64 total_from = 3; 
+    int64 total_to = 4; 
+    string description = 5;
+    string order_by = 6;
+    int64 limit = 7;
+    int64 offset = 8;
+    string status = 9;
+
+}
+message OrderSearchResponse {
+   repeated OrderResponse data = 1;
+}
+message OrderItemCreateRequest{
+    repeated OrderItemResponse createReq = 1;
+}
+message OrderItemUpdateRequest{
+    OrderItemResponse updateReq=1;
+}
+message OrderResponse {
+    int64 id = 1;
+    string request_number = 2;
+    int64 parent_id = 3;
+    int64 store_id = 4;
+    int64 warehouse_id = 5;
+    int64 suppliers_id = 6;
+    string updated_at = 7;
+    int32 updated_by = 8;
+    string created_at = 9;
+    int32 created_by = 10;
+    int32 quantity = 11;
+    int64 total_amount = 12;
+    string status = 13;
+    string description = 14;
+   repeated OrderItemResponse OrderItem = 15;
+
+}
+message OrderDeleteRequest{
+    int32 userID = 1;
+    string req_number = 2;
+}
+message OrderDeleteResponse{
+    int32 itemID = 1;
+}
+message OrderItemDeleteRequest{
+    int32 itemID = 1;
+    int64 userID = 2;
+}
+
+
+message OrderItemResponse {
+    int64 id =1;
+    int64 order_id = 2;
+    int64 products_id =3;
+    int64 quantity =4;
+    int64  unit_price =5;
+    int64 old_uni_price =6;
+    int64 total_price =7;
+    int64 discount_ratio =8;
+    string  status =9;
+    string description = 10; 
+    string Idempotency_key = 11;
+    string create_at =12;
+    int64 create_by=13;
+    string update_at =14;
+    int64 update_by =15;
+    
+}

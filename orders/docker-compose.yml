@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+
+  db:
+    container_name: db_order
+    restart: always
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_DB: ${DB_NAME}
+    env_file:
+      - .env
+    ports:
+      - "${ORDER_DB_PORT}:${DB_PORT}"
+    volumes:
+      - "./data/postgres:/var/lib/postgresql/data:rw"
+    healthcheck:
+      test: pg_isready -U ${DB_USER} -d ${DB_NAME}
+      interval: 2s
+      timeout: 10s
+      retries: 2
+    networks:
+      - market_network
+
+  migrator:
+    container_name: migrator-order
+    image: ghcr.io/kukymbr/goose-docker:3.22.1
+    environment:
+      - GOOSE_DRIVER=postgres
+      - GOOSE_DBSTRING=host=${DB_HOST} port=${DB_PORT} user=${DB_USER} password=${DB_PASSWORD} dbname=${DB_NAME}
+    volumes:
+      - ./migrations:/migrations
+    restart: on-failure
+    env_file:
+      - .env
+    depends_on:
+      - db
+    networks:
+      - market_network
+    command: ["up"]
+
+  order:
+    container_name: order
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - /tools:/app/tools
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
+    depends_on:
+      - db
+      - migrator
+    networks:
+      - market_network
+
+networks:
+  market_network:
+    external: true

@@ -1,11 +1,12 @@
 package server
 
 import (
+	"httpapi/internal/server/handlers"
+	_ "httpapi/swagger"
+
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
 	fiberSwagger "github.com/swaggo/fiber-swagger"
-
-	"httpapi/internal/server/handlers"
 )
 
 // addCatalogRoutesV1 добавляем роутинг для версии catalog API v1
@@ -23,4 +24,15 @@ func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catal
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingCatalogServer))
+
+}
+
+func addOrderRoutesV1(router fiber.Router, response httptools.Responder, orderHandlers *handlers.OrderHandlers) {
+	orderGroup := router.Group("/order")
+	orderGroup.Add("POST", "/search", response.OutputJSONWrapper(orderHandlers.Search))
+	orderGroup.Add("GET", "/:id<string>", response.OutputJSONWrapper(orderHandlers.Item))
+	orderGroup.Add("POST", "", response.OutputJSONWrapper(orderHandlers.Create))
+	orderGroup.Add("PUT", "", response.OutputJSONWrapper(orderHandlers.Update))
+	orderGroup.Add("DELETE", "", response.OutputJSONWrapper(orderHandlers.Delete))
+	orderGroup.Add("POST", "/orderItem", response.OutputJSONWrapper(orderHandlers.AddOrderItem))
 }

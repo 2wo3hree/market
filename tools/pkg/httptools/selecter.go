@@ -17,6 +17,9 @@ func SelectChannels[T any](ctx context.Context, ch chan *T, chErr chan error, in
 		return nil, status.Error(codes.DeadlineExceeded, errors.StatusDeadlineExceeded)
 
 	case err := <-chErr:
+		if _, ok := status.FromError(err); ok {
+			return nil, err
+		}
 		if strings.Contains(err.Error(), errors.StatusItemNotFound) {
 			logger.Error(info, zap.String("error", "not found"), zap.Error(err), zap.Any("in", in))
 			return nil, status.Error(codes.NotFound, err.Error())

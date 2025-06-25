@@ -41,12 +41,22 @@ func main() {
 		if err != nil {
 			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
 		}
-
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
 	}()
 	wg.Wait()
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
 
+		// set rpc/grpc client
+		orderClient, err := clients.SetOrderClient(cfg.OrderServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+		}
+		servicesClients.SetOrderService(orderClient)
+	}()
+	wg.Wait()
 	// инициализация responder
 	decoder := godecoder.NewDecoder(jsoniter.Config{
 		EscapeHTML:             true,
@@ -60,13 +70,13 @@ func main() {
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
 	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), timeoutWrite, logger)
-
+	orderHandler := handlers.NewOrderHandlers(decoder, servicesClients.GetOrderService(), timeoutWrite, logger)
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
 	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
-
+	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
 	if err := webServer.Listen(addr); err != nil {
