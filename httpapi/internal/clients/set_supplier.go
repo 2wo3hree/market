@@ -52,6 +52,7 @@ func SetSupplierClient(cfg config.SupplierServiceConfig, logger *zap.Logger) (su
 	defer cancel()
 
 	if cfg.ServerType == "grpc" {
+		// grpc.DialContext is deprecated: use NewClient instead in future
 		clientConn, err := grpc.DialContext(
 			ctx,
 			rpcSupplierClientAddress(cfg),
