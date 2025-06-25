@@ -1,0 +1,179 @@
+package supplier
+
+import (
+	"context"
+	"net/rpc"
+	"time"
+
+	"go.uber.org/zap"
+
+	errors "github.com/market/tools/pkg/helpers"
+	"github.com/market/tools/pkg/httptools"
+	"httpapi/internal/models"
+)
+
+// supplierSupplierClient структура RPC-клиента (первая конкретная фабрика)
+type supplierSupplierClient struct {
+	Client *rpc.Client
+	logger *zap.Logger
+}
+
+func NewSupplierClient(client *rpc.Client, logger *zap.Logger) SupplierServices {
+	return &supplierSupplierClient{
+		Client: client,
+		logger: logger,
+	}
+}
+
+func (c *supplierSupplierClient) Search(ctx context.Context, in *models.SupplierSearchIn) (*models.SupplierSearchOut, error) {
+	info := "client rpc supplier service search items"
+
+	deadline, ok := ctx.Deadline()
+	if !ok || ctx.Err() == context.DeadlineExceeded {
+		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
+		return nil, errors.Wrap(errors.StatusDeadlineExceeded, nil)
+	}
+	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
+
+	ch := make(chan *models.SupplierSearchOut)
+	chErr := make(chan error)
+
+	go func() {
+		reply := new(models.SupplierSearchOut)
+		err := c.Client.Call("SupplierService.Search", in, reply)
+
+		if err != nil {
+			chErr <- err
+			close(chErr)
+			return
+		}
+		ch <- reply
+		close(ch)
+		return
+	}()
+
+	return httptools.SelectChannels[models.SupplierSearchOut](ctx, ch, chErr, info, in, c.logger)
+}
+
+func (c *supplierSupplierClient) Item(ctx context.Context, id int64) (*models.SupplierOut, error) {
+	info := "client rpc supplier service get item"
+
+	deadline, ok := ctx.Deadline()
+	if !ok || ctx.Err() == context.DeadlineExceeded {
+		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Int64("id", id))
+		return nil, errors.Wrap(errors.StatusDeadlineExceeded, nil)
+	}
+	timeout := time.Until(deadline) - DefaultDiffTimeout
+	in := &models.SupplierItemIn{Id: id, Timeout: timeout}
+
+	ch := make(chan *models.SupplierOut)
+	chErr := make(chan error)
+
+	go func() {
+		defer close(ch)
+		defer close(chErr)
+		reply := new(models.SupplierOut)
+		err := c.Client.Call("SupplierService.Item", in, reply)
+		c.logger.Info("Client", zap.Any("reply", reply))
+		c.logger.Info("Client", zap.Error(err))
+		if err != nil {
+			chErr <- err
+			return
+		}
+		ch <- reply
+		return
+	}()
+	
+	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
+}
+
+func (c *supplierSupplierClient) Create(ctx context.Context, in *models.SupplierCreateIn) (*models.SupplierOut, error) {
+	info := "client rpc supplier service create item"
+
+	deadline, ok := ctx.Deadline()
+	if !ok || ctx.Err() == context.DeadlineExceeded {
+		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
+		return nil, errors.Wrap(errors.StatusDeadlineExceeded, nil)
+	}
+	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
+
+	ch := make(chan *models.SupplierOut)
+	chErr := make(chan error)
+
+	go func() {
+		reply := new(models.SupplierOut)
+		err := c.Client.Call("SupplierService.Create", in, reply)
+
+		if err != nil {
+			chErr <- err
+			close(chErr)
+			return
+		}
+		ch <- reply
+		close(ch)
+		return
+	}()
+
+	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
+}
+
+func (c *supplierSupplierClient) Update(ctx context.Context, in *models.SupplierUpdateIn) (*models.SupplierOut, error) {
+	info := "client rpc supplier service update item"
+
+	deadline, ok := ctx.Deadline()
+	if !ok || ctx.Err() == context.DeadlineExceeded {
+		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
+		return nil, errors.Wrap(errors.StatusDeadlineExceeded, nil)
+	}
+	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
+
+	ch := make(chan *models.SupplierOut)
+	chErr := make(chan error)
+
+	go func() {
+		reply := new(models.SupplierOut)
+		err := c.Client.Call("SupplierService.Update", in, reply)
+		c.logger.Info("rpc!!!!", zap.Any("reply", reply), zap.Any("in", in))
+
+		if err != nil {
+			chErr <- err
+			close(chErr)
+			return
+		}
+		ch <- reply
+		close(ch)
+		return
+	}()
+
+	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
+}
+
+func (c *supplierSupplierClient) Delete(ctx context.Context, in *models.SupplierDeleteIn) (*models.SupplierDeleteOut, error) {
+	info := "client rpc supplier service delete item"
+
+	deadline, ok := ctx.Deadline()
+	if !ok || ctx.Err() == context.DeadlineExceeded {
+		c.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("in", in))
+		return nil, errors.Wrap(errors.StatusDeadlineExceeded, nil)
+	}
+	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
+
+	ch := make(chan *models.SupplierDeleteOut)
+	chErr := make(chan error)
+
+	go func() {
+		reply := new(models.SupplierDeleteOut)
+		err := c.Client.Call("SupplierService.Delete", in, reply)
+
+		if err != nil {
+			chErr <- err
+			close(chErr)
+			return
+		}
+		ch <- reply
+		close(ch)
+		return
+	}()
+
+	return httptools.SelectChannels[models.SupplierDeleteOut](ctx, ch, chErr, info, in, c.logger)
+}
