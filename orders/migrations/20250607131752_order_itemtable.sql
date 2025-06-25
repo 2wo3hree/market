@@ -1,7 +1,6 @@
 -- +goose Up
 -- +goose StatementBegin
  -- DROP TABLE order_item;
-  DROP TABLE order_item;
   CREATE TABLE IF NOT EXISTS order_item(
     id bigserial PRIMARY KEY,
     order_id BIGINT NOT NULL,

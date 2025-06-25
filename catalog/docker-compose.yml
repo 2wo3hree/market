@@ -43,10 +43,10 @@ services:
   catalog:
     container_name: catalog
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ../
+      dockerfile: ./catalog/Dockerfile
     volumes:
-      - /home/olga/dop/market_system/tools:/app/tools
+      - ../tools:/app/tools
     env_file:
       - .env
     ports:
