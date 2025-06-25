@@ -29,6 +29,8 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 		StreamRequestBody: true,
 	})
 
+	app.Use(middleware.Logging(logger))
+
 	logger.Info("http server started", zap.String("host", cfg.HttpApiServerConfig.ServerHost),
 		zap.String("port", cfg.HttpApiServerConfig.ServerPort))
 
@@ -39,12 +41,8 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogHandlers *handlers.CatalogHandlers,
 	healthHandlers *handlers.HealthHandlers, logger *zap.Logger) {
 
-	// общий роутер для сервера
-	//router := app.Use(recover.New())
-	router := app.Use(middleware.Logging(logger))
-
 	// верси Catalog API v1
-	catalogRouterV1 := router.Group("/v1/catalog/")
+	catalogRouterV1 := app.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
 }
 
@@ -52,16 +50,11 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 func AddAuthApiRoutes(app *fiber.App, response *httptools.Responder, authHandlers *handlers.AuthHandlers,
 	healthHandlers *handlers.HealthHandlers, logger *zap.Logger) {
 
-	// общий роутер для сервера
-	//router := app.Use(recover.New())
-	router := app.Use(middleware.Logging(logger))
-
 	// верси Auth API v1
-	authRouterV1 := router.Group("/v1/auth/")
+	authRouterV1 := app.Group("/v1/auth/")
 	addAuthRoutesV1(authRouterV1, *response, authHandlers, healthHandlers)
 }
 
 func AddSwaggerRoute(app *fiber.App, logger *zap.Logger) {
-	router := app.Use(middleware.Logging(logger))
-	router.Get("/swagger/*", fiberSwagger.WrapHandler)
+	app.Get("/swagger/*", fiberSwagger.WrapHandler)
 }
