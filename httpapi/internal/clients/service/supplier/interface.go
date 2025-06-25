@@ -20,6 +20,6 @@ type SupplierServices interface {
 	Delete(ctx context.Context, in *models.SupplierDeleteIn) (*models.SupplierDeleteOut, error)
 }
 
-type HealthServices interface {
+type SupplierHealthServices interface {
 	Ping(ctx context.Context, in *models.PingIn) (*models.PingOut, error)
 }

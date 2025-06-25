@@ -77,18 +77,17 @@ func (r *SearchCategoriesRequest) ToModel() *models.CategorySearchIn {
 	}
 }
 
-// SupplierRequest запрос на создание / редактирование supplier или suppliers
+// SupplierRequest запрос на создание / редактирование supplier
 type SupplierRequest struct {
 	Name        string         `json:"name"`
 	Address     string         `json:"address"`
-	PhoneOne    int            `json:"phone1"`
-	PhoneTwo    int            `json:"phone2"`
+	Phone1    	string         `json:"phone1"`
+	Phone2    	string         `json:"phone2"`
 	Lat         string         `json:"lat"`
 	Lon         string         `json:"lon"`
 	Status      SupplierStatus `json:"status"`
 	Description string         `json:"description"`
 }
-
 
 // ToModelSupplier преобразование структуры запроса в модель
 func (r *SupplierRequest) ToModelSupplier() *models.SupplierCreateIn {
@@ -104,7 +103,6 @@ func (r *SupplierRequest) ConvertSupplierForUpdate(data *models.SupplierOut, upd
 		Id:          data.Id,
 		Name:        data.Name,
 		Address:     data.Address,
-		Status:      data.Status,
 		Description: data.Description,
 		UpdatedBy:   updatedBy,
 	}
@@ -128,8 +126,8 @@ func (r *SupplierRequest) ConvertSupplierForUpdate(data *models.SupplierOut, upd
 type SearchSupplierRequest struct {
 	Name        string         `json:"name"`
 	Address     string         `json:"address"`
-	PhoneOne    int            `json:"phone1"`
-	PhoneTwo    int            `json:"phone2"`
+	Phone1    	int            `json:"phone1"`
+	Phone2    	int            `json:"phone2"`
 	Lat         string         `json:"lat"`
 	Lon         string         `json:"lon"`
 	Status      SupplierStatus `json:"status"`
@@ -142,8 +140,8 @@ func (r *SearchSupplierRequest) ToModelSupplier() *models.SupplierSearchIn {
 	return &models.SupplierSearchIn{
 		Name:        r.Name,
 		Address:     r.Address,
-		PhoneOne:    r.PhoneOne,
-		PhoneTwo:    r.PhoneTwo,
+		Phone1:      r.Phone1,
+		Phone2:      r.Phone2,
 		Lat:         r.Lat,
 		Lon:         r.Lon,
 		Status:      r.Status,

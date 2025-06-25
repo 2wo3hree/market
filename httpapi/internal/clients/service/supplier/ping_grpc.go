@@ -15,7 +15,7 @@ type supplierHealthClientGrpc struct {
 	logger *zap.Logger
 }
 
-func NewSupplierHealthClientGrpc(clientConn grpc.ClientConnInterface, logger *zap.Logger) HealthServices {
+func NewSupplierHealthClientGrpc(clientConn grpc.ClientConnInterface, logger *zap.Logger) SupplierHealthServices {
 	return &supplierHealthClientGrpc{
 		SupplierHealthGrpcClient: pb.NewSupplierHealthGrpcClient(clientConn),
 		logger:                  logger,

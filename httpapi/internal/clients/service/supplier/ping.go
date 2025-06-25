@@ -15,7 +15,7 @@ type supplierHealthClient struct {
 	logger *zap.Logger
 }
 
-func NewSupplierHealthClient(client *rpc.Client, logger *zap.Logger) HealthServices {
+func NewSupplierHealthClient(client *rpc.Client, logger *zap.Logger) SupplierHealthServices {
 	return &supplierHealthClient{
 		client: client,
 		logger: logger,
