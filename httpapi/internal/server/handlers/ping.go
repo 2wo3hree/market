@@ -8,19 +8,25 @@ import (
 	"github.com/market/tools/pkg/httptools"
 	"go.uber.org/zap"
 	"httpapi/internal/clients/service/catalog"
+	"httpapi/internal/clients/service/supplier"
 	"httpapi/internal/models"
 )
 
 // HealthHandlers handler для ping проверки работоспособности сервисов
 type HealthHandlers struct {
-	health  catalog.HealthServices
-	timeout time.Duration
-	logger  *zap.Logger
+	health  		catalog.HealthServices
+	healthSupplier  supplier.SupplierHealthServices
+	timeout 		time.Duration
+	logger  		*zap.Logger
 }
 
 // NewHealthHandlers - конструктор для HealthHandlers
-func NewHealthHandlers(healthService catalog.HealthServices, timeout time.Duration,
-	logger *zap.Logger) *HealthHandlers {
+func NewHealthHandlers(
+	healthService catalog.HealthServices,
+	healthSupplier supplier.SupplierHealthServices,  
+	timeout time.Duration, 
+	logger *zap.Logger,
+) *HealthHandlers {
 
 	ts := timeout
 	if ts.Seconds() == 0 {

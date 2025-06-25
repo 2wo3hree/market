@@ -59,7 +59,7 @@ func NewSupplierHandlers(
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
-//	@Router			/v1/supplier/suppliers/search/	[post]
+//	@Router			/v1/supplier/search/	[post]
 func (h *SupplierHandlers) Search(c *fiber.Ctx) (any, error) {
 	info := "supplier search"
 
@@ -95,7 +95,7 @@ func (h *SupplierHandlers) Search(c *fiber.Ctx) (any, error) {
 //	@Failure		400		{object}	httptools.Response				"Bad request"
 //	@Failure		404		{object}	httptools.Response				"Not found"
 //	@Failure		500		{object}	httptools.Response				"Internal error"
-//	@Router			/v1/supplier/suppliers/{id}	[get]
+//	@Router			/v1/supplier/{id}	[get]
 func (h *SupplierHandlers) Item(c *fiber.Ctx) (any, error) {
 	info := "supplier item"
 	
@@ -132,7 +132,7 @@ func (h *SupplierHandlers) Item(c *fiber.Ctx) (any, error) {
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
-//	@Router			/v1/supplier/suppliers	[put]
+//	@Router			/v1/supplier	[put]
 func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 	info := "supplier create"
 
@@ -151,7 +151,8 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 	defer cancel()
 
 	data := req.ToModel()
-	data.CreatedBy = int(user.Id)
+	// data.CreatedBy = int(user.Id)
+	data.CreatedBy = 1
 
 	item, err := h.service.Create(ctx, data)
 	if err != nil {
@@ -177,7 +178,7 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
-//	@Router			/v1/supplier/suppliers/{id}	[put]
+//	@Router			/v1/supplier/{id}	[put]
 func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 	info := "supplier suppliers update"
 
@@ -221,7 +222,7 @@ func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
-//	@Router			/v1/supplier/suppliers/{id}	[delete]
+//	@Router			/v1/supplier/{id}	[delete]
 func (h *SupplierHandlers) Delete(c *fiber.Ctx) (any, error) {
 	info := "supplier suppliers delete"
 
