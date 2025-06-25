@@ -15,7 +15,7 @@ import (
 	"httpapi/internal/config"
 )
 
-func SetSupplierClient(cfg config.SupplierServiceConfig, logger *zap.Logger) (supplier.CategoryServices, supplier.HealthServices, error) {
+func SetSupplierClient(cfg config.SupplierServiceConfig, logger *zap.Logger) (supplier.SupplierServices, supplier.HealthServices, error) {
 	if cfg.ServerPort == "" || cfg.ServerHost == "" {
 		logger.Warn("empty server port or host", zap.String("host", cfg.ServerHost), zap.String("port", cfg.ServerPort))
 
@@ -70,6 +70,7 @@ func SetSupplierClient(cfg config.SupplierServiceConfig, logger *zap.Logger) (su
 
 	return nil, nil, errors.New("unknown client type protocol")
 }
+
 func rpcSupplierClientAddress(conf config.SupplierServiceConfig) string {
 	return net.JoinHostPort(conf.ServerHost, conf.ServerPort)
 }
