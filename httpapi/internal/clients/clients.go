@@ -9,7 +9,7 @@ type ServicesClients struct {
 	catalogCategory   catalog.CategoryServices
 	supplier 		  supplier.SupplierServices
 	catalogHealth     catalog.HealthServices
-	supplierHealth    supplier.HealthServices
+	supplierHealth    supplier.SupplierHealthServices
 }
 
 func NewServicesClients() *ServicesClients {
@@ -49,13 +49,13 @@ func (g *ServicesClients) GetHealthService() catalog.HealthServices {
 
 // -------------------------------------------
 
-func (g *ServicesClients) SetSupplierHealthService(health supplier.HealthServices) {
+func (g *ServicesClients) SetSupplierHealthService(health supplier.SupplierHealthServices) {
 	if health == nil {
 		return
 	}
 	g.supplierHealth = health
 }
-func (g *ServicesClients) GetSupplierHealthService() supplier.HealthServices {
+func (g *ServicesClients) GetSupplierHealthService() supplier.SupplierHealthServices {
 	if g.supplierHealth != nil {
 		return g.supplierHealth
 	}
