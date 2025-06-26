@@ -13,7 +13,7 @@ func NewHealthService(logger *zap.Logger) *HealthServiceRpc {
 	return &HealthServiceRpc{logger: logger}
 }
 
-func (h *HealthServiceRpc) Ping(_ *models.PingIn, out *models.PingOut) error {
+func (h *HealthServiceRpc) Ping(in *models.PingIn, out *models.PingOut) error {
 	h.logger.Debug("Health check request received")
 	out.Data = true
 	return nil
