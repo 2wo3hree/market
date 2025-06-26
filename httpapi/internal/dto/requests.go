@@ -149,17 +149,57 @@ func (r *SearchSupplierRequest) ToModelSupplier() *models.SupplierSearchIn {
 	}
 }
 
-
-// TODO:
-
-func (r SupplierRequest) ConvertForUpdate(suppliers *models.SupplierOut, i int) any {
-	panic("unimplemented")
+func (r SupplierRequest) ConvertForUpdate(supplier *models.SupplierOut, updatedBy int) *models.SupplierUpdateIn {
+    item := &models.SupplierUpdateIn{
+        Id:          supplier.Id,
+        Name:        supplier.Name,
+        Address:     supplier.Address,
+        Phone1:      supplier.Phone1,
+        Phone2:      supplier.Phone2,
+        Lat:         supplier.Lat,
+        Lon:         supplier.Lon,
+        Status:      string(supplier.Status),
+        Description: supplier.Description,
+        UpdatedBy:   updatedBy,
+    }
+    
+    if r.Name != "" {
+        item.Name = r.Name
+    }
+	if r.Address != "" {
+        item.Address = r.Address
+    }
+	if r.Phone1 != "" {
+        item.Phone1 = r.Phone1
+    }
+    
+    return item
 }
 
-func (r SupplierRequest) ToModel() any {
-	panic("unimplemented")
+func (r SupplierRequest) ToModel() *models.SupplierCreateIn {
+    return &models.SupplierCreateIn{
+        Name:        r.Name,
+        Address:     r.Address,
+        Phone1:      r.Phone1,
+        Phone2:      r.Phone2,
+        Lat:         r.Lat,
+        Lon:         r.Lon,
+        Status:      string(r.Status),
+        Description: r.Description,
+    }
 }
 
 func (r SearchSupplierRequest) ToModel() *models.SupplierSearchIn {
-	panic("unimplemented")
+    return &models.SupplierSearchIn{
+        Name:        r.Name,
+        Address:     r.Address,
+        Phone1:      r.Phone1,
+        Phone2:      r.Phone2,
+        Lat:         r.Lat,
+        Lon:         r.Lon,
+        Status:      string(r.Status),
+        Description: r.Description,
+        Limit:       r.Limit,
+        Offset:      r.Offset,
+    }
 }

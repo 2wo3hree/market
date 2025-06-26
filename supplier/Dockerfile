@@ -22,8 +22,8 @@ FROM alpine:latest
 COPY --from=builder app/main /main
 COPY --from=builder app/.env /.env
 
-# Открываем порт 9503
-EXPOSE 9503
+# Открываем порт 9542
+EXPOSE 9542
 
 # Запускаем приложение
 CMD ["/main"]

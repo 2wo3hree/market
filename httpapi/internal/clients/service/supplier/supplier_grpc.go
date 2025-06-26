@@ -15,13 +15,13 @@ import (
 
 // supplierClientGrpc структура GRPC-клиента (третья конкретная фабрика)
 type supplierClientGrpc struct {
-	pb.SupplierGrpcClient
+	pb.SupplierServiceGrpcClient
 	logger *zap.Logger
 }
 
 func NewSupplierClientGrpc(clientConn grpc.ClientConnInterface, logger *zap.Logger) SupplierServices {
 	return &supplierClientGrpc{
-		SupplierGrpcClient: pb.NewSupplierGrpcClient(clientConn),
+		SupplierServiceGrpcClient: pb.NewSupplierServiceGrpcClient(clientConn),
 		logger:                    logger,
 	}
 }

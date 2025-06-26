@@ -122,11 +122,11 @@ type SupplierOut struct {
 	Id          int64         `json:"id"`
 	Name        string        `json:"name"`
 	Address     string        `json:"address"`
-	PhoneOne 	int			  `json:"phone1"`
-	PhoneTwo 	int			  `json:"phone2"`
+	Phone1      string        `json:"phone1"`
+    Phone2      string        `json:"phone2"`
 	Lat 		string 		  `json:"lat"`
 	Lon 		string 		  `json:"lon"`
-	Status 		SupplierStatus`json:"status"`
+	Status      string        `json:"status"`
 	Description string        `json:"description"`
 	CreatedAt   time.Time     `json:"created_at"`
 	CreatedBy   int           `json:"created_by"`

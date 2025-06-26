@@ -15,7 +15,7 @@ services:
     # ports:
     #   - "${SUPPLIER_DB_PORT}:${DB_PORT}"
     ports:
-      - "${SUPPLIER_DB_PORT}:5432"
+      - "${SUPPLIER_DB_PORT}:5442"
     volumes:
       - "./data/postgres:/var/lib/postgresql/data:rw"
     healthcheck:

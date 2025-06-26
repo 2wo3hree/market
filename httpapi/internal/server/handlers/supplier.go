@@ -166,7 +166,7 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 
 //  Update обновляет информацию о supplier
 //
-//	@Summary		обновляение supplier
+//	@Summary		обновление supplier
 //	@Description	запрос на обновление supplier
 //	@ID				supplier-suppliers-update
 //	@Tags 			Supplier
@@ -180,11 +180,11 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 //	@Failure		500		{object}	httptools.Response					"Internal error"
 //	@Router			/v1/supplier/{id}	[put]
 func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
-	info := "supplier suppliers update"
+	info := "supplier update"
 
-	suppliers, err := tools.GetItem[models.SupplierOut](h.service, c)
+	supplier, err := tools.GetItem[models.SupplierOut](h.service, c)
 	if err != nil {
-		code, errFinal := errors.Require(info, err, suppliers, h.logger)
+		code, errFinal := errors.Require(info, err, supplier, h.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
 	}
 
@@ -197,7 +197,7 @@ func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
 
-	data := req.ConvertForUpdate(suppliers, 1)
+	data := req.ConvertForUpdate(supplier, 1)
 
 	item, err := h.service.Update(ctx, data)
 	if err != nil {
