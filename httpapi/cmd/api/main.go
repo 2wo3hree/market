@@ -2,13 +2,14 @@ package main
 
 import (
 	"fmt"
+	"log"
+	"os"
+	"sync"
+
 	jsoniter "github.com/json-iterator/go"
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
 	"github.com/market/tools/pkg/httptools"
-	"log"
-	"os"
-	"sync"
 
 	"httpapi/internal/clients"
 	"httpapi/internal/config"
@@ -35,13 +36,21 @@ func main() {
 	go func() {
 		defer wg.Done()
 		// set rpc client
-		warehouseClient, healthClient, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+		}
+
+		servicesClients.SetCatalogService(catalogClient)
+		servicesClients.SetHealthService(healthClient)
+
+		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
 		if err != nil {
 			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
 		}
 
 		servicesClients.SetWarehouseService(warehouseClient)
-		servicesClients.SetHealthService(healthClient)
+		servicesClients.SetHealthServiceW(healthClientWarehouse)
 	}()
 	wg.Wait()
 

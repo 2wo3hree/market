@@ -18,7 +18,7 @@ type WarehousesServices interface {
 	Delete(in *models.WarehouseDeleteIn, out *models.WarehouseDeleteOut) error
 }
 
-// HealthServices интерфейс проверки работоспособности сервера
-type HealthServices interface {
+// HealthServicer интерфейс проверки работоспособности сервера
+type HealthServicer interface {
 	Ping(in *models.PingIn, out *models.PingOut) error
 }

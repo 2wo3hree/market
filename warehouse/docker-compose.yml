@@ -2,8 +2,8 @@ version: '3.8'
 
 services:
 
-  db:
-    container_name: db
+  warehouse_db:
+    container_name: warehouse_db
     restart: always
     image: postgres:15-alpine
     environment:
@@ -24,8 +24,8 @@ services:
     networks:
       - market_network
 
-  migrator:
-    container_name: migrator
+  warehouse_migrator:
+    container_name: warehouse_migrator
     image: ghcr.io/kukymbr/goose-docker:3.22.1
     environment:
       - GOOSE_DRIVER=postgres
@@ -36,7 +36,7 @@ services:
     env_file:
       - .env
     depends_on:
-      - db
+      - warehouse_db
     networks:
       - market_network
 
@@ -53,8 +53,8 @@ services:
     ports:
       - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
     depends_on:
-      - db
-      - migrator
+      - warehouse_db
+      - warehouse_migrator
     networks:
       - market_network
 

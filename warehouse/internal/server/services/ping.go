@@ -14,7 +14,7 @@ type HealthService struct {
 	logger *zap.Logger
 }
 
-func NewHealthService(logger *zap.Logger) HealthServices {
+func NewHealthService(logger *zap.Logger) HealthServicer {
 	return &HealthService{
 		logger: logger,
 	}

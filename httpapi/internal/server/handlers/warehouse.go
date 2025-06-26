@@ -166,7 +166,7 @@ func (h *WarehouseHandlers) Create(c *fiber.Ctx) (any, error) {
 
 // Update обновляет информацию о складе
 //
-//	@Summary		обновляение склада
+//	@Summary		обновление склада
 //	@Description	запрос на обновление склада
 //	@ID				warehouse-update
 //	@Tags			Warehouse

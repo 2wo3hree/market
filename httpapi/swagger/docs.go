@@ -500,7 +500,7 @@ const docTemplate = `{
                 "tags": [
                     "Warehouse"
                 ],
-                "summary": "обновляение склада",
+                "summary": "обновление склада",
                 "operationId": "warehouse-update",
                 "parameters": [
                     {

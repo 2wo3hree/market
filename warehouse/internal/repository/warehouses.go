@@ -3,7 +3,6 @@ package repository
 import (
 	"context"
 	"errors"
-	"log"
 	"time"
 
 	"go.uber.org/zap"
@@ -84,7 +83,6 @@ func (wr *warehouseRepository) Search(ctx context.Context, filter *models.Wareho
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
 	}
 
-	log.Println("Query Masha:", query)
 	rows, err := wr.GetDb(ctxDb).Query(ctxDb, query, args...)
 	if err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseMakeQueryError, err)
@@ -94,8 +92,19 @@ func (wr *warehouseRepository) Search(ctx context.Context, filter *models.Wareho
 	result := make([]*models.Warehouse, 0)
 	for rows.Next() {
 		item := &models.Warehouse{}
-		if err = rows.Scan(&item.Id, &item.Name, &item.Address, &item.Phone1, &item.Phone2, &item.Lat, &item.Lon, &item.Status,
-			&item.CreatedAt, &item.CreatedBy, &item.UpdatedAt, &item.UpdatedBy); err != nil {
+		if err = rows.Scan(
+			&item.Id,
+			&item.Name,
+			&item.Address,
+			&item.Phone1,
+			&item.Phone2,
+			&item.Lat,
+			&item.Lon,
+			&item.Status,
+			&item.CreatedAt,
+			&item.CreatedBy,
+			&item.UpdatedAt,
+			&item.UpdatedBy); err != nil {
 			return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 		}
 		result = append(result, item)
@@ -113,8 +122,20 @@ func (wr *warehouseRepository) Item(ctx context.Context, id int64) (*models.Ware
 
 	query := `SELECT id, name, address, phone1, phone2, lat, lon, status, created_at, created_by, updated_at, updated_by 
 			FROM warehouses WHERE id=$1 AND deleted_at IS NULL`
-	if err := wr.GetDb(ctxDb).QueryRow(ctxDb, query, id).Scan(&item.Id, &item.Name, &item.Address, &item.Phone1, &item.Phone2, &item.Lat, &item.Lon,
-		&item.Status, &item.CreatedAt, &item.CreatedBy, &item.UpdatedAt, &item.UpdatedBy); err != nil {
+	if err := wr.GetDb(ctxDb).QueryRow(ctxDb, query, id).
+		Scan(
+			&item.Id,
+			&item.Name,
+			&item.Address,
+			&item.Phone1,
+			&item.Phone2,
+			&item.Lat,
+			&item.Lon,
+			&item.Status,
+			&item.CreatedAt,
+			&item.CreatedBy,
+			&item.UpdatedAt,
+			&item.UpdatedBy); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
 		}

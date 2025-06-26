@@ -481,7 +481,7 @@ paths:
           description: Internal error
           schema:
             $ref: '#/definitions/httptools.Response'
-      summary: обновляение склада
+      summary: обновление склада
       tags:
       - Warehouse
   /v1/warehouse/ping/:

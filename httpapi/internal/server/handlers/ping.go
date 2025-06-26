@@ -2,13 +2,15 @@ package handlers
 
 import (
 	"context"
-	"httpapi/internal/clients/service/warehouse"
 	"time"
+
+	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
-	"go.uber.org/zap"
+
 	"httpapi/internal/clients/service/catalog"
+	"httpapi/internal/clients/service/warehouse"
 	"httpapi/internal/models"
 	"httpapi/internal/tools"
 )
