@@ -84,7 +84,8 @@ func main() {
 	)
 
 	healthHandler := handlers.NewHealthHandlers(
-		servicesClients.GetHealthService(), 
+		servicesClients.GetHealthService(),
+		servicesClients.GetSupplierHealthService(),  
 		timeoutWrite, 
 		logger,
 	)
