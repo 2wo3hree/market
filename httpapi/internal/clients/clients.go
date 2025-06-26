@@ -2,35 +2,51 @@ package clients
 
 import (
 	"httpapi/internal/clients/service/catalog"
+	"httpapi/internal/clients/service/payment"
 )
 
+// ServicesClients клиенты для работы с сервисами
 type ServicesClients struct {
-	catalogCategory catalog.CategoryServices
-	catalogHealth   catalog.HealthServices
+	catalogCategory      catalog.CategoryServices
+	catalogHealth        catalog.HealthServices
+	paymentMethodService payment.PaymentMethodServiceInterface
 }
 
+// NewServicesClients конструктор для ServicesClients
 func NewServicesClients() *ServicesClients {
 	return &ServicesClients{}
 }
 
-func (g *ServicesClients) SetCatalogService(catalog catalog.CategoryServices) {
-	g.catalogCategory = catalog
+// SetCatalogService установка сервиса каталога
+func (s *ServicesClients) SetCatalogService(service catalog.CategoryServices) {
+	s.catalogCategory = service
 }
-func (g *ServicesClients) GetCatalogService() catalog.CategoryServices {
-	return g.catalogCategory
+
+// GetCatalogService получение сервиса каталога
+func (s *ServicesClients) GetCatalogService() catalog.CategoryServices {
+	return s.catalogCategory
 }
 
 // -------------------------------------------
 
-func (g *ServicesClients) SetHealthService(health catalog.HealthServices) {
-	if health == nil {
-		return
-	}
-	g.catalogHealth = health
+// SetHealthService установка сервиса проверки здоровья
+func (s *ServicesClients) SetHealthService(service catalog.HealthServices) {
+	s.catalogHealth = service
 }
-func (g *ServicesClients) GetHealthService() catalog.HealthServices {
-	if g.catalogHealth != nil {
-		return g.catalogHealth
-	}
-	return nil
+
+// GetHealthService получение сервиса проверки здоровья
+func (s *ServicesClients) GetHealthService() catalog.HealthServices {
+	return s.catalogHealth
+}
+
+// -------------------------------------------
+
+// SetPaymentMethodService установка сервиса методов платежей
+func (s *ServicesClients) SetPaymentMethodService(service payment.PaymentMethodServiceInterface) {
+	s.paymentMethodService = service
+}
+
+// GetPaymentMethodService получение сервиса методов платежей
+func (s *ServicesClients) GetPaymentMethodService() payment.PaymentMethodServiceInterface {
+	return s.paymentMethodService
 }

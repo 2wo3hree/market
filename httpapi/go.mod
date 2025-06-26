@@ -2,18 +2,16 @@ module httpapi
 
 go 1.24.2
 
-require github.com/market/tools v0.0.0
-
-replace github.com/market/tools => ../tools
+toolchain go1.24.4
 
 require (
-	github.com/gofiber/fiber/v2 v2.52.8
-	github.com/json-iterator/go v1.1.12
-	github.com/swaggo/fiber-swagger v1.3.0
-	github.com/swaggo/swag v1.16.4
+	github.com/gofiber/fiber/v2 v2.52.2
+	github.com/market/tools v0.0.0
 	go.uber.org/zap v1.27.0
-	google.golang.org/grpc v1.72.0
+	google.golang.org/grpc v1.64.0
 )
+
+replace github.com/market/tools => ../tools
 
 require (
 	github.com/KyleBanks/depth v1.2.1 // indirect
@@ -28,6 +26,7 @@ require (
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/josharian/intern v1.0.0 // indirect
+	github.com/json-iterator/go v1.1.12
 	github.com/kelseyhightower/envconfig v1.4.0 // indirect
 	github.com/klauspost/compress v1.18.0 // indirect
 	github.com/mailru/easyjson v0.9.0 // indirect
@@ -38,7 +37,9 @@ require (
 	github.com/modern-go/reflect2 v1.0.2 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.13.1 // indirect
+	github.com/swaggo/fiber-swagger v1.3.0
 	github.com/swaggo/files v1.0.1 // indirect
+	github.com/swaggo/swag v1.16.4
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
 	github.com/valyala/fasthttp v1.62.0 // indirect
 	go.uber.org/multierr v1.10.0 // indirect

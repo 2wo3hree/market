@@ -38,6 +38,38 @@ definitions:
       item:
         $ref: '#/definitions/dto.Category'
     type: object
+  dto.PaymentMethod:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      name:
+        type: string
+      type:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  dto.PaymentMethodRequest:
+    properties:
+      description:
+        type: string
+      is_active:
+        type: string
+      name:
+        type: string
+      type:
+        type: string
+    type: object
   dto.SearchCategoriesRequest:
     properties:
       description:
@@ -54,6 +86,23 @@ definitions:
         type: string
       parent_id:
         type: integer
+    type: object
+  dto.SearchPaymentMethodsRequest:
+    properties:
+      description:
+        type: string
+      is_active:
+        type: string
+      limit:
+        type: integer
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      type:
+        type: string
     type: object
   httptools.Details:
     properties:
@@ -269,4 +318,182 @@ paths:
       summary: возвращает bool ответ catalog сервера о работоспособности
       tags:
       - Health
+  /v1/payment/method:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание нового метода платежа
+      operationId: payment-method-create
+      parameters:
+      - description: payment method info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PaymentMethodRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.PaymentMethod'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание нового метода платежа
+      tags:
+      - PaymentMethod
+  /v1/payment/method/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении метода платежа
+      operationId: payment-method-delete
+      parameters:
+      - description: payment method id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении метода платежа
+      tags:
+      - PaymentMethod
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта метода платежа по идентификатору
+      operationId: payment-method-item
+      parameters:
+      - description: payment method id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.PaymentMethod'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает метод платежа по идентификатору
+      tags:
+      - PaymentMethod
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление метода платежа
+      operationId: payment-method-update
+      parameters:
+      - description: payment method id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: payment method info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.PaymentMethodRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.PaymentMethod'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновление метода платежа
+      tags:
+      - PaymentMethod
+  /v1/payment/method/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск методов платежей
+      operationId: payment-method-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SearchPaymentMethodsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            items:
+              $ref: '#/definitions/dto.PaymentMethod'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список методов платежей
+      tags:
+      - PaymentMethod
 swagger: "2.0"

@@ -44,3 +44,17 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 	catalogRouterV1 := router.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
 }
+
+// AddPaymentApiRoutes добавляет роуты к внутреннему серверу payment
+func AddPaymentApiRoutes(app *fiber.App, response *httptools.Responder, paymentHandlers *handlers.PaymentHandlers, logger *zap.Logger) {
+
+	// общий роутер для сервера
+	router := app.Use(middleware.Logging(logger))
+
+	// добавляем Swagger UI
+	addSwaggerRoute(router)
+
+	// версия Payment API v1
+	paymentRouterV1 := router.Group("/v1/payment/")
+	addPaymentRoutesV1(paymentRouterV1, *response, paymentHandlers)
+}

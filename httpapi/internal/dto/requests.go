@@ -76,3 +76,76 @@ func (r *SearchCategoriesRequest) ToModel() *models.CategorySearchIn {
 		Offset:      r.Offset,
 	}
 }
+
+// PaymentMethodRequest запрос на создание / редактирование метода платежа
+type PaymentMethodRequest struct {
+	Name        string `json:"name"`
+	Type        string `json:"type"`
+	Description string `json:"description"`
+	IsActive    string `json:"is_active"`
+}
+
+// ToModel преобразование структуры запроса в модель
+func (r *PaymentMethodRequest) ToModel() *models.PaymentMethodCreateIn {
+	return &models.PaymentMethodCreateIn{
+		Name:        r.Name,
+		Type:        r.Type,
+		Description: r.Description,
+	}
+}
+
+func (r *PaymentMethodRequest) ConvertForUpdate(data *models.PaymentMethodOut, updatedBy int) *models.PaymentMethodUpdateIn {
+	item := &models.PaymentMethodUpdateIn{
+		Id:          data.Id,
+		Name:        data.Name,
+		Type:        data.Type,
+		Description: data.Description,
+		IsActive:    data.IsActive,
+		UpdatedBy:   updatedBy,
+	}
+
+	if r.Name != "" {
+		item.Name = r.Name
+	}
+
+	if r.Type != "" {
+		item.Type = r.Type
+	}
+
+	if r.Description != "" {
+		item.Description = r.Description
+	}
+
+	if r.IsActive == "true" {
+		item.IsActive = true
+	}
+	if r.IsActive == "false" {
+		item.IsActive = false
+	}
+
+	return item
+}
+
+// SearchPaymentMethodsRequest запрос на получение списка методов платежей
+type SearchPaymentMethodsRequest struct {
+	Name        string `json:"name"`
+	Type        string `json:"type"`
+	Description string `json:"description"`
+	IsActive    string `json:"is_active"`
+	OrderBy     string `json:"order_by"`
+	Limit       int64  `json:"limit"`
+	Offset      int64  `json:"offset"`
+}
+
+// ToModel преобразование в модель сервиса для поиска списка методов платежей
+func (r *SearchPaymentMethodsRequest) ToModel() *models.PaymentMethodSearchIn {
+	return &models.PaymentMethodSearchIn{
+		Name:        r.Name,
+		Type:        r.Type,
+		Description: r.Description,
+		IsActive:    r.IsActive,
+		OrderBy:     r.OrderBy,
+		Limit:       r.Limit,
+		Offset:      r.Offset,
+	}
+}

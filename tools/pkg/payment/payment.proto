@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package payment;
+
+option go_package = "github.com/market/tools/pkg/payment/grpc/gen";
+
+import "google/protobuf/empty.proto";
+
+// PaymentMethodGrpc сервис для работы с методами платежей
+service PaymentMethodGrpc {
+  // SearchGrpc получение списка методов платежей
+  rpc SearchGrpc(PaymentMethodSearchRequest) returns (PaymentMethodSearchResponse) {}
+  // ItemGrpc получение метода платежа по ID
+  rpc ItemGrpc(PaymentMethodItemRequest) returns (PaymentMethodResponse) {}
+  // CreateGrpc создание метода платежа
+  rpc CreateGrpc(PaymentMethodCreateRequest) returns (PaymentMethodResponse) {}
+  // UpdateGrpc обновление метода платежа
+  rpc UpdateGrpc(PaymentMethodUpdateRequest) returns (PaymentMethodResponse) {}
+  // DeleteGrpc удаление метода платежа
+  rpc DeleteGrpc(PaymentMethodDeleteRequest) returns (PaymentMethodDeleteResponse) {}
+}
+
+// PaymentMethodSearchRequest запрос на получение списка методов платежей
+message PaymentMethodSearchRequest {
+  string name = 1;
+  string type = 2;
+  string description = 3;
+  bool is_active = 4;
+  string order_by = 5;
+  int64 limit = 6;
+  int64 offset = 7;
+}
+
+// PaymentMethodSearchResponse ответ со списком методов платежей
+message PaymentMethodSearchResponse {
+  repeated PaymentMethodResponse data = 1;
+}
+
+// PaymentMethodItemRequest запрос на получение метода платежа
+message PaymentMethodItemRequest {
+  int64 id = 1;
+}
+
+// PaymentMethodCreateRequest запрос на создание метода платежа
+message PaymentMethodCreateRequest {
+  string name = 1;
+  string type = 2;
+  string description = 3;
+  int64 created_by = 4;
+}
+
+// PaymentMethodUpdateRequest запрос на обновление метода платежа
+message PaymentMethodUpdateRequest {
+  int64 id = 1;
+  string name = 2;
+  string type = 3;
+  string description = 4;
+  bool is_active = 5;
+  int64 updated_by = 6;
+}
+
+// PaymentMethodDeleteRequest запрос на удаление метода платежа
+message PaymentMethodDeleteRequest {
+  int64 id = 1;
+  int64 deleted_by = 2;
+}
+
+// PaymentMethodResponse ответ с методом платежа
+message PaymentMethodResponse {
+  int64 id = 1;
+  string name = 2;
+  string type = 3;
+  string description = 4;
+  bool is_active = 5;
+  string created_at = 6;
+  int64 created_by = 7;
+  string updated_at = 8;
+  int64 updated_by = 9;
+}
+
+// PaymentMethodDeleteResponse ответ на удаление метода платежа
+message PaymentMethodDeleteResponse {
+  string time = 1;
+} 
