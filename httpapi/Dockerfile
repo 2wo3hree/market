@@ -23,8 +23,8 @@ FROM alpine:latest
 COPY --from=builder dist/main /main
 COPY --from=builder dist/.env /.env
 
-# Открываем порт 8080
-EXPOSE 8080
+# Открываем порт 8042
+EXPOSE 8042
 
 # Запускаем приложение
 CMD ["/main"]
