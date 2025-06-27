@@ -1,5 +1,5 @@
 # Используем официальный образ Go как базовый
-FROM golang:1.24-alpine as builder
+FROM golang:1.24-alpine AS builder
 
 # Устанавливаем рабочую директорию внутри контейнера
 WORKDIR /app/supplier
