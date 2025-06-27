@@ -6,7 +6,9 @@ import (
 	"os"
 	"sync"
 
+	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
+
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
 	"github.com/market/tools/pkg/httptools"
@@ -25,7 +27,7 @@ func main() {
 		log.Panic("Can't load config file", err)
 	}
 
-	// Создаем логгер
+	// cоздаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
 
 	// инициализация rpc/grpc клиентов к сервисам
@@ -44,6 +46,15 @@ func main() {
 
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
+
+		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
+		if err != nil {
+			log.Panic("can't start rpc/grpc clients for connect auth server", err)
+		}
+
+		servicesClients.SetAuthService(authClient)
+		servicesClients.SetAuthHealthService(authHealthClient)
+
 	}()
 	wg.Wait()
 
@@ -56,17 +67,21 @@ func main() {
 	})
 	responder := httptools.NewRespond(logger, decoder)
 
+	validator := validator.New(validator.WithRequiredStructEnabled())
+
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), timeoutWrite, logger)
+	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), timeoutWrite, logger)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
+	server.AddSwaggerRoute(webServer, logger)
 	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
-
+	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler, logger)
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
 	if err := webServer.Listen(addr); err != nil {

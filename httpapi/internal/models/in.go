@@ -102,3 +102,104 @@ func ConvertToCategoryDeleteIn(deletedBy int64, id int) *CategoryDeleteIn {
 type PingIn struct {
 	Data struct{} `json:"data"`
 }
+
+// =============================================
+
+// UserSearchIn - request to find users by filters
+type UserSearchIn struct {
+	ExternalId     string        `json:"external_id"`
+	ExternalType   string        `json:"external_type"`
+	IsBlocked      string        `json:"is_blocked"`
+	Phone1         int64         `json:"phone1"`
+	Phone1Verified string        `json:"phone1_verified"`
+	Phone2         int64         `json:"phone2"`
+	Phone2Verified string        `json:"phone2_verified"`
+	Email          string        `json:"email"`
+	EmailVerified  string        `json:"email_verified"`
+	Address        string        `json:"address"`
+	Username       string        `json:"username"`
+	FirstName      string        `json:"first_name"`
+	MiddleName     string        `json:"middle_name"`
+	LastName       string        `json:"last_name"`
+	OrderBy        string        `json:"order_by"`
+	Limit          int64         `json:"limit"`
+	Offset         int64         `json:"offset"`
+	Timeout        time.Duration `json:"timeout"`
+}
+
+func (rr *UserSearchIn) String() string {
+	// TODO: write correct output
+	return rr.Username
+}
+
+// UserItemIn - request to find a user
+type UserItemIn struct {
+	Id      int64         `json:"id"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// UserCreateIn - request to create a user
+type UserCreateIn struct {
+	ExternalId     string        `json:"external_id"`
+	ExternalType   string        `json:"external_type"`
+	Phone1         int64         `json:"phone1"`
+	Phone1Verified bool          `json:"phone1_verified"`
+	Phone2         int64         `json:"phone2"`
+	Phone2Verified bool          `json:"phone2_verified"`
+	Email          string        `json:"email"`
+	EmailVerified  bool          `json:"email_verified"`
+	PasswordHash   string        `json:"password_hash"`
+	Address        string        `json:"address"`
+	Username       string        `json:"username"`
+	FirstName      string        `json:"first_name"`
+	MiddleName     string        `json:"middle_name"`
+	LastName       string        `json:"last_name"`
+	CreatedBy      int64         `json:"created_by"`
+	Timeout        time.Duration `json:"timeout"`
+}
+
+func (rr *UserCreateIn) String() string {
+	// TODO: write correct output
+	return rr.Username
+}
+
+// UserUpdateIn - request to update a user
+type UserUpdateIn struct {
+	Id             int64         `json:"id"`
+	ExternalId     string        `json:"external_id"`
+	ExternalType   string        `json:"external_type"`
+	IsBlocked      string        `json:"is_blocked"`
+	Phone1         int64         `json:"phone1"`
+	Phone1Verified bool          `json:"phone1_verified"`
+	Phone2         int64         `json:"phone2"`
+	Phone2Verified bool          `json:"phone2_verified"`
+	Email          string        `json:"email"`
+	EmailVerified  bool          `json:"email_verified"`
+	PasswordHash   string        `json:"password_hash"`
+	Address        string        `json:"address"`
+	Username       string        `json:"username"`
+	FirstName      string        `json:"first_name"`
+	MiddleName     string        `json:"middle_name"`
+	LastName       string        `json:"last_name"`
+	UpdatedBy      int64         `json:"updated_by"`
+	Timeout        time.Duration `json:"timeout"`
+}
+
+func (rr *UserUpdateIn) String() string {
+	// TODO: write correct output
+	return rr.Username
+}
+
+// UserDeleteIn - request to delete a user
+type UserDeleteIn struct {
+	Id        int64         `json:"id"`
+	DeletedBy int64         `json:"delete_by"`
+	Timeout   time.Duration `json:"timeout"`
+}
+
+func ConvertToUserDeleteIn(deletedBy int64, id int) *UserDeleteIn {
+	return &UserDeleteIn{
+		Id:        int64(id),
+		DeletedBy: deletedBy,
+	}
+}

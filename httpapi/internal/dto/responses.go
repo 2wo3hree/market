@@ -15,3 +15,15 @@ type CategoryResponse struct {
 	Item    Category          `json:"item"`
 	Details httptools.Details `json:"details"`
 }
+
+// UsersResponse структура ответа списком
+type UsersResponse struct {
+	Data    []*User
+	Details httptools.Details
+}
+
+// UserResponse структура ответа
+type UserResponse struct {
+	Item    User              `json:"item"`
+	Details httptools.Details `json:"details"`
+}
