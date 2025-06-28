@@ -16,6 +16,7 @@ import (
 	"httpapi/internal/clients/service/auth"
 	"httpapi/internal/dto"
 	"httpapi/internal/models"
+	"httpapi/internal/tools"
 )
 
 // AuthHandlers handlers для взаимодействия auth api
@@ -32,7 +33,7 @@ func NewAuthHandlers(decoder godecoder.Decoder, authService auth.UserServices, t
 
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 	return &AuthHandlers{
 		Decoder:   decoder,
