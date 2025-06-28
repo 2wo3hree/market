@@ -6,7 +6,9 @@ import (
 	"os"
 	"sync"
 
+	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
+
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
 	"github.com/market/tools/pkg/httptools"
@@ -35,7 +37,8 @@ func main() {
 	wg.Add(1)
 	go func() {
 		defer wg.Done()
-		// set rpc client
+
+		// set rpc/grpc client
 		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
 		if err != nil {
 			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
@@ -43,6 +46,15 @@ func main() {
 
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
+
+		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
+		if err != nil {
+			log.Panic("can't start rpc/grpc clients for connect auth server", err)
+		}
+
+		servicesClients.SetAuthService(authClient)
+		servicesClients.SetAuthHealthService(authHealthClient)
+
 
 		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
 		if err != nil {
@@ -63,10 +75,13 @@ func main() {
 	})
 	responder := httptools.NewRespond(logger, decoder)
 
+	validator := validator.New(validator.WithRequiredStructEnabled())
+
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
-	// инициализация catalog handlers
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
+	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), timeoutWrite, logger)
 	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
@@ -75,8 +90,9 @@ func main() {
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
-	server.AddSwaggerRoute(webServer)
+	server.AddSwaggerRoute(webServer, logger)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler, logger)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 
 	// запуск публичного web-сервера

@@ -15,6 +15,294 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
+        "/v1/auth/ping/": {
+            "get": {
+                "description": "returns bool if user service is working",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health"
+                ],
+                "summary": "returns true if user service is working",
+                "operationId": "health-user-ping",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.SuccessResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/auth/user/": {
+            "put": {
+                "description": "request to create a user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User"
+                ],
+                "summary": "create a user",
+                "operationId": "user-user-create",
+                "parameters": [
+                    {
+                        "description": "user info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/dto.UserResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/auth/user/search/": {
+            "post": {
+                "description": "request to find users by filter",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User"
+                ],
+                "summary": "returns list of users",
+                "operationId": "user-user-search",
+                "parameters": [
+                    {
+                        "description": "request filter",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.SearchUsersRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/dto.UsersResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/auth/user/{id}": {
+            "get": {
+                "description": "request to find a user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User"
+                ],
+                "summary": "returns a user by id",
+                "operationId": "user-user-item",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "user id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/dto.UserResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "request to update a user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User"
+                ],
+                "summary": "update a user",
+                "operationId": "user-user-update",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "permission id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "user info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UserRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/dto.UserResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "request to delete a user",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "User"
+                ],
+                "summary": "delete a user",
+                "operationId": "user-user-delete",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "user id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.SuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
         "/v1/catalog/category": {
             "put": {
                 "description": "запрос на создание новой категории / подкатегории товара",
@@ -305,297 +593,6 @@ const docTemplate = `{
                     }
                 }
             }
-        },
-        "/v1/warehouse": {
-            "put": {
-                "description": "запрос на создание нового склада",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Warehouse"
-                ],
-                "summary": "создание нового склада",
-                "operationId": "warehouse-create",
-                "parameters": [
-                    {
-                        "description": "warehouse info",
-                        "name": "req",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/dto.WarehouseRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "schema": {
-                            "$ref": "#/definitions/dto.WarehouseResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad request",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "404": {
-                        "description": "Not found",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal error",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    }
-                }
-            }
-        },
-        "/v1/warehouse/ping/": {
-            "get": {
-                "description": "запрос ping ответ warehouse сервера о работоспособности",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Health"
-                ],
-                "summary": "возвращает bool ответ warehouse сервера о работоспособности",
-                "operationId": "health-warehouse-ping",
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.SuccessResponse"
-                        }
-                    }
-                }
-            }
-        },
-        "/v1/warehouse/search/": {
-            "post": {
-                "description": "запрос на поиск складов",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Warehouse"
-                ],
-                "summary": "возвращает список складов",
-                "operationId": "warehouse-search",
-                "parameters": [
-                    {
-                        "description": "request filter",
-                        "name": "req",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/dto.SearchWarehousesRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "schema": {
-                            "type": "array",
-                            "items": {
-                                "$ref": "#/definitions/dto.Warehouse"
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Bad request",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "404": {
-                        "description": "Not found",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal error",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    }
-                }
-            }
-        },
-        "/v1/warehouse/{id}": {
-            "get": {
-                "description": "запрос на получение склада по идентификатору",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Warehouse"
-                ],
-                "summary": "возвращает склад по идентификатору",
-                "operationId": "warehouse-item",
-                "parameters": [
-                    {
-                        "type": "integer",
-                        "description": "warehouse id",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "schema": {
-                            "$ref": "#/definitions/dto.WarehouseResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad request",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "404": {
-                        "description": "Not found",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal error",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    }
-                }
-            },
-            "put": {
-                "description": "запрос на обновление склада",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Warehouse"
-                ],
-                "summary": "обновление склада",
-                "operationId": "warehouse-update",
-                "parameters": [
-                    {
-                        "type": "integer",
-                        "description": "permission id",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    },
-                    {
-                        "description": "repository info",
-                        "name": "req",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/dto.WarehouseRequest"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "schema": {
-                            "$ref": "#/definitions/dto.WarehouseResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad request",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "404": {
-                        "description": "Not found",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal error",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    }
-                }
-            },
-            "delete": {
-                "description": "запрос обновление информации об удалении склада",
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Warehouse"
-                ],
-                "summary": "обновляет информацию об удалении склада",
-                "operationId": "warehouse-delete",
-                "parameters": [
-                    {
-                        "type": "integer",
-                        "description": "warehouse id",
-                        "name": "id",
-                        "in": "path",
-                        "required": true
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Success",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.SuccessResponse"
-                        }
-                    },
-                    "400": {
-                        "description": "Bad request",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "404": {
-                        "description": "Not found",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    },
-                    "500": {
-                        "description": "Internal error",
-                        "schema": {
-                            "$ref": "#/definitions/httptools.Response"
-                        }
-                    }
-                }
-            }
         }
     },
     "definitions": {
@@ -685,22 +682,37 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.SearchWarehousesRequest": {
+        "dto.SearchUsersRequest": {
             "type": "object",
             "properties": {
                 "address": {
                     "type": "string"
                 },
-                "lat": {
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "string"
+                },
+                "external_id": {
+                    "type": "string"
+                },
+                "external_type": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "is_blocked": {
+                    "type": "string"
+                },
+                "last_name": {
                     "type": "string"
                 },
                 "limit": {
                     "type": "integer"
                 },
-                "lon": {
-                    "type": "string"
-                },
-                "name": {
+                "middle_name": {
                     "type": "string"
                 },
                 "offset": {
@@ -712,15 +724,21 @@ const docTemplate = `{
                 "phone1": {
                     "type": "integer"
                 },
+                "phone1_verified": {
+                    "type": "string"
+                },
                 "phone2": {
                     "type": "integer"
                 },
-                "status": {
+                "phone2_verified": {
+                    "type": "string"
+                },
+                "username": {
                     "type": "string"
                 }
             }
         },
-        "dto.Warehouse": {
+        "dto.User": {
             "type": "object",
             "properties": {
                 "address": {
@@ -732,69 +750,128 @@ const docTemplate = `{
                 "created_by": {
                     "type": "integer"
                 },
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "external_id": {
+                    "type": "string"
+                },
+                "external_type": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "integer"
                 },
-                "lat": {
+                "is_blocked": {
+                    "type": "boolean"
+                },
+                "last_name": {
                     "type": "string"
                 },
-                "lon": {
-                    "type": "string"
-                },
-                "name": {
+                "middle_name": {
                     "type": "string"
                 },
                 "phone1": {
                     "type": "integer"
                 },
+                "phone1_verified": {
+                    "type": "boolean"
+                },
                 "phone2": {
                     "type": "integer"
                 },
-                "status": {
-                    "type": "string"
+                "phone2_verified": {
+                    "type": "boolean"
                 },
                 "updated_at": {
                     "type": "string"
                 },
                 "updated_by": {
                     "type": "integer"
+                },
+                "username": {
+                    "type": "string"
                 }
             }
         },
-        "dto.WarehouseRequest": {
+        "dto.UserRequest": {
             "type": "object",
             "properties": {
                 "address": {
                     "type": "string"
                 },
-                "lat": {
+                "email": {
                     "type": "string"
                 },
-                "lon": {
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "external_id": {
                     "type": "string"
                 },
-                "name": {
+                "external_type": {
+                    "type": "string"
+                },
+                "first_name": {
+                    "type": "string"
+                },
+                "is_blocked": {
+                    "type": "boolean"
+                },
+                "last_name": {
+                    "type": "string"
+                },
+                "middle_name": {
+                    "type": "string"
+                },
+                "password": {
                     "type": "string"
                 },
                 "phone1": {
                     "type": "integer"
                 },
+                "phone1_verified": {
+                    "type": "boolean"
+                },
                 "phone2": {
                     "type": "integer"
                 },
-                "status": {
+                "phone2_verified": {
+                    "type": "boolean"
+                },
+                "username": {
                     "type": "string"
                 }
             }
         },
-        "dto.WarehouseResponse": {
+        "dto.UserResponse": {
             "type": "object",
             "properties": {
                 "details": {
                     "$ref": "#/definitions/httptools.Details"
                 },
                 "item": {
-                    "$ref": "#/definitions/dto.Warehouse"
+                    "$ref": "#/definitions/dto.User"
+                }
+            }
+        },
+        "dto.UsersResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.User"
+                    }
+                },
+                "details": {
+                    "$ref": "#/definitions/httptools.Details"
                 }
             }
         },

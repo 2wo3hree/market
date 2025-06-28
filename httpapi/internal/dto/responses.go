@@ -1,8 +1,6 @@
 package dto
 
-import (
-	"github.com/market/tools/pkg/httptools"
-)
+import "github.com/market/tools/pkg/httptools"
 
 // ниже структуры для описания swagger документации
 
@@ -15,6 +13,18 @@ type CategoriesResponse struct {
 // CategoryResponse структура ответа
 type CategoryResponse struct {
 	Item    Category          `json:"item"`
+	Details httptools.Details `json:"details"`
+}
+
+// UsersResponse структура ответа списком
+type UsersResponse struct {
+	Data    []*User
+	Details httptools.Details
+}
+
+// UserResponse структура ответа
+type UserResponse struct {
+	Item    User              `json:"item"`
 	Details httptools.Details `json:"details"`
 }
 

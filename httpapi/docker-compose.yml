@@ -1,12 +1,11 @@
 services:
-
   http-api:
     container_name: http-api
     build:
       context: ../
       dockerfile: ./httpapi/Dockerfile
     volumes:
-      - ../tools:/dis/tools
+      - ./tools:/dis/tools
     env_file:
       - .env
     ports:

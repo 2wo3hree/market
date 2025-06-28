@@ -4,8 +4,8 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/market/tools/pkg/httptools"
 	fiberSwagger "github.com/swaggo/fiber-swagger"
+	"github.com/market/tools/pkg/httptools"
 
 	"httpapi/internal/config"
 	"httpapi/internal/server/handlers"
@@ -45,9 +45,18 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 	//router := app.Use(recover.New())
 	//router := app.Use(middleware.Logging(logger))
 
-	// верси Catalog API v1
+	// версия Catalog API v1
 	catalogRouterV1 := app.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers)
+}
+
+// AddAuthApiRoutes добавляет роуты к внутреннему серверу auth
+func AddAuthApiRoutes(app *fiber.App, response *httptools.Responder, authHandlers *handlers.AuthHandlers,
+	healthHandlers *handlers.HealthHandlers) {
+
+	// верси Auth API v1
+	authRouterV1 := app.Group("/v1/auth/")
+	addAuthRoutesV1(authRouterV1, *response, authHandlers, healthHandlers)
 }
 
 func AddSwaggerRoute(app *fiber.App) {

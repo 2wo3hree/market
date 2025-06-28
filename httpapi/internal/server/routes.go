@@ -2,7 +2,11 @@ package server
 
 import (
 	"github.com/gofiber/fiber/v2"
+
+	// fiberSwagger "github.com/swaggo/fiber-swagger"
+
 	"github.com/market/tools/pkg/httptools"
+
 	"httpapi/internal/server/handlers"
 )
 
@@ -21,6 +25,21 @@ func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catal
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingCatalogServer))
+}
+
+// addAuthRoutesV1 добавляем роутинг для версии auth API v1
+func addAuthRoutesV1(router fiber.Router, response httptools.Responder, authHandlers *handlers.AuthHandlers,
+	healthHandlers *handlers.HealthHandlers) {
+
+	catalogGroup := router.Group("/user")
+	catalogGroup.Add("POST", "/search", response.OutputJSONWrapper(authHandlers.Search))
+	catalogGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(authHandlers.Item))
+	catalogGroup.Add("PUT", "", response.OutputJSONWrapper(authHandlers.Create))
+	catalogGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(authHandlers.Update))
+	catalogGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(authHandlers.Delete))
+
+	healthGroup := router.Group("/ping")
+	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingUserServer))
 }
 
 // addWarehouseRoutesV1 добавляем роутинг для версии catalog API v1

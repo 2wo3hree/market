@@ -7,6 +7,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
+
 	"github.com/market/tools/pkg/godecoder"
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
