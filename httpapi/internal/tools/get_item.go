@@ -2,10 +2,13 @@ package tools
 
 import (
 	"context"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	errors "github.com/market/tools/pkg/helpers"
 )
+
+const DefaultHandlersTimeout = 5 * time.Second
 
 // itemCatalog - общий интерфейс хранилища сущностей
 type itemCatalog[T any] interface {
@@ -21,7 +24,10 @@ func NewItem[T any](input itemCatalog[T], c *fiber.Ctx) (*T, error) {
 		return nil, err
 	}
 
-	item, err := input.Item(c.Context(), int64(id))
+	ctx, cancel := context.WithTimeout(c.Context(), DefaultHandlersTimeout)
+	defer cancel()
+
+	item, err := input.Item(ctx, int64(id))
 	if err != nil {
 		return nil, err
 	}

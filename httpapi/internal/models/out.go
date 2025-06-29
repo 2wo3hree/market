@@ -220,3 +220,39 @@ func ConvertToCategoryDeleteOut(res *pb.CategoryDeleteResponse) *CategoryDeleteO
 type PingOut struct {
 	Data bool `json:"data"`
 }
+
+// ================================================
+
+// UserSearchOut - response with a list of users
+type UserSearchOut struct {
+	Data []*UserOut
+}
+
+// UserOut - response with user
+type UserOut struct {
+	Id             int64      `json:"id"`
+	ExternalId     string     `json:"external_id"`
+	ExternalType   string     `json:"external_type"`
+	IsBlocked      bool       `json:"is_blocked"`
+	Phone1         int64      `json:"phone1"`
+	Phone1Verified bool       `json:"phone1_verified"`
+	Phone2         int64      `json:"phone2"`
+	Phone2Verified bool       `json:"phone2_verified"`
+	Email          string     `json:"email"`
+	EmailVerified  bool       `json:"email_verified"`
+	PasswordHash   string     `json:"password_hash"`
+	Address        string     `json:"address"`
+	Username       string     `json:"username"`
+	FirstName      string     `json:"first_name"`
+	MiddleName     string     `json:"middle_name"`
+	LastName       string     `json:"last_name"`
+	CreatedAt      time.Time  `json:"created_at"`
+	CreatedBy      int64      `json:"created_by"`
+	UpdatedAt      *time.Time `json:"updated_at"`
+	UpdatedBy      int64      `json:"updated_by"`
+}
+
+// UserDeleteOut - response to delete a user
+type UserDeleteOut struct {
+	Time *time.Time
+}

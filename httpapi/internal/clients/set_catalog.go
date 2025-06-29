@@ -7,10 +7,12 @@ import (
 	"net/rpc/jsonrpc"
 	"time"
 
-	errors "github.com/market/tools/pkg/helpers"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+
+	errors "github.com/market/tools/pkg/helpers"
+
 	"httpapi/internal/clients/service/catalog"
 	"httpapi/internal/config"
 )

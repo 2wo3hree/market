@@ -7,6 +7,7 @@ import (
 	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
+
 	"github.com/market/tools/pkg/godecoder"
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
@@ -16,8 +17,6 @@ import (
 	"httpapi/internal/models"
 	"httpapi/internal/tools"
 )
-
-const DefaultHandlersTimeout = 5 * time.Second
 
 // CatalogHandlers handlers для взаимодействия с catalog api
 type CatalogHandlers struct {
@@ -32,7 +31,7 @@ func NewCatalogHandlers(decoder godecoder.Decoder, catalogService catalog.Catego
 	logger *zap.Logger) *CatalogHandlers {
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 	return &CatalogHandlers{
 		Decoder: decoder,
@@ -94,7 +93,7 @@ func (h *CatalogHandlers) Search(c *fiber.Ctx) (any, error) {
 //	@Router			/v1/catalog/category/{id}	[get]
 func (h *CatalogHandlers) Item(c *fiber.Ctx) (any, error) {
 	info := "catalog category item"
-	
+
 	id, err := c.ParamsInt("id")
 	if err != nil {
 		code, errFinal := errors.Require(info, err, id, h.logger)
