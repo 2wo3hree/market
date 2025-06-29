@@ -190,7 +190,7 @@ type StoreResponse struct {
 	Phone2        int64                  `protobuf:"varint,5,opt,name=phone2,proto3" json:"phone2,omitempty"`
 	Lat           string                 `protobuf:"bytes,6,opt,name=lat,proto3" json:"lat,omitempty"`
 	Lng           string                 `protobuf:"bytes,7,opt,name=lng,proto3" json:"lng,omitempty"`
-	Status        int64                  `protobuf:"varint,8,opt,name=status,proto3" json:"status,omitempty"`
+	Status        string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
 	CreatedAt     string                 `protobuf:"bytes,9,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
 	CreatedBy     int64                  `protobuf:"varint,10,opt,name=createdBy,proto3" json:"createdBy,omitempty"`
 	UpdatedAt     string                 `protobuf:"bytes,11,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
@@ -278,11 +278,11 @@ func (x *StoreResponse) GetLng() string {
 	return ""
 }
 
-func (x *StoreResponse) GetStatus() int64 {
+func (x *StoreResponse) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return 0
+	return ""
 }
 
 func (x *StoreResponse) GetCreatedAt() string {
@@ -458,7 +458,7 @@ type StoreUpdateRequest struct {
 	Phone2        int64                  `protobuf:"varint,5,opt,name=phone2,proto3" json:"phone2,omitempty"`
 	Lat           string                 `protobuf:"bytes,6,opt,name=lat,proto3" json:"lat,omitempty"`
 	Lng           string                 `protobuf:"bytes,7,opt,name=lng,proto3" json:"lng,omitempty"`
-	Status        int64                  `protobuf:"varint,8,opt,name=status,proto3" json:"status,omitempty"`
+	Status        string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
 	UpdatedBy     int64                  `protobuf:"varint,9,opt,name=updatedBy,proto3" json:"updatedBy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -543,11 +543,11 @@ func (x *StoreUpdateRequest) GetLng() string {
 	return ""
 }
 
-func (x *StoreUpdateRequest) GetStatus() int64 {
+func (x *StoreUpdateRequest) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return 0
+	return ""
 }
 
 func (x *StoreUpdateRequest) GetUpdatedBy() int64 {
@@ -680,7 +680,7 @@ const file_store_store_proto_rawDesc = "" +
 	"\x06phone2\x18\x05 \x01(\x03R\x06phone2\x12\x10\n" +
 	"\x03lat\x18\x06 \x01(\tR\x03lat\x12\x10\n" +
 	"\x03lng\x18\a \x01(\tR\x03lng\x12\x16\n" +
-	"\x06status\x18\b \x01(\x03R\x06status\x12\x1c\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12\x1c\n" +
 	"\tcreatedAt\x18\t \x01(\tR\tcreatedAt\x12\x1c\n" +
 	"\tcreatedBy\x18\n" +
 	" \x01(\x03R\tcreatedBy\x12\x1c\n" +
@@ -704,7 +704,7 @@ const file_store_store_proto_rawDesc = "" +
 	"\x06phone2\x18\x05 \x01(\x03R\x06phone2\x12\x10\n" +
 	"\x03lat\x18\x06 \x01(\tR\x03lat\x12\x10\n" +
 	"\x03lng\x18\a \x01(\tR\x03lng\x12\x16\n" +
-	"\x06status\x18\b \x01(\x03R\x06status\x12\x1c\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12\x1c\n" +
 	"\tupdatedBy\x18\t \x01(\x03R\tupdatedBy\"B\n" +
 	"\x12StoreDeleteRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1c\n" +

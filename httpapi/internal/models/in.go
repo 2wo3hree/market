@@ -4,6 +4,7 @@ import (
 	"time"
 
 	pb "github.com/market/tools/pkg/catalog/grpc/gen"
+	pbs "github.com/market/tools/pkg/store/grpc/gen/store"
 )
 
 // CategorySearchIn запрос на получение списка категорий / подкатегорий товаров
@@ -27,6 +28,36 @@ func (r *CategorySearchIn) ToPbModel() *pb.CategorySearchRequest {
 		OrderBy:     r.OrderBy,
 		Limit:       r.Limit,
 		Offset:      r.Offset,
+	}
+}
+
+// StoreSearchIn запрос на получение списка магазинов
+type StoreSearchIn struct {
+	Name    string        `json:"name"`
+	Address string        `json:"address"`
+	Phone1  int64         `json:"phone1"`
+	Phone2  int64         `json:"phone2"`
+	Lat     string        `json:"lat"`
+	Lng     string        `json:"lng"`
+	Status  string        `json:"status"`
+	OrderBy string        `json:"order_by"`
+	Limit   int64         `json:"limit"`
+	Offset  int64         `json:"offset"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+func (r *StoreSearchIn) ToPbModel() *pbs.StoreSearchRequest {
+	return &pbs.StoreSearchRequest{
+		Name:    r.Name,
+		Address: r.Address,
+		Phone1:  r.Phone1,
+		Phone2:  r.Phone2,
+		Lat:     r.Lat,
+		Lng:     r.Lng,
+		Status:  r.Status,
+		OrderBy: r.OrderBy,
+		Limit:   r.Limit,
+		Offset:  r.Offset,
 	}
 }
 
@@ -54,6 +85,38 @@ func (r *CategoryCreateIn) ToPbModel() *pb.CategoryCreateRequest {
 	}
 }
 
+// StoreItemIn запрос на поиск магазинов
+type StoreItemIn struct {
+	Id      int64         `json:"id"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// StoreCreateIn запрос на создание магазинв
+type StoreCreateIn struct {
+	Name      string        `json:"name"`
+	Address   string        `json:"address"`
+	Phone1    int64         `json:"phone1"`
+	Phone2    int64         `json:"phone2"`
+	Lat       string        `json:"lat"`
+	Lng       string        `json:"lng"`
+	Status    string        `json:"status"`
+	CreatedBy int           `json:"created_by"`
+	Timeout   time.Duration `json:"timeout"`
+}
+
+func (r *StoreCreateIn) ToPbModel() *pbs.StoreCreateRequest {
+	return &pbs.StoreCreateRequest{
+		Name:      r.Name,
+		Address:   r.Address,
+		Phone1:    r.Phone1,
+		Phone2:    r.Phone2,
+		Lat:       r.Lat,
+		Lng:       r.Lng,
+		Status:    r.Status,
+		CreatedBy: int64(r.CreatedBy),
+	}
+}
+
 // CategoryUpdateIn запрос на редактирование категории товара
 type CategoryUpdateIn struct {
 	Id          int64         `json:"id"`
@@ -76,6 +139,32 @@ func (r *CategoryUpdateIn) ToPbModel() *pb.CategoryUpdateRequest {
 	}
 }
 
+// StoreUpdateIn запрос на редактирование магазина
+type StoreUpdateIn struct {
+	Id        int64         `json:"id"`
+	Name      string        `json:"name"`
+	Address   string        `json:"address"`
+	Phone1    int64         `json:"phone1"`
+	Phone2    int64         `json:"phone2"`
+	Lat       string        `json:"lat"`
+	Lng       string        `json:"lng"`
+	UpdatedBy int           `json:"updated_by"`
+	Timeout   time.Duration `json:"timeout"`
+}
+
+func (r *StoreUpdateIn) ToPbModel() *pb.StoreUpdateRequest {
+	return &pb.StoreUpdateRequest{
+		Id:        r.Id,
+		Name:      r.Name,
+		Address:   r.Address,
+		Phone1:    r.Phone1,
+		Phone2:    r.Phone2,
+		Lat:       r.Lat,
+		Lng:       r.Lng,
+		UpdatedBy: int64(r.UpdatedBy),
+	}
+}
+
 // CategoryDeleteIn запрос на soft удаление категории товара
 type CategoryDeleteIn struct {
 	Id        int64         `json:"id"`
@@ -92,6 +181,27 @@ func (r *CategoryDeleteIn) ToPbModel() *pb.CategoryDeleteRequest {
 
 func ConvertToCategoryDeleteIn(deletedBy int64, id int) *CategoryDeleteIn {
 	return &CategoryDeleteIn{
+		Id:        int64(id),
+		DeletedBy: deletedBy,
+	}
+}
+
+// StoreDeleteIn запрос на soft удаление магазина
+type StoreDeleteIn struct {
+	Id        int64         `json:"id"`
+	DeletedBy int64         `json:"deleted_by"`
+	Timeout   time.Duration `json:"timeout"`
+}
+
+func (r *StoreDeleteIn) ToPbModel() *pb.StoreDeleteRequest {
+	return &pb.StoreDeleteRequest{
+		Id:        r.Id,
+		DeletedBy: r.DeletedBy,
+	}
+}
+
+func ConvertToStoreDeleteIn(deletedBy int64, id int) *StoreDeleteIn {
+	return &StoreDeleteIn{
 		Id:        int64(id),
 		DeletedBy: deletedBy,
 	}
