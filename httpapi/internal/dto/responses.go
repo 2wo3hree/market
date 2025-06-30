@@ -27,3 +27,15 @@ type UserResponse struct {
 	Item    User              `json:"item"`
 	Details httptools.Details `json:"details"`
 }
+
+// WarehousesResponse структура ответа со складом
+type WarehousesResponse struct {
+	Data    []*Warehouse      `json:"data"`
+	Details httptools.Details `json:"details"`
+}
+
+// WarehouseResponse структура ответа
+type WarehouseResponse struct {
+	Item    Warehouse         `json:"item"`
+	Details httptools.Details `json:"details"`
+}

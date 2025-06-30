@@ -1,12 +1,14 @@
 package service
 
 import (
-	"go.uber.org/zap"
-	"go_rpc/task4.3.1.1/api_notify/config"
-	"go_rpc/task4.3.1.1/api_notify/internal/infrastructure/errors"
-	"go_rpc/task4.3.1.1/api_notify/internal/provider"
-	"go_rpc/task4.3.1.1/api_notify/internal/pubsub_service/queue"
 	"time"
+
+	"go.uber.org/zap"
+
+	"notification/config"
+	"notification/internal/infrastructure/errors"
+	"notification/internal/provider"
+	"notification/internal/pubsub_service/queue"
 )
 
 //go:generate mockery --name Notifier
