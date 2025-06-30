@@ -8,7 +8,6 @@ import (
 
 	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
-
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
 	"github.com/market/tools/pkg/httptools"
@@ -27,7 +26,7 @@ func main() {
 		log.Panic("Can't load config file", err)
 	}
 
-	// cоздаем логгер
+	// Создаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
 
 	// инициализация rpc/grpc клиентов к сервисам
@@ -55,6 +54,13 @@ func main() {
 		servicesClients.SetAuthService(authClient)
 		servicesClients.SetAuthHealthService(authHealthClient)
 
+		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+		}
+
+		servicesClients.SetWarehouseService(warehouseClient)
+		servicesClients.SetHealthServiceW(healthClientWarehouse)
 	}()
 	wg.Wait()
 
@@ -73,15 +79,19 @@ func main() {
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
 	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), timeoutWrite, logger)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
+	// инициализация warehouse handlers
+	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
-	server.AddSwaggerRoute(webServer, logger)
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
-	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler, logger)
+	server.AddSwaggerRoute(webServer)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
+	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
+	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
+
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
 	if err := webServer.Listen(addr); err != nil {
