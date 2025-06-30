@@ -3,7 +3,7 @@
 package mocks
 
 import (
-	"go_rpc/task4.3.1.1/api_auth/internal/infrastructure/service"
+	"notification/internal/service"
 
 	mock "github.com/stretchr/testify/mock"
 )

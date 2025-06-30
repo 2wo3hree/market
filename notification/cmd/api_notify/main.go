@@ -1,11 +1,13 @@
 package main
 
 import (
-	"github.com/joho/godotenv"
-	"go_rpc/task4.3.1.1/api_notify/config"
-	"go_rpc/task4.3.1.1/api_notify/logs"
-	"go_rpc/task4.3.1.1/api_notify/run"
 	"os"
+
+	"github.com/joho/godotenv"
+
+	"notification/config"
+	"notification/logs"
+	"notification/run"
 )
 
 func main() {

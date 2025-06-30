@@ -2,9 +2,11 @@ package kafkamq
 
 import (
 	"fmt"
-	"github.com/confluentinc/confluent-kafka-go/kafka"
-	"go_rpc/task4.3.1.1/api_notify/internal/pubsub_service/queue"
 	"log"
+
+	"github.com/confluentinc/confluent-kafka-go/kafka"
+
+	"notification/internal/pubsub_service/queue"
 )
 
 type MQ struct {

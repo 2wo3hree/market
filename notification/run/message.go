@@ -2,7 +2,8 @@ package run
 
 import (
 	"go.uber.org/zap"
-	"go_rpc/task4.3.1.1/api_notify/config"
+
+	"notification/config"
 )
 
 // ApplicationNotify - интерфейс notify приложения
