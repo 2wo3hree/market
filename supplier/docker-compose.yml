@@ -26,7 +26,7 @@ services:
     image: ghcr.io/kukymbr/goose-docker:3.22.1
     environment:
       - GOOSE_DRIVER=postgres
-      - GOOSE_DBSTRING="host=supplier_db port=5432 user=postgres password=postgres dbname=supplier"
+      - GOOSE_DBSTRING="host=supplier_db port=5432 user=postgres password=postgres dbname=supplier sslmode=disable"
     volumes:
       - ./migrations:/migrations
     depends_on:
@@ -46,8 +46,18 @@ services:
       KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
       KAFKA_CFG_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
       KAFKA_CFG_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_CREATE_TOPICS: "orders:1:1,notifications:1:1"
     ports:
       - "9092:9092"
+    networks:
+      - market_network
+
+  zookeeper:
+    image: bitnami/zookeeper:latest
+    environment:
+      ALLOW_ANONYMOUS_LOGIN: "yes"
+    ports:
+      - "2181:2181"
     networks:
       - market_network
 
