@@ -26,7 +26,7 @@ services:
     image: ghcr.io/kukymbr/goose-docker:3.22.1
     environment:
       - GOOSE_DRIVER=postgres
-      - GOOSE_DBSTRING="host=supplier_db port=5432 user=postgres password=postgres dbname=supplier sslmode=disable"
+      - GOOSE_DBSTRING=postgres://postgres:postgres@supplier_db:5432/supplier?sslmode=disable
     volumes:
       - ./migrations:/migrations
     depends_on:
