@@ -43,7 +43,6 @@ func (c *supplierHealthClient) Ping(ctx context.Context, in *models.PingIn) (*mo
 			return
 		}
 		ch <- reply
-		return
 	}()
 
 	select {

@@ -1,18 +1,16 @@
-version: '3.8'
-
 services:
-
   http-api:
     container_name: http-api
     build:
-      context: ../
-      dockerfile: ./httpapi/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     volumes:
-      - ./tools:/app/tools
+      - ./:/app  # Mount the entire project directory
+      - ./tools:/go/tools  # Mount tools in GOPATH location
     env_file:
       - .env
     ports:
-      - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
+      - "8042:8042"
     networks:
       - market_network
 

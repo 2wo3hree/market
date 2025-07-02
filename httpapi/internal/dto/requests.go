@@ -81,8 +81,8 @@ func (r *SearchCategoriesRequest) ToModel() *models.CategorySearchIn {
 type SupplierRequest struct {
 	Name        string         `json:"name"`
 	Address     string         `json:"address"`
-	Phone1    	string         `json:"phone1"`
-	Phone2    	string         `json:"phone2"`
+	Phone1      string         `json:"phone1"`
+	Phone2      string         `json:"phone2"`
 	Lat         string         `json:"lat"`
 	Lon         string         `json:"lon"`
 	Status      SupplierStatus `json:"status"`
@@ -90,31 +90,54 @@ type SupplierRequest struct {
 }
 
 // ToModelSupplier преобразование структуры запроса в модель
-func (r *SupplierRequest) ToModelSupplier() *models.SupplierCreateIn {
+func (r *SupplierRequest) ToModel() *models.SupplierCreateIn {
 	return &models.SupplierCreateIn{
 		Name:        r.Name,
 		Address:     r.Address,
+		Phone1:      r.Phone1,
+		Phone2:      r.Phone2,
+		Lat:         r.Lat,
+		Lon:         r.Lon,
+		Status:      int32(r.Status), // Convert SupplierStatus to int32
 		Description: r.Description,
 	}
 }
 
-func (r *SupplierRequest) ConvertSupplierForUpdate(data *models.SupplierOut, updatedBy int) *models.SupplierUpdateIn {
+func (r *SupplierRequest) ConvertForUpdate(data *models.SupplierOut, updatedBy int) *models.SupplierUpdateIn {
 	item := &models.SupplierUpdateIn{
 		Id:          data.Id,
 		Name:        data.Name,
 		Address:     data.Address,
-		Description: data.Description,
-		UpdatedBy:   updatedBy,
+		Phone1:      data.Phone1,
+		Phone2:      stringFromPtr(data.Phone2),
+		Lat:         data.Lat,
+		Lon:         data.Lon,
+		Status:      SupplierStatusFromString(data.Status).ToProto(),
+		Description: stringFromPtr(data.Description),
+		UpdatedBy:   int64(updatedBy),
 	}
 
 	if r.Name != "" {
 		item.Name = r.Name
 	}
-
-	if r.Address > "" {
+	if r.Address != "" {
 		item.Address = r.Address
 	}
-
+	if r.Phone1 != "" {
+		item.Phone1 = r.Phone1
+	}
+	if r.Phone2 != "" {
+		item.Phone2 = r.Phone2
+	}
+	if r.Lat != "" {
+		item.Lat = r.Lat
+	}
+	if r.Lon != "" {
+		item.Lon = r.Lon
+	}
+	if r.Status != 0 {
+		item.Status = int32(r.Status)
+	}
 	if r.Description != "" {
 		item.Description = r.Description
 	}
@@ -124,82 +147,23 @@ func (r *SupplierRequest) ConvertSupplierForUpdate(data *models.SupplierOut, upd
 
 // SearchSupplierRequest запрос на получение списка suppliers
 type SearchSupplierRequest struct {
-	Name        string         `json:"name"`
-	Address     string         `json:"address"`
-	Phone1    	int            `json:"phone1"`
-	Phone2    	int            `json:"phone2"`
-	Lat         string         `json:"lat"`
-	Lon         string         `json:"lon"`
-	Status      SupplierStatus `json:"status"`
-	Description string         `json:"description"`
+	Name    string         `json:"name"`
+	Address string         `json:"address"`
+	Status  SupplierStatus `json:"status"`
+	Lat     string         `json:"lat"`
+	Lon     string         `json:"lon"`
+	Limit   int64          `json:"limit"`
+	Offset  int64          `json:"offset"`
 }
 
-
-// ToModelSupplier преобразование в модель сервиса для поиска списка suppliers
-func (r *SearchSupplierRequest) ToModelSupplier() *models.SupplierSearchIn {
+func (r *SearchSupplierRequest) ToModel() *models.SupplierSearchIn {
 	return &models.SupplierSearchIn{
-		Name:        r.Name,
-		Address:     r.Address,
-		Phone1:      r.Phone1,
-		Phone2:      r.Phone2,
-		Lat:         r.Lat,
-		Lon:         r.Lon,
-		Status:      r.Status,
-		Description: r.Description,
+		Name:    r.Name,
+		Address: r.Address,
+		Status:  int32(r.Status),
+		Lat:     r.Lat,
+		Lon:     r.Lon,
+		Limit:   r.Limit,
+		Offset:  r.Offset,
 	}
-}
-
-func (r SupplierRequest) ConvertForUpdate(supplier *models.SupplierOut, updatedBy int) *models.SupplierUpdateIn {
-    item := &models.SupplierUpdateIn{
-        Id:          supplier.Id,
-        Name:        supplier.Name,
-        Address:     supplier.Address,
-        Phone1:      supplier.Phone1,
-        Phone2:      supplier.Phone2,
-        Lat:         supplier.Lat,
-        Lon:         supplier.Lon,
-        Status:      string(supplier.Status),
-        Description: supplier.Description,
-        UpdatedBy:   updatedBy,
-    }
-    
-    if r.Name != "" {
-        item.Name = r.Name
-    }
-	if r.Address != "" {
-        item.Address = r.Address
-    }
-	if r.Phone1 != "" {
-        item.Phone1 = r.Phone1
-    }
-    
-    return item
-}
-
-func (r SupplierRequest) ToModel() *models.SupplierCreateIn {
-    return &models.SupplierCreateIn{
-        Name:        r.Name,
-        Address:     r.Address,
-        Phone1:      r.Phone1,
-        Phone2:      r.Phone2,
-        Lat:         r.Lat,
-        Lon:         r.Lon,
-        Status:      string(r.Status),
-        Description: r.Description,
-    }
-}
-
-func (r SearchSupplierRequest) ToModel() *models.SupplierSearchIn {
-    return &models.SupplierSearchIn{
-        Name:        r.Name,
-        Address:     r.Address,
-        Phone1:      r.Phone1,
-        Phone2:      r.Phone2,
-        Lat:         r.Lat,
-        Lon:         r.Lon,
-        Status:      string(r.Status),
-        Description: r.Description,
-        Limit:       r.Limit,
-        Offset:      r.Offset,
-    }
 }

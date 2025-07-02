@@ -39,7 +39,7 @@ type SupplierUpdateIn struct {
     Phone2      string `json:"phone2,omitempty"`
     Lat         string `json:"lat,omitempty" validate:"omitempty,required"`
     Lon         string `json:"lon,omitempty" validate:"omitempty,required"`
-    Status      string `json:"status,omitempty" validate:"omitempty,oneof=active blocked pending"`
+    Status      string `json:"status,omitempty" validate:"omitempty,oneof=active blocked pending deleted"`
     Description string `json:"description,omitempty"`
     UpdatedBy   int64  `json:"updated_by" validate:"required"`
 }

@@ -8,10 +8,10 @@ import (
 type SupplierStatus int
 
 const (
-    StatusActive  SupplierStatus = 1
-    StatusBlocked SupplierStatus = 2
-    StatusPending SupplierStatus = 3
-    StatusDeleted SupplierStatus = 4
+	StatusActive SupplierStatus = iota + 1
+	StatusBlocked
+	StatusPending
+	StatusDeleted
 )
 
 type Suppliers []*Supplier

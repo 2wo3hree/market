@@ -168,7 +168,7 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 //
 //	@Summary		обновление supplier
 //	@Description	запрос на обновление supplier
-//	@ID				supplier-suppliers-update
+//	@ID				supplier-update
 //	@Tags 			Supplier
 //	@Accept			json
 //	@Produce		json
@@ -183,10 +183,10 @@ func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 	info := "supplier update"
 
 	supplier, err := tools.GetItem[models.SupplierOut](h.service, c)
-	if err != nil {
-		code, errFinal := errors.Require(info, err, supplier, h.logger)
-		return httptools.NewItemResponse(nil, code), errFinal
-	}
+    if err != nil {
+        code, errFinal := errors.Require(info, err, supplier, h.logger)
+        return httptools.NewItemResponse(nil, code), errFinal
+    }
 
 	var req dto.SupplierRequest
 	if err = h.FiberDecode(c, &req); err != nil {
@@ -213,7 +213,7 @@ func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 //
 //	@Summary		обновляет информацию об удалении supplier
 //	@Description	запрос обновление информации об удалении supplier
-//	@ID				supplier-suppliers-delete
+//	@ID				supplier-delete
 //	@Tags 			Supplier
 //	@Accept			json
 //	@Produce		json
@@ -224,33 +224,33 @@ func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 //	@Failure		500		{object}	httptools.Response					"Internal error"
 //	@Router			/v1/supplier/{id}	[delete]
 func (h *SupplierHandlers) Delete(c *fiber.Ctx) (any, error) {
-	info := "supplier suppliers delete"
+    info := "supplier delete"
 
-	id, err := c.ParamsInt("id")
-	if err != nil {
-		code, errFinal := errors.Require(info, err, id, h.logger)
-		return httptools.NewItemResponse(nil, code), errFinal
-	}
+    id, err := c.ParamsInt("id")
+    if err != nil {
+        code, errFinal := errors.Require(info, err, id, h.logger)
+        return httptools.NewItemResponse(nil, code), errFinal
+    }
 
-	user, err := tools.GetUserInfoFromCtx(c)
-	if err != nil {
-		code, errFinal := errors.Require(info, err, user, h.logger)
-			return httptools.NewItemResponse(nil, code), errFinal
-	}
+    user, statusCode := tools.GetUserInfoFromCtx(c)
+    if user == nil {
+        return httptools.NewItemResponse(nil, statusCode), errors.New("user not found")
+    }
 
-	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
-	defer cancel()
+    ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
+    defer cancel()
 
-	deletedBy := user.Id
+    deletedAt, err := h.service.Delete(ctx, models.ConvertToSupplierDeleteIn(user.Id, int64(id)))
+	
+    if err != nil {
+        code, errFinal := errors.Require(info, err, id, h.logger)
+        h.logger.Error("suppliers delete error", 
+            zap.Int("status code", code), 
+            zap.Error(errFinal),
+            zap.Int("id", id), 
+            zap.Int64("deleted by", user.Id))
+        return httptools.NewSuccessResponse(deletedAt != nil), errFinal
+    }
 
-	deletedAt, err := h.service.Delete(ctx, models.ConvertToSupplierDeleteIn(deletedBy, id))
-	if err != nil {
-		code, errFinal := errors.Require(info, err, id, h.logger)
-		h.logger.Error("suppliers delete error", zap.Int("status code", code), zap.Error(errFinal),
-			zap.Int("id", id), zap.Int64("deleted by", deletedBy))
-		return httptools.NewSuccessResponse(deletedAt != nil), errFinal
-	}
-
-	//observability.GetCounter(git_api_service, permission, "delete").Add(c.Context(), 1)
-	return httptools.NewSuccessResponse(deletedAt != nil), nil
+    return httptools.NewSuccessResponse(deletedAt != nil), nil
 }

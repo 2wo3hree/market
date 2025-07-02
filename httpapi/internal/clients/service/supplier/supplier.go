@@ -49,7 +49,6 @@ func (c *supplierClient) Search(ctx context.Context, in *models.SupplierSearchIn
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.SupplierSearchOut](ctx, ch, chErr, info, in, c.logger)
@@ -81,7 +80,6 @@ func (c *supplierClient) Item(ctx context.Context, id int64) (*models.SupplierOu
 			return
 		}
 		ch <- reply
-		return
 	}()
 	
 	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
@@ -111,7 +109,6 @@ func (c *supplierClient) Create(ctx context.Context, in *models.SupplierCreateIn
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
@@ -142,7 +139,6 @@ func (c *supplierClient) Update(ctx context.Context, in *models.SupplierUpdateIn
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.SupplierOut](ctx, ch, chErr, info, in, c.logger)
@@ -172,7 +168,6 @@ func (c *supplierClient) Delete(ctx context.Context, in *models.SupplierDeleteIn
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.SupplierDeleteOut](ctx, ch, chErr, info, in, c.logger)

@@ -4,8 +4,6 @@ go 1.24.2
 
 require github.com/market/tools v0.0.0
 
-replace github.com/market/tools => ../tools
-
 require (
 	github.com/gofiber/fiber/v2 v2.52.8
 	github.com/json-iterator/go v1.1.12
