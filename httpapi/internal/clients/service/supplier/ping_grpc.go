@@ -6,7 +6,7 @@ import (
 	pb "github.com/market/tools/pkg/supplier/grpc/gen"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
-	"httpapi/internal/models"
+	models "httpapi/internal/models/supplier"
 )
 
 // supplierHealthClientGrpc структура gRPC-клиента (третья конкретная фабрика)

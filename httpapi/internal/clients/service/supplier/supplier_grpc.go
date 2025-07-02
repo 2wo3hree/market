@@ -12,7 +12,7 @@ import (
 	pb "github.com/market/tools/pkg/supplier/grpc/gen"
 	"github.com/market/tools/pkg/httptools"
 
-	"httpapi/internal/models"
+	models "httpapi/internal/models/supplier"
 )
 
 // supplierClientGrpc структура GRPC-клиента (третья конкретная фабрика)

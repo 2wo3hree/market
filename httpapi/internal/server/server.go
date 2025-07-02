@@ -9,7 +9,9 @@ import (
 
 	"httpapi/internal/config"
 	"httpapi/internal/server/handlers"
+	handlersSupplier "httpapi/internal/server/handlers/supplier"
 	"httpapi/internal/server/middleware"
+	"httpapi/internal/server/routers/supplier"
 	_ "httpapi/swagger"
 )
 
@@ -48,8 +50,8 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 
 // AddSupplierApiRoutes добавляет роуты к внутреннему серверу supplier
 // TODO: ADD SupplierHandlers or check
-func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplierHandlers *handlers.SupplierHandlers,
-	healthHandlers *handlers.HealthHandlers, logger *zap.Logger) {
+func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplierHandlers *handlersSupplier.SupplierHandlers,
+	healthHandlers *handlersSupplier.SupplierHealthHandlers, logger *zap.Logger) {
 
 	// общий роутер для сервера
 	//router := app.Use(recover.New())
@@ -57,7 +59,7 @@ func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplie
 
 	// верси Supplier API v1
 	supplierRouterV1 := router.Group("/v1/supplier/")
-	addSupplierRoutesV1(supplierRouterV1, *response, supplierHandlers, healthHandlers)
+	supplier.AddSupplierRoutesV1(supplierRouterV1, *response, supplierHandlers, healthHandlers)
 }
 
 func AddSwaggerRoute(app *fiber.App, logger *zap.Logger) {

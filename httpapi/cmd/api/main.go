@@ -6,6 +6,7 @@ import (
 	"os"
 	"sync"
 
+	// "github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
@@ -16,6 +17,8 @@ import (
 	logs "httpapi/internal/logger"
 	"httpapi/internal/server"
 	"httpapi/internal/server/handlers"
+	"httpapi/internal/server/handlers/supplier"
+	handlersSupplier "httpapi/internal/server/handlers/supplier"
 )
 
 func main() {
@@ -68,15 +71,10 @@ func main() {
 
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
-	
-	catalogHandler := handlers.NewCatalogHandlers(
-		decoder, 
-		servicesClients.GetCatalogService(), 
-		timeoutWrite, 
-		logger,
-	)
+	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
 
-	supplierHandler := handlers.NewSupplierHandlers(
+	// supplier handler
+	supplierHandler := handlersSupplier.NewSupplierHandlers(
 		decoder, 
 		servicesClients.GetSupplierService(), 
 		timeoutWrite, 
@@ -84,8 +82,7 @@ func main() {
 	)
 
 	healthHandler := handlers.NewHealthHandlers(
-		servicesClients.GetHealthService(),
-		servicesClients.GetSupplierHealthService(),  
+		servicesClients.GetHealthService(),  
 		timeoutWrite, 
 		logger,
 	)
@@ -96,28 +93,26 @@ func main() {
 	// добавляем роуты для экземпляра сервера
 	server.AddSwaggerRoute(webServer, logger)
 	
-	server.AddCatalogApiRoutes(
-		webServer, 
-		&responder, 
-		catalogHandler, 
-		healthHandler, 
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	
+	// Create supplier health handler
+	supplierHealthHandler := supplier.NewSupplierHealthHandlers(
+		servicesClients.GetSupplierHealthService(),
+		timeoutWrite,
 		logger,
 	)
 
+	// supplier api routes
 	server.AddSupplierApiRoutes(
 		webServer, 
 		&responder, 
 		supplierHandler, 
-		healthHandler, 
+		supplierHealthHandler,
 		logger,
 	)
 
 	// запуск публичного web-сервера
-	addr := fmt.Sprintf(
-		"%s:%s", 
-		cfg.HttpApiServerConfig.ServerHost, 
-		cfg.HttpApiServerConfig.ServerPort,
-	)
+	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
 	if err := webServer.Listen(addr); err != nil {
 		log.Panic(err)
 	}

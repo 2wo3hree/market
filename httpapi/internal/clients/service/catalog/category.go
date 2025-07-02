@@ -49,7 +49,6 @@ func (c *catalogCategoryClient) Search(ctx context.Context, in *models.CategoryS
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.CategorySearchOut](ctx, ch, chErr, info, in, c.logger)
@@ -81,7 +80,6 @@ func (c *catalogCategoryClient) Item(ctx context.Context, id int64) (*models.Cat
 			return
 		}
 		ch <- reply
-		return
 	}()
 	
 	return httptools.SelectChannels[models.CategoryOut](ctx, ch, chErr, info, in, c.logger)
@@ -111,7 +109,6 @@ func (c *catalogCategoryClient) Create(ctx context.Context, in *models.CategoryC
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.CategoryOut](ctx, ch, chErr, info, in, c.logger)
@@ -142,7 +139,6 @@ func (c *catalogCategoryClient) Update(ctx context.Context, in *models.CategoryU
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.CategoryOut](ctx, ch, chErr, info, in, c.logger)
@@ -172,7 +168,6 @@ func (c *catalogCategoryClient) Delete(ctx context.Context, in *models.CategoryD
 		}
 		ch <- reply
 		close(ch)
-		return
 	}()
 
 	return httptools.SelectChannels[models.CategoryDeleteOut](ctx, ch, chErr, info, in, c.logger)

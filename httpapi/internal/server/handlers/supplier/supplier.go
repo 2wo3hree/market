@@ -1,4 +1,4 @@
-package handlers
+package supplier
 
 import (
 	"context"
@@ -12,8 +12,8 @@ import (
 	"github.com/market/tools/pkg/httptools"
 
 	"httpapi/internal/clients/service/supplier"
-	"httpapi/internal/dto"
-	"httpapi/internal/models"
+	dto "httpapi/internal/dto/supplier"
+	models "httpapi/internal/models/supplier"
 	"httpapi/internal/tools"
 )
 
@@ -36,7 +36,7 @@ func NewSupplierHandlers(
 	) *SupplierHandlers {
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = DefaultSupplierHandlersTimeout
 	}
 	return &SupplierHandlers{
 		Decoder: decoder,

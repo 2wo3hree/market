@@ -1,4 +1,4 @@
-package models
+package supplier
 
 import (
 	"database/sql"
@@ -49,7 +49,6 @@ func StatusFromProto(status int32) SupplierStatus {
         return StatusOneActive
     }
 }
-
 
 func NewSupplier(data *SupplierOut) *Supplier {
     if data == nil {

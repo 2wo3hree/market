@@ -1,10 +1,10 @@
-package dto
+package supplier
 
 import (
 	"database/sql"
 	"time"
 
-	"httpapi/internal/models"
+	"httpapi/internal/models/supplier"
 )
 
 type SupplierStatus int
@@ -67,7 +67,7 @@ func SupplierStatusFromString(s string) SupplierStatus {
 }
 
 // NewSupplier конструктор сущности
-func NewSupplier(data *models.SupplierOut) *Supplier {
+func NewSupplier(data *supplier.SupplierOut) *Supplier {
     if data == nil {
         return nil
     }

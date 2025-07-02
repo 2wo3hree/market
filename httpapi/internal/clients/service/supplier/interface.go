@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"httpapi/internal/models"
+	models "httpapi/internal/models/supplier"
 )
 
 const DefaultClientServiceTimeout = 4 * time.Second

@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"go.uber.org/zap"
-
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
-	"httpapi/internal/models"
+
+	models "httpapi/internal/models/supplier"
 )
 
 // supplierClient структура RPC-клиента (первая конкретная фабрика)

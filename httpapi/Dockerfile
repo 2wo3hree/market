@@ -1,31 +1,30 @@
-# Build stage
+# Используем официальный образ Go как базовый
 FROM golang:1.24-alpine AS builder
 
-WORKDIR /app
+# Устанавливаем рабочую директорию внутри контейнера
+WORKDIR /dist/httpapi
 
-# First copy only the module files
-COPY go.mod go.sum ./
+# Копируем исходники приложения в рабочую директорию
+COPY ./ ./
 
-# Download dependencies (excluding local replacements)
-RUN go mod download -x
+# Скачиваем все зависимости
+RUN cd ./httpapi && go mod tidy
 
-# Copy the tools directory (if needed)
-COPY tools ../tools/
+# Собираем приложение
+RUN cd ./httpapi/cmd/api && go build -o /dist/main
 
-# Copy the rest of the application
-COPY . .
+RUN cp ./httpapi/.env /dist/.env
 
-# Build the application
-RUN go build -o /main ./cmd/api
 
-# Runtime stage
+# Начинаем новую стадию сборки на основе минимального образа
 FROM alpine:latest
 
-WORKDIR /
+# Добавляем исполняемый файл из первой стадии в корневую директорию контейнера
+COPY --from=builder dist/main /main
+COPY --from=builder dist/.env /.env
 
-COPY --from=builder /main /main
-COPY .env .
+# Открываем порт 8080
+EXPOSE 8080
 
-EXPOSE 8042
-
+# Запускаем приложение
 CMD ["/main"]

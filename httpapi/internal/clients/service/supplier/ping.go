@@ -6,7 +6,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"httpapi/internal/models"
+	models "httpapi/internal/models/supplier"
 )
 
 // supplierHealthClient структура RPC-клиента (первая конкретная фабрика)
