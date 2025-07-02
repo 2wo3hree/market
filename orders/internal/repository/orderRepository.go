@@ -11,11 +11,11 @@ import (
 	"orders/internal/models"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
-	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/market/tools/pkg/dbtools"
 	errorm "github.com/market/tools/pkg/helpers"
 	sq "github.com/n-r-w/squirrel"
@@ -33,9 +33,9 @@ type ordersRepository struct {
 	dbtools.TxRepository
 }
 
-func NewOrderRepository(db *pgxpool.Pool, logger *zap.Logger) OrderRepositroy {
+func NewOrderRepository(db dbtools.TxRepository, logger *zap.Logger) OrderRepository {
 	return &ordersRepository{
-		TxRepository: dbtools.NewTxRepository(db),
+		TxRepository: db,
 		logger:       logger,
 	}
 }
@@ -136,14 +136,23 @@ func (o *ordersRepository) Search(ctx context.Context, filters *models.OrderFilt
 		ids = append(ids, order.ID)
 
 	}
+
 	ordersItem, err := o.getItemByIDS(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
+	var wg sync.WaitGroup
+	var mu sync.Mutex
 	for _, order := range foundOrder {
-		order.OrderItems = ordersItem[order.ID]
-
+		wg.Add(1)
+		go func(o *models.Order) {
+			defer wg.Done()
+			mu.Lock()
+			o.OrderItems = ordersItem[o.ID]
+			mu.Unlock()
+		}(order)
 	}
+	wg.Wait()
 
 	return foundOrder, nil
 }
@@ -162,6 +171,10 @@ func (o *ordersRepository) Item(ctx context.Context, req_number string) (*models
 	if err != nil {
 		sqlBuilder = sqlBuilder.Where(sq.Eq{"request_number": clean})
 	} else {
+		if id < 1 {
+			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
+
+		}
 		sqlBuilder = sqlBuilder.Where(sq.Eq{"id": id})
 	}
 	q, a, err := sqlBuilder.PlaceholderFormat(sq.Dollar).ToSql()
@@ -276,6 +289,10 @@ func (o *ordersRepository) Update(ctx context.Context, order *models.Order, reqN
 	if err != nil {
 		sqlBuilder = sqlBuilder.Where("request_number", clean)
 	} else {
+		if id < 1 {
+			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
+
+		}
 		sqlBuilder = sqlBuilder.Where("id", id)
 	}
 	q, a, err := sqlBuilder.Suffix("RETURNING id, request_number, update_at").
@@ -311,6 +328,10 @@ func (o *ordersRepository) Delete(ctx context.Context, req_number string, userID
 	if err != nil {
 		sqlBuilder = sqlBuilder.Where(sq.Eq{"request_number": decodedReqNumber})
 	} else {
+		if id < 1 {
+			return 0, errorm.Wrap(errorm.StatusItemNotFound, err)
+
+		}
 		sqlBuilder = sqlBuilder.Where(sq.Eq{"id": id})
 	}
 	q, a, err := sqlBuilder.Suffix("RETURNING id").PlaceholderFormat(sq.Dollar).ToSql()
@@ -330,9 +351,13 @@ func (o *ordersRepository) Delete(ctx context.Context, req_number string, userID
 
 		return 0, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
-	_, err = o.deleteByOrderID(ctxDb, int(returningID), userID)
-	if err != nil {
-		return 0, err
-	}
-	return int(returningID), nil
+	errCh := make(chan error, 1)
+
+	go func() {
+
+		_, err = o.deleteByOrderID(ctxDb, int(returningID), userID)
+		errCh <- err
+	}()
+	err = <-errCh
+	return int(returningID), err
 }

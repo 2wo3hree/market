@@ -7,7 +7,7 @@ import (
 	"github.com/market/tools/pkg/dbtools"
 )
 
-type OrderRepositroy interface {
+type OrderRepository interface {
 	dbtools.TxRepository
 	Search(ctx context.Context, filters *models.OrderFilter) ([]*models.Order, error)
 	Item(ctx context.Context, request_number string) (*models.Order, error)

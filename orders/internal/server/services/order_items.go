@@ -14,9 +14,13 @@ import (
 )
 
 func (o *OrderServiceGRPC) UpdateOrderItemGrpc(ctx context.Context, in *pb.OrderItemUpdateRequest) (*pb.OrderItemResponse, error) {
+	info := "order item update req grpc"
+	if in == nil || in.UpdateReq == nil || in.UpdateReq.Id == 0 {
+		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", in))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
 	var item = new(models.OrderItem)
-	err := strctConverter(in.UpdateReq, item)
-	info := "order service search grpc"
+	err := structConverter(in.UpdateReq, item)
 
 	if err != nil {
 		requestError(o.logger, err, in, info)
@@ -47,21 +51,28 @@ func (o *OrderServiceGRPC) UpdateOrderItemGrpc(ctx context.Context, in *pb.Order
 	}()
 	items, err := httptools.SelectChannels[models.OrderItem](ctx, ch, chErr, info, in, o.logger)
 	var grpcRes = new(pb.OrderItemResponse)
-	err = strctConverter(items, grpcRes)
+	err = structConverter(items, grpcRes)
 
 	return grpcRes, err
 
 }
 func (o *OrderServiceGRPC) CreateOrderItemGrpc(ctx context.Context, items *pb.OrderItemCreateRequest) (*pb.OrderItemResponse, error) {
-
+	info := "order items create grpc"
+	if items == nil {
+		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", items))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
 	var reqID int64
 	if len(items.CreateReq) != 0 {
 		reqID = items.CreateReq[0].OrderId
+	} else {
+		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", items))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
 	}
 	repoItems := make([]*models.OrderItem, len(items.CreateReq))
 	for index, item := range items.CreateReq {
 		unitItem := &models.OrderItem{}
-		strctConverter(item, unitItem)
+		structConverter(item, unitItem)
 		repoItems[index] = unitItem
 
 	}
@@ -71,10 +82,18 @@ func (o *OrderServiceGRPC) CreateOrderItemGrpc(ctx context.Context, items *pb.Or
 		return nil, err
 	}
 	result := &pb.OrderItemResponse{}
-	err = strctConverter(reqItems[0], result)
+	if len(reqItems) > 0 {
+		err = structConverter(reqItems[0], result)
+	}
 	return result, err
 }
 func (o *OrderServiceGRPC) DeleOrderItemGrpc(ctx context.Context, item *pb.OrderItemDeleteRequest) (*pb.OrderItemDeleteRequest, error) {
+	info := "delete order item grpc"
+	if item == nil || item.ItemID == 0 || item.UserID == 0 {
+		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", item))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
+
 	err := o.repo.DeleteOrderItem(ctx, int64(item.ItemID), item.UserID)
 	return nil, err
 }

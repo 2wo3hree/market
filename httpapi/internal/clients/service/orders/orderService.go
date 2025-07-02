@@ -95,3 +95,8 @@ func (o *GrpcClient) UpdateOrderItemGrpc(ctx context.Context, in *pb.OrderItemUp
 func (o *GrpcClient) DeleOrderItemGrpc(ctx context.Context, in *pb.OrderItemDeleteRequest, opts ...grpc.CallOption) (*pb.OrderItemDeleteRequest, error) {
 	return o.OrderServiceGRPCClient.DeleOrderItemGrpc(ctx, in)
 }
+
+// //////////////////////////////////////////////////////////////
+func (o *GrpcClient) HealthChecker(ctx context.Context, in *pb.HealthRequest) (*pb.HealthResponse, error) {
+	return o.OrderServiceGRPCClient.HealthChecker(ctx, in)
+}

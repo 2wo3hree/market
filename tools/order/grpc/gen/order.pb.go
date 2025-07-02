@@ -21,6 +21,86 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type HealthRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HealthRequest) Reset() {
+	*x = HealthRequest{}
+	mi := &file_order_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HealthRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HealthRequest) ProtoMessage() {}
+
+func (x *HealthRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_order_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HealthRequest.ProtoReflect.Descriptor instead.
+func (*HealthRequest) Descriptor() ([]byte, []int) {
+	return file_order_proto_rawDescGZIP(), []int{0}
+}
+
+type HealthResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ok            bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HealthResponse) Reset() {
+	*x = HealthResponse{}
+	mi := &file_order_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HealthResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HealthResponse) ProtoMessage() {}
+
+func (x *HealthResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_order_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HealthResponse.ProtoReflect.Descriptor instead.
+func (*HealthResponse) Descriptor() ([]byte, []int) {
+	return file_order_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *HealthResponse) GetOk() bool {
+	if x != nil {
+		return x.Ok
+	}
+	return false
+}
+
 type OrderSearchItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ReqNumber     string                 `protobuf:"bytes,1,opt,name=req_number,json=reqNumber,proto3" json:"req_number,omitempty"`
@@ -30,7 +110,7 @@ type OrderSearchItem struct {
 
 func (x *OrderSearchItem) Reset() {
 	*x = OrderSearchItem{}
-	mi := &file_order_proto_msgTypes[0]
+	mi := &file_order_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -42,7 +122,7 @@ func (x *OrderSearchItem) String() string {
 func (*OrderSearchItem) ProtoMessage() {}
 
 func (x *OrderSearchItem) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[0]
+	mi := &file_order_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -55,7 +135,7 @@ func (x *OrderSearchItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderSearchItem.ProtoReflect.Descriptor instead.
 func (*OrderSearchItem) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{0}
+	return file_order_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *OrderSearchItem) GetReqNumber() string {
@@ -82,7 +162,7 @@ type OrderCreateRequest struct {
 
 func (x *OrderCreateRequest) Reset() {
 	*x = OrderCreateRequest{}
-	mi := &file_order_proto_msgTypes[1]
+	mi := &file_order_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -94,7 +174,7 @@ func (x *OrderCreateRequest) String() string {
 func (*OrderCreateRequest) ProtoMessage() {}
 
 func (x *OrderCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[1]
+	mi := &file_order_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -107,7 +187,7 @@ func (x *OrderCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderCreateRequest.ProtoReflect.Descriptor instead.
 func (*OrderCreateRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{1}
+	return file_order_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *OrderCreateRequest) GetParentId() int64 {
@@ -191,7 +271,7 @@ type OrderUpdateRequest struct {
 
 func (x *OrderUpdateRequest) Reset() {
 	*x = OrderUpdateRequest{}
-	mi := &file_order_proto_msgTypes[2]
+	mi := &file_order_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -203,7 +283,7 @@ func (x *OrderUpdateRequest) String() string {
 func (*OrderUpdateRequest) ProtoMessage() {}
 
 func (x *OrderUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[2]
+	mi := &file_order_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -216,7 +296,7 @@ func (x *OrderUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderUpdateRequest.ProtoReflect.Descriptor instead.
 func (*OrderUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{2}
+	return file_order_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *OrderUpdateRequest) GetReqNumber() string {
@@ -306,7 +386,7 @@ type OrderSearchRequest struct {
 
 func (x *OrderSearchRequest) Reset() {
 	*x = OrderSearchRequest{}
-	mi := &file_order_proto_msgTypes[3]
+	mi := &file_order_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -318,7 +398,7 @@ func (x *OrderSearchRequest) String() string {
 func (*OrderSearchRequest) ProtoMessage() {}
 
 func (x *OrderSearchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[3]
+	mi := &file_order_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -331,7 +411,7 @@ func (x *OrderSearchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderSearchRequest.ProtoReflect.Descriptor instead.
 func (*OrderSearchRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{3}
+	return file_order_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *OrderSearchRequest) GetCreateFrom() string {
@@ -406,7 +486,7 @@ type OrderSearchResponse struct {
 
 func (x *OrderSearchResponse) Reset() {
 	*x = OrderSearchResponse{}
-	mi := &file_order_proto_msgTypes[4]
+	mi := &file_order_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -418,7 +498,7 @@ func (x *OrderSearchResponse) String() string {
 func (*OrderSearchResponse) ProtoMessage() {}
 
 func (x *OrderSearchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[4]
+	mi := &file_order_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -431,7 +511,7 @@ func (x *OrderSearchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderSearchResponse.ProtoReflect.Descriptor instead.
 func (*OrderSearchResponse) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{4}
+	return file_order_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *OrderSearchResponse) GetData() []*OrderResponse {
@@ -450,7 +530,7 @@ type OrderItemCreateRequest struct {
 
 func (x *OrderItemCreateRequest) Reset() {
 	*x = OrderItemCreateRequest{}
-	mi := &file_order_proto_msgTypes[5]
+	mi := &file_order_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -462,7 +542,7 @@ func (x *OrderItemCreateRequest) String() string {
 func (*OrderItemCreateRequest) ProtoMessage() {}
 
 func (x *OrderItemCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[5]
+	mi := &file_order_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -475,7 +555,7 @@ func (x *OrderItemCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderItemCreateRequest.ProtoReflect.Descriptor instead.
 func (*OrderItemCreateRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{5}
+	return file_order_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *OrderItemCreateRequest) GetCreateReq() []*OrderItemResponse {
@@ -494,7 +574,7 @@ type OrderItemUpdateRequest struct {
 
 func (x *OrderItemUpdateRequest) Reset() {
 	*x = OrderItemUpdateRequest{}
-	mi := &file_order_proto_msgTypes[6]
+	mi := &file_order_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -506,7 +586,7 @@ func (x *OrderItemUpdateRequest) String() string {
 func (*OrderItemUpdateRequest) ProtoMessage() {}
 
 func (x *OrderItemUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[6]
+	mi := &file_order_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -519,7 +599,7 @@ func (x *OrderItemUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderItemUpdateRequest.ProtoReflect.Descriptor instead.
 func (*OrderItemUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{6}
+	return file_order_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *OrderItemUpdateRequest) GetUpdateReq() *OrderItemResponse {
@@ -552,7 +632,7 @@ type OrderResponse struct {
 
 func (x *OrderResponse) Reset() {
 	*x = OrderResponse{}
-	mi := &file_order_proto_msgTypes[7]
+	mi := &file_order_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -564,7 +644,7 @@ func (x *OrderResponse) String() string {
 func (*OrderResponse) ProtoMessage() {}
 
 func (x *OrderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[7]
+	mi := &file_order_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -577,7 +657,7 @@ func (x *OrderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderResponse.ProtoReflect.Descriptor instead.
 func (*OrderResponse) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{7}
+	return file_order_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *OrderResponse) GetId() int64 {
@@ -695,7 +775,7 @@ type OrderDeleteRequest struct {
 
 func (x *OrderDeleteRequest) Reset() {
 	*x = OrderDeleteRequest{}
-	mi := &file_order_proto_msgTypes[8]
+	mi := &file_order_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -707,7 +787,7 @@ func (x *OrderDeleteRequest) String() string {
 func (*OrderDeleteRequest) ProtoMessage() {}
 
 func (x *OrderDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[8]
+	mi := &file_order_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -720,7 +800,7 @@ func (x *OrderDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderDeleteRequest.ProtoReflect.Descriptor instead.
 func (*OrderDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{8}
+	return file_order_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *OrderDeleteRequest) GetUserID() int32 {
@@ -746,7 +826,7 @@ type OrderDeleteResponse struct {
 
 func (x *OrderDeleteResponse) Reset() {
 	*x = OrderDeleteResponse{}
-	mi := &file_order_proto_msgTypes[9]
+	mi := &file_order_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -758,7 +838,7 @@ func (x *OrderDeleteResponse) String() string {
 func (*OrderDeleteResponse) ProtoMessage() {}
 
 func (x *OrderDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[9]
+	mi := &file_order_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -771,7 +851,7 @@ func (x *OrderDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderDeleteResponse.ProtoReflect.Descriptor instead.
 func (*OrderDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{9}
+	return file_order_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *OrderDeleteResponse) GetItemID() int32 {
@@ -791,7 +871,7 @@ type OrderItemDeleteRequest struct {
 
 func (x *OrderItemDeleteRequest) Reset() {
 	*x = OrderItemDeleteRequest{}
-	mi := &file_order_proto_msgTypes[10]
+	mi := &file_order_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -803,7 +883,7 @@ func (x *OrderItemDeleteRequest) String() string {
 func (*OrderItemDeleteRequest) ProtoMessage() {}
 
 func (x *OrderItemDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[10]
+	mi := &file_order_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -816,7 +896,7 @@ func (x *OrderItemDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderItemDeleteRequest.ProtoReflect.Descriptor instead.
 func (*OrderItemDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{10}
+	return file_order_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *OrderItemDeleteRequest) GetItemID() int32 {
@@ -856,7 +936,7 @@ type OrderItemResponse struct {
 
 func (x *OrderItemResponse) Reset() {
 	*x = OrderItemResponse{}
-	mi := &file_order_proto_msgTypes[11]
+	mi := &file_order_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -868,7 +948,7 @@ func (x *OrderItemResponse) String() string {
 func (*OrderItemResponse) ProtoMessage() {}
 
 func (x *OrderItemResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_order_proto_msgTypes[11]
+	mi := &file_order_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -881,7 +961,7 @@ func (x *OrderItemResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderItemResponse.ProtoReflect.Descriptor instead.
 func (*OrderItemResponse) Descriptor() ([]byte, []int) {
-	return file_order_proto_rawDescGZIP(), []int{11}
+	return file_order_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *OrderItemResponse) GetId() int64 {
@@ -993,7 +1073,10 @@ var File_order_proto protoreflect.FileDescriptor
 
 const file_order_proto_rawDesc = "" +
 	"\n" +
-	"\vorder.proto\"0\n" +
+	"\vorder.proto\"\x0f\n" +
+	"\rHealthRequest\" \n" +
+	"\x0eHealthResponse\x12\x0e\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\"0\n" +
 	"\x0fOrderSearchItem\x12\x1d\n" +
 	"\n" +
 	"req_number\x18\x01 \x01(\tR\treqNumber\"\xaa\x02\n" +
@@ -1088,7 +1171,7 @@ const file_order_proto_rawDesc = "" +
 	"\tcreate_at\x18\f \x01(\tR\bcreateAt\x12\x1b\n" +
 	"\tcreate_by\x18\r \x01(\x03R\bcreateBy\x12\x1b\n" +
 	"\tupdate_at\x18\x0e \x01(\tR\bupdateAt\x12\x1b\n" +
-	"\tupdate_by\x18\x0f \x01(\x03R\bupdateBy2\xe7\x03\n" +
+	"\tupdate_by\x18\x0f \x01(\x03R\bupdateBy2\x99\x04\n" +
 	"\x10OrderServiceGRPC\x127\n" +
 	"\n" +
 	"SearchGrpc\x12\x13.OrderSearchRequest\x1a\x14.OrderSearchResponse\x12,\n" +
@@ -1101,7 +1184,8 @@ const file_order_proto_rawDesc = "" +
 	"DeleteGrpc\x12\x13.OrderDeleteRequest\x1a\x14.OrderDeleteResponse\x12B\n" +
 	"\x13CreateOrderItemGrpc\x12\x17.OrderItemCreateRequest\x1a\x12.OrderItemResponse\x12B\n" +
 	"\x13UpdateOrderItemGrpc\x12\x17.OrderItemUpdateRequest\x1a\x12.OrderItemResponse\x12E\n" +
-	"\x11DeleOrderItemGrpc\x12\x17.OrderItemDeleteRequest\x1a\x17.OrderItemDeleteRequestB+Z)github.com/market/tools/order/grpc/gen;pbb\x06proto3"
+	"\x11DeleOrderItemGrpc\x12\x17.OrderItemDeleteRequest\x1a\x17.OrderItemDeleteRequest\x120\n" +
+	"\rHealthChecker\x12\x0e.HealthRequest\x1a\x0f.HealthResponseB+Z)github.com/market/tools/order/grpc/gen;pbb\x06proto3"
 
 var (
 	file_order_proto_rawDescOnce sync.Once
@@ -1115,44 +1199,48 @@ func file_order_proto_rawDescGZIP() []byte {
 	return file_order_proto_rawDescData
 }
 
-var file_order_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_order_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_order_proto_goTypes = []any{
-	(*OrderSearchItem)(nil),        // 0: OrderSearchItem
-	(*OrderCreateRequest)(nil),     // 1: OrderCreateRequest
-	(*OrderUpdateRequest)(nil),     // 2: OrderUpdateRequest
-	(*OrderSearchRequest)(nil),     // 3: OrderSearchRequest
-	(*OrderSearchResponse)(nil),    // 4: OrderSearchResponse
-	(*OrderItemCreateRequest)(nil), // 5: OrderItemCreateRequest
-	(*OrderItemUpdateRequest)(nil), // 6: OrderItemUpdateRequest
-	(*OrderResponse)(nil),          // 7: OrderResponse
-	(*OrderDeleteRequest)(nil),     // 8: OrderDeleteRequest
-	(*OrderDeleteResponse)(nil),    // 9: OrderDeleteResponse
-	(*OrderItemDeleteRequest)(nil), // 10: OrderItemDeleteRequest
-	(*OrderItemResponse)(nil),      // 11: OrderItemResponse
+	(*HealthRequest)(nil),          // 0: HealthRequest
+	(*HealthResponse)(nil),         // 1: HealthResponse
+	(*OrderSearchItem)(nil),        // 2: OrderSearchItem
+	(*OrderCreateRequest)(nil),     // 3: OrderCreateRequest
+	(*OrderUpdateRequest)(nil),     // 4: OrderUpdateRequest
+	(*OrderSearchRequest)(nil),     // 5: OrderSearchRequest
+	(*OrderSearchResponse)(nil),    // 6: OrderSearchResponse
+	(*OrderItemCreateRequest)(nil), // 7: OrderItemCreateRequest
+	(*OrderItemUpdateRequest)(nil), // 8: OrderItemUpdateRequest
+	(*OrderResponse)(nil),          // 9: OrderResponse
+	(*OrderDeleteRequest)(nil),     // 10: OrderDeleteRequest
+	(*OrderDeleteResponse)(nil),    // 11: OrderDeleteResponse
+	(*OrderItemDeleteRequest)(nil), // 12: OrderItemDeleteRequest
+	(*OrderItemResponse)(nil),      // 13: OrderItemResponse
 }
 var file_order_proto_depIdxs = []int32{
-	7,  // 0: OrderSearchResponse.data:type_name -> OrderResponse
-	11, // 1: OrderItemCreateRequest.createReq:type_name -> OrderItemResponse
-	11, // 2: OrderItemUpdateRequest.updateReq:type_name -> OrderItemResponse
-	11, // 3: OrderResponse.OrderItem:type_name -> OrderItemResponse
-	3,  // 4: OrderServiceGRPC.SearchGrpc:input_type -> OrderSearchRequest
-	0,  // 5: OrderServiceGRPC.ItemGrpc:input_type -> OrderSearchItem
-	1,  // 6: OrderServiceGRPC.CreateGrpc:input_type -> OrderCreateRequest
-	2,  // 7: OrderServiceGRPC.UpdateGrpc:input_type -> OrderUpdateRequest
-	8,  // 8: OrderServiceGRPC.DeleteGrpc:input_type -> OrderDeleteRequest
-	5,  // 9: OrderServiceGRPC.CreateOrderItemGrpc:input_type -> OrderItemCreateRequest
-	6,  // 10: OrderServiceGRPC.UpdateOrderItemGrpc:input_type -> OrderItemUpdateRequest
-	10, // 11: OrderServiceGRPC.DeleOrderItemGrpc:input_type -> OrderItemDeleteRequest
-	4,  // 12: OrderServiceGRPC.SearchGrpc:output_type -> OrderSearchResponse
-	7,  // 13: OrderServiceGRPC.ItemGrpc:output_type -> OrderResponse
-	7,  // 14: OrderServiceGRPC.CreateGrpc:output_type -> OrderResponse
-	7,  // 15: OrderServiceGRPC.UpdateGrpc:output_type -> OrderResponse
-	9,  // 16: OrderServiceGRPC.DeleteGrpc:output_type -> OrderDeleteResponse
-	11, // 17: OrderServiceGRPC.CreateOrderItemGrpc:output_type -> OrderItemResponse
-	11, // 18: OrderServiceGRPC.UpdateOrderItemGrpc:output_type -> OrderItemResponse
-	10, // 19: OrderServiceGRPC.DeleOrderItemGrpc:output_type -> OrderItemDeleteRequest
-	12, // [12:20] is the sub-list for method output_type
-	4,  // [4:12] is the sub-list for method input_type
+	9,  // 0: OrderSearchResponse.data:type_name -> OrderResponse
+	13, // 1: OrderItemCreateRequest.createReq:type_name -> OrderItemResponse
+	13, // 2: OrderItemUpdateRequest.updateReq:type_name -> OrderItemResponse
+	13, // 3: OrderResponse.OrderItem:type_name -> OrderItemResponse
+	5,  // 4: OrderServiceGRPC.SearchGrpc:input_type -> OrderSearchRequest
+	2,  // 5: OrderServiceGRPC.ItemGrpc:input_type -> OrderSearchItem
+	3,  // 6: OrderServiceGRPC.CreateGrpc:input_type -> OrderCreateRequest
+	4,  // 7: OrderServiceGRPC.UpdateGrpc:input_type -> OrderUpdateRequest
+	10, // 8: OrderServiceGRPC.DeleteGrpc:input_type -> OrderDeleteRequest
+	7,  // 9: OrderServiceGRPC.CreateOrderItemGrpc:input_type -> OrderItemCreateRequest
+	8,  // 10: OrderServiceGRPC.UpdateOrderItemGrpc:input_type -> OrderItemUpdateRequest
+	12, // 11: OrderServiceGRPC.DeleOrderItemGrpc:input_type -> OrderItemDeleteRequest
+	0,  // 12: OrderServiceGRPC.HealthChecker:input_type -> HealthRequest
+	6,  // 13: OrderServiceGRPC.SearchGrpc:output_type -> OrderSearchResponse
+	9,  // 14: OrderServiceGRPC.ItemGrpc:output_type -> OrderResponse
+	9,  // 15: OrderServiceGRPC.CreateGrpc:output_type -> OrderResponse
+	9,  // 16: OrderServiceGRPC.UpdateGrpc:output_type -> OrderResponse
+	11, // 17: OrderServiceGRPC.DeleteGrpc:output_type -> OrderDeleteResponse
+	13, // 18: OrderServiceGRPC.CreateOrderItemGrpc:output_type -> OrderItemResponse
+	13, // 19: OrderServiceGRPC.UpdateOrderItemGrpc:output_type -> OrderItemResponse
+	12, // 20: OrderServiceGRPC.DeleOrderItemGrpc:output_type -> OrderItemDeleteRequest
+	1,  // 21: OrderServiceGRPC.HealthChecker:output_type -> HealthResponse
+	13, // [13:22] is the sub-list for method output_type
+	4,  // [4:13] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -1169,7 +1257,7 @@ func file_order_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_order_proto_rawDesc), len(file_order_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

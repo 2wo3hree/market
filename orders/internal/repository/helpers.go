@@ -2,8 +2,9 @@ package repository
 
 import (
 	"database/sql"
-	"orders/internal/models"
 	"time"
+
+	"orders/internal/models"
 )
 
 func sqlUnwrapINT64(s sql.NullInt64) int64 {
@@ -42,15 +43,22 @@ func totalChecker(item *models.OrderItem, oldItem *models.OrderItem) int64 {
 	} else {
 		total = oldItem.Unit_price
 	}
+
 	if item.Quantity != 0 {
 		total = total * int64(item.Quantity)
 	} else {
 		total = total * int64(oldItem.Quantity)
 	}
+
 	if item.Discount_ratio != 0 {
-		total = total * item.Discount_ratio / 100
+		total = total - total*item.Discount_ratio/100
+
 	} else {
-		total = total * oldItem.Discount_ratio / 100
+		if oldItem.Discount_ratio == 0 {
+
+		} else {
+			total = total - total*oldItem.Discount_ratio/100
+		}
 	}
 	return total
 

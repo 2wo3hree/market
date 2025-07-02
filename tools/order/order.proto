@@ -14,8 +14,14 @@ service OrderServiceGRPC{
    rpc CreateOrderItemGrpc(OrderItemCreateRequest)returns(OrderItemResponse);
    rpc UpdateOrderItemGrpc(OrderItemUpdateRequest)returns(OrderItemResponse);
    rpc DeleOrderItemGrpc(OrderItemDeleteRequest)returns(OrderItemDeleteRequest);
+   rpc HealthChecker(HealthRequest)returns(HealthResponse);
 }
 
+message HealthRequest {}
+
+message HealthResponse {
+  bool ok = 1;
+}
 message OrderSearchItem {
     string req_number = 1;
 }

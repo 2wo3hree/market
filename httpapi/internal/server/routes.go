@@ -35,4 +35,5 @@ func addOrderRoutesV1(router fiber.Router, response httptools.Responder, orderHa
 	orderGroup.Add("PUT", "", response.OutputJSONWrapper(orderHandlers.Update))
 	orderGroup.Add("DELETE", "", response.OutputJSONWrapper(orderHandlers.Delete))
 	orderGroup.Add("POST", "/orderItem", response.OutputJSONWrapper(orderHandlers.AddOrderItem))
+	orderGroup.Add("GET", "/ping", response.OutputJSONWrapper(orderHandlers.HealthChecker))
 }

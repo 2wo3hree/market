@@ -44,8 +44,8 @@ services:
   order:
     container_name: order
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: ./orders/Dockerfile
     volumes:
       - /tools:/app/tools
     env_file:

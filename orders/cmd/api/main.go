@@ -27,21 +27,22 @@ func main() {
 	// инициализация БД
 	db, err := dbtools.NewClient(context.Background(), cfg.DatabaseURI)
 	if err != nil {
-		logger.Panic("catalog db connection error", zap.Error(err))
+		logger.Panic("order db connection error", zap.Error(err))
 	}
 
 	// инициализация репозиториев
-	repo := repository.NewOrderRepository(db, logger)
+	txRepo := dbtools.NewTxRepository(db)
+	repo := repository.NewOrderRepository(txRepo, logger)
 
 	// инициализация rpc/grpc сервера
-	serverRpc, err := server.SetServer(repo, cfg.CatalogServerConfig, logger)
+	serverRpc, err := server.SetServer(repo, cfg.OrderServerConfig, logger)
 	if err != nil {
-		logger.Panic("set catalog rpc/grpc server error", zap.Error(err))
+		logger.Panic("set order rpc/grpc server error", zap.Error(err))
 	}
 
 	// запуск rpc/grpc сервера
-	err = server.Run(cfg.CatalogServerConfig, serverRpc, logger)
+	err = server.Run(cfg.OrderServerConfig, serverRpc, logger)
 	if err != nil {
-		logger.Panic("run catalog rpc/grpc server error", zap.Error(err))
+		logger.Panic("run order rpc/grpc server error", zap.Error(err))
 	}
 }

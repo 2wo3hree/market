@@ -14,13 +14,7 @@ import (
 	"google.golang.org/grpc/status"
 )
 
-type OrderServiceGRPC struct {
-	pb.UnimplementedOrderServiceGRPCServer
-	repo   repository.OrderRepositroy
-	logger *zap.Logger
-}
-
-func NewOrderService(repo repository.OrderRepositroy, logger *zap.Logger) *OrderServiceGRPC {
+func NewOrderService(repo repository.OrderRepository, logger *zap.Logger) *OrderServiceGRPC {
 	return &OrderServiceGRPC{
 		UnimplementedOrderServiceGRPCServer: pb.UnimplementedOrderServiceGRPCServer{},
 		repo:                                repo,
@@ -29,16 +23,17 @@ func NewOrderService(repo repository.OrderRepositroy, logger *zap.Logger) *Order
 }
 func (o *OrderServiceGRPC) SearchGrpc(ctx context.Context, in *pb.OrderSearchRequest) (*pb.OrderSearchResponse, error) {
 	info := "order service search grpc"
+	if in == nil {
+		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", in))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
 	filters, err := filtersConevrt(in)
 
 	if err != nil {
 		requestError(o.logger, err, in, info)
 		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
 	}
-	if in == nil {
-		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", in))
-		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
-	}
+
 	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
 	defer cancel()
 
@@ -63,7 +58,7 @@ func (o *OrderServiceGRPC) SearchGrpc(ctx context.Context, in *pb.OrderSearchReq
 }
 func (o *OrderServiceGRPC) ItemGrpc(ctx context.Context, in *pb.OrderSearchItem) (*pb.OrderResponse, error) {
 	info := "order service item grpc"
-	if in == nil {
+	if in == nil || in.ReqNumber == "" {
 		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", in))
 		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
 	}
@@ -124,7 +119,7 @@ func (o *OrderServiceGRPC) CreateGrpc(ctx context.Context, in *pb.OrderCreateReq
 }
 func (o *OrderServiceGRPC) UpdateGrpc(ctx context.Context, in *pb.OrderUpdateRequest) (*pb.OrderResponse, error) {
 	info := "order service update grpc"
-	if in == nil {
+	if in == nil || in.ReqNumber == "" {
 		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", in))
 		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
 	}
@@ -153,7 +148,7 @@ func (o *OrderServiceGRPC) UpdateGrpc(ctx context.Context, in *pb.OrderUpdateReq
 }
 func (o *OrderServiceGRPC) DeleteGrpc(ctx context.Context, in *pb.OrderDeleteRequest) (*pb.OrderDeleteResponse, error) {
 	info := "order service delete grpc"
-	if in == nil {
+	if in == nil || in.ReqNumber == "" || in.UserID == 0 {
 		o.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", in))
 		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
 	}

@@ -22,7 +22,7 @@ type Server interface {
 	Serve(ctx context.Context, config configcore.ServerConfig) error
 }
 
-func SetServer(repo repository.OrderRepositroy, cfg configcore.ServerConfig, logger *zap.Logger) (Server, error) {
+func SetServer(repo repository.OrderRepository, cfg configcore.ServerConfig, logger *zap.Logger) (Server, error) {
 
 	if cfg.ServerType == "grpc" {
 		srvRPC := grpc.NewServer() //дефолтный gRPC-сервер

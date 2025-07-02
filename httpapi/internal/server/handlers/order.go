@@ -283,3 +283,19 @@ func orderValidator(item *dto.OrderCrtUpdRequest) error {
 	}
 	return nil
 }
+
+// health
+func (o OrderHandlers) HealthChecker(c *fiber.Ctx) (any, error) {
+	info := "ping order service"
+
+	ctx, cancel := context.WithTimeout(c.Context(), o.timeout)
+	defer cancel()
+
+	result, err := o.OrderServiceGRPC.HealthChecker(ctx, &pb.HealthRequest{})
+	if err != nil {
+		o.logger.Error(info, zap.Error(err))
+		return false, err
+	}
+
+	return httptools.NewSuccessResponse(result.Ok), nil
+}

@@ -27,6 +27,7 @@ const (
 	OrderServiceGRPC_CreateOrderItemGrpc_FullMethodName = "/OrderServiceGRPC/CreateOrderItemGrpc"
 	OrderServiceGRPC_UpdateOrderItemGrpc_FullMethodName = "/OrderServiceGRPC/UpdateOrderItemGrpc"
 	OrderServiceGRPC_DeleOrderItemGrpc_FullMethodName   = "/OrderServiceGRPC/DeleOrderItemGrpc"
+	OrderServiceGRPC_HealthChecker_FullMethodName       = "/OrderServiceGRPC/HealthChecker"
 )
 
 // OrderServiceGRPCClient is the client API for OrderServiceGRPC service.
@@ -41,6 +42,7 @@ type OrderServiceGRPCClient interface {
 	CreateOrderItemGrpc(ctx context.Context, in *OrderItemCreateRequest, opts ...grpc.CallOption) (*OrderItemResponse, error)
 	UpdateOrderItemGrpc(ctx context.Context, in *OrderItemUpdateRequest, opts ...grpc.CallOption) (*OrderItemResponse, error)
 	DeleOrderItemGrpc(ctx context.Context, in *OrderItemDeleteRequest, opts ...grpc.CallOption) (*OrderItemDeleteRequest, error)
+	HealthChecker(ctx context.Context, in *HealthRequest, opts ...grpc.CallOption) (*HealthResponse, error)
 }
 
 type orderServiceGRPCClient struct {
@@ -131,6 +133,16 @@ func (c *orderServiceGRPCClient) DeleOrderItemGrpc(ctx context.Context, in *Orde
 	return out, nil
 }
 
+func (c *orderServiceGRPCClient) HealthChecker(ctx context.Context, in *HealthRequest, opts ...grpc.CallOption) (*HealthResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HealthResponse)
+	err := c.cc.Invoke(ctx, OrderServiceGRPC_HealthChecker_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // OrderServiceGRPCServer is the server API for OrderServiceGRPC service.
 // All implementations must embed UnimplementedOrderServiceGRPCServer
 // for forward compatibility.
@@ -143,6 +155,7 @@ type OrderServiceGRPCServer interface {
 	CreateOrderItemGrpc(context.Context, *OrderItemCreateRequest) (*OrderItemResponse, error)
 	UpdateOrderItemGrpc(context.Context, *OrderItemUpdateRequest) (*OrderItemResponse, error)
 	DeleOrderItemGrpc(context.Context, *OrderItemDeleteRequest) (*OrderItemDeleteRequest, error)
+	HealthChecker(context.Context, *HealthRequest) (*HealthResponse, error)
 	mustEmbedUnimplementedOrderServiceGRPCServer()
 }
 
@@ -176,6 +189,9 @@ func (UnimplementedOrderServiceGRPCServer) UpdateOrderItemGrpc(context.Context, 
 }
 func (UnimplementedOrderServiceGRPCServer) DeleOrderItemGrpc(context.Context, *OrderItemDeleteRequest) (*OrderItemDeleteRequest, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleOrderItemGrpc not implemented")
+}
+func (UnimplementedOrderServiceGRPCServer) HealthChecker(context.Context, *HealthRequest) (*HealthResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method HealthChecker not implemented")
 }
 func (UnimplementedOrderServiceGRPCServer) mustEmbedUnimplementedOrderServiceGRPCServer() {}
 func (UnimplementedOrderServiceGRPCServer) testEmbeddedByValue()                          {}
@@ -342,6 +358,24 @@ func _OrderServiceGRPC_DeleOrderItemGrpc_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _OrderServiceGRPC_HealthChecker_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HealthRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OrderServiceGRPCServer).HealthChecker(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: OrderServiceGRPC_HealthChecker_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OrderServiceGRPCServer).HealthChecker(ctx, req.(*HealthRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // OrderServiceGRPC_ServiceDesc is the grpc.ServiceDesc for OrderServiceGRPC service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -380,6 +414,10 @@ var OrderServiceGRPC_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleOrderItemGrpc",
 			Handler:    _OrderServiceGRPC_DeleOrderItemGrpc_Handler,
+		},
+		{
+			MethodName: "HealthChecker",
+			Handler:    _OrderServiceGRPC_HealthChecker_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

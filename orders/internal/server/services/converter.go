@@ -75,43 +75,47 @@ func orderResponseConv(in *models.Order) *pb.OrderResponse {
 	if in == nil {
 		return nil
 	}
+
 	orderItemResp := make([]*pb.OrderItemResponse, 0)
-	for _, item := range in.OrderItems {
-		var crtAt string
-		var updAt string
-		if !item.Create_at.IsZero() {
-			crtAt = item.Create_at.Format("2006-01-02 15:04:05")
+	if in.OrderItems != nil && len(in.OrderItems) > 0 {
+		for _, item := range in.OrderItems {
+			var crtAt string
+			var updAt string
+			if item.Create_at != nil && !item.Create_at.IsZero() {
+				crtAt = item.Create_at.Format("2006-01-02 15:04:05")
+			}
+			if item.Update_at != nil && !item.Update_at.IsZero() {
+				updAt = item.Update_at.Format("2006-01-02 15:04:05")
+			}
+			orderItemResp = append(orderItemResp,
+				&pb.OrderItemResponse{
+					Id:             item.ID,
+					OrderId:        item.Order_id,
+					ProductsId:     item.Products_id,
+					Quantity:       int64(item.Quantity),
+					UnitPrice:      item.Unit_price,
+					OldUniPrice:    item.Old_uni_price,
+					TotalPrice:     item.Total_price,
+					DiscountRatio:  item.Discount_ratio,
+					Status:         item.Status,
+					Description:    item.Description,
+					IdempotencyKey: item.Idempotency_key,
+					CreateAt:       crtAt,
+					CreateBy:       int64(item.Create_by),
+					UpdateAt:       updAt,
+					UpdateBy:       int64(item.Update_by),
+				})
 		}
-		if !item.Update_at.IsZero() {
-			updAt = item.Update_at.Format("2006-01-02 15:04:05")
-		}
-		orderItemResp = append(orderItemResp,
-			&pb.OrderItemResponse{
-				Id:             item.ID,
-				OrderId:        item.Order_id,
-				ProductsId:     item.Products_id,
-				Quantity:       int64(item.Quantity),
-				UnitPrice:      item.Unit_price,
-				OldUniPrice:    item.Old_uni_price,
-				TotalPrice:     item.Total_price,
-				DiscountRatio:  item.Discount_ratio,
-				Status:         item.Status,
-				Description:    item.Description,
-				IdempotencyKey: item.Idempotency_key,
-				CreateAt:       crtAt,
-				CreateBy:       int64(item.Create_by),
-				UpdateAt:       updAt,
-				UpdateBy:       int64(item.Update_by),
-			})
 	}
 	var crtTime string
 	var updTime string
-	if !in.Created_at.IsZero() {
+	if in.Created_at != nil && !in.Created_at.IsZero() {
 		crtTime = in.Created_at.Format("2006-01-02 15:04:05")
 	}
-	if !in.Updated_at.IsZero() {
+	if in.Updated_at != nil && !in.Updated_at.IsZero() {
 		updTime = in.Updated_at.Format("2006-01-02 15:04:05")
 	}
+
 	return &pb.OrderResponse{
 		Id:            in.ID,
 		RequestNumber: in.Request_number,
@@ -148,7 +152,7 @@ func deleteResp(in int) *pb.OrderDeleteResponse {
 		ItemID: int32(in),
 	}
 }
-func strctConverter(from any, to any) error {
+func structConverter(from any, to any) error {
 	b, err := json.Marshal(from)
 	if err != nil {
 		return err
