@@ -15,7 +15,7 @@ type ServicesClients struct {
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
 	authHealth      auth.HealthServices
-	supplier 		supplier.SupplierServices
+	supplier		supplier.SupplierServices
 	supplierHealth	supplier.SupplierHealthServices
 }
 
