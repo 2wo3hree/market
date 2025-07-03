@@ -6,7 +6,7 @@ import (
 	"os"
 	"sync"
 
-	// "github.com/go-playground/validator/v10"
+	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
@@ -17,7 +17,6 @@ import (
 	logs "httpapi/internal/logger"
 	"httpapi/internal/server"
 	"httpapi/internal/server/handlers"
-	"httpapi/internal/server/handlers/supplier"
 	handlersSupplier "httpapi/internal/server/handlers/supplier"
 )
 
@@ -48,15 +47,21 @@ func main() {
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
 
-		// set rpc/grpc client for supplier
-		supplierClient, supplierHealthClient, err := clients.SetSupplierClient(cfg.SupplierServiceConfig, logger)
+		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect supplier server", err)
+			log.Panic("can't start rpc/grpc clients for connect auth server", err)
 		}
 
-		servicesClients.SetSupplierService(supplierClient)
-		servicesClients.SetSupplierHealthService(supplierHealthClient)
+		servicesClients.SetAuthService(authClient)
+		servicesClients.SetAuthHealthService(authHealthClient)
 
+		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+		}
+
+		servicesClients.SetWarehouseService(warehouseClient)
+		servicesClients.SetHealthServiceW(healthClientWarehouse)
 	}()
 	wg.Wait()
 
@@ -68,6 +73,8 @@ func main() {
 		DisallowUnknownFields:  true,
 	})
 	responder := httptools.NewRespond(logger, decoder)
+
+	validator := validator.New(validator.WithRequiredStructEnabled())
 
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
@@ -81,22 +88,21 @@ func main() {
 		logger,
 	)
 
-	healthHandler := handlers.NewHealthHandlers(
-		servicesClients.GetHealthService(),  
-		timeoutWrite, 
-		logger,
-	)
+	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
+	// инициализация warehouse handlers
+	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
-	server.AddSwaggerRoute(webServer, logger)
+	server.AddSwaggerRoute(webServer)
 	
 	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
 	
 	// Create supplier health handler
-	supplierHealthHandler := supplier.NewSupplierHealthHandlers(
+	supplierHealthHandler := handlersSupplier.NewSupplierHealthHandlers(
 		servicesClients.GetSupplierHealthService(),
 		timeoutWrite,
 		logger,
@@ -110,6 +116,10 @@ func main() {
 		supplierHealthHandler,
 		logger,
 	)
+	server.AddSwaggerRoute(webServer)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
+	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)

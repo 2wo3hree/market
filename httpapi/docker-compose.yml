@@ -1,5 +1,4 @@
 services:
-
   http-api:
     container_name: http-api
     build:

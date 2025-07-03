@@ -6,6 +6,7 @@ import (
 	"github.com/market/tools/pkg/configcore"
 )
 
+// Config конфигурация сервиса каталога и аутентификации
 type Config struct {
 	AppName                string `envconfig:"APP_NAME"`
 	AppDebug               bool   `envconfig:"APP_DEBUG"`

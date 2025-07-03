@@ -1,8 +1,9 @@
 package godecoder
 
 import (
-	jsoniter "github.com/json-iterator/go"
 	"io"
+
+	jsoniter "github.com/json-iterator/go"
 )
 
 var defaultConfig = jsoniter.ConfigCompatibleWithStandardLibrary

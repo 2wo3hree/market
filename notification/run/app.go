@@ -2,12 +2,15 @@ package run
 
 import (
 	"fmt"
-	"github.com/streadway/amqp"
+
 	"go.uber.org/zap"
-	"go_rpc/task4.3.1.1/api_notify/config"
-	"go_rpc/task4.3.1.1/api_notify/internal/provider"
-	"go_rpc/task4.3.1.1/api_notify/internal/pubsub_service/rabbitmq"
-	internal "go_rpc/task4.3.1.1/api_notify/internal/service"
+
+	"github.com/streadway/amqp"
+
+	"notification/config"
+	"notification/internal/provider"
+	"notification/internal/pubsub_service/rabbitmq"
+	internal "notification/internal/service"
 )
 
 // NewAppAuth - конструктор auth приложения

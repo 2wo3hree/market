@@ -1,0 +1,260 @@
+получить склад по идентификатору:
+ запрос: curl -X 'GET'
+           'http://localhost:8080/v1/warehouse/1'
+           -H 'accept: application/json'
+ ответ: {
+          "item": {
+            "id": 1,
+            "name": "Склад 1",
+            "address": "Сухонская 11",
+            "phone1": 88005553535,
+            "phone2": 88005553536,
+            "lat": "51",
+            "lon": "51",
+            "status": "works",
+            "created_at": "2025-06-24T13:36:38.446172Z",
+            "created_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+
+
+получить несуществующий склад по идентификатору:
+ запрос: curl -X 'GET'
+           'http://localhost:8080/v1/warehouse/3'
+           -H 'accept: application/json'
+ ответ: {
+          "message": "item not found"
+        }
+
+
+создать склад:
+ запрос: curl -X 'PUT'
+           'http://localhost:8080/v1/warehouse'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "address": "Сухонская 11",
+           "lat": "51",
+           "lon": "51",
+           "name": "Склад 1",
+           "phone1": 88005553535,
+           "phone2": 88005553536,
+           "status": "works"
+         }'
+ ответ: {
+          "item": {
+            "id": 1,
+            "name": "Склад 1",
+            "address": "Сухонская 11",
+            "phone1": 88005553535,
+            "phone2": 88005553536,
+            "lat": "51",
+            "lon": "51",
+            "status": "works",
+            "created_at": "2025-06-24T13:26:24.360323Z",
+            "created_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+
+
+найти список складов по фильтру:
+ запрос: curl -X 'POST'
+           'http://localhost:8080/v1/warehouse/search/'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "address": "Сух",
+           "lat": "",
+           "limit": 0,
+           "lon": "",
+           "name": "",
+           "offset": 0,
+           "order_by": "",
+           "phone1": 0,
+           "phone2": 0,
+           "status": ""
+         }'
+ ответ: {
+          "data": [
+            {
+              "id": 1,
+              "name": "Склад 1",
+              "address": "Сухонская 11",
+              "phone1": 88005553535,
+              "phone2": 88005553536,
+              "lat": "51",
+              "lon": "51",
+              "status": "works",
+              "created_at": "2025-06-24T13:36:38.446172Z",
+              "created_by": 1
+            },
+            {
+              "id": 5,
+              "name": "Склад 2",
+              "address": "Сухонская 12",
+              "phone1": 88005553537,
+              "phone2": 88005553538,
+              "lat": "52",
+              "lon": "52",
+              "status": "works",
+              "created_at": "2025-06-24T13:38:35.397698Z",
+              "created_by": 1
+            }
+          ],
+          "information": {
+            "total": 0
+          }
+        }
+
+
+обновить информацию о складе:
+ адрес:
+ запрос: curl -X 'PUT'
+           'http://localhost:8080/v1/warehouse/1'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "address": "Невский 11"
+         }'
+ ответ: {
+          "item": {
+            "id": 1,
+            "name": "Склад 1",
+            "address": "Невский 11",
+            "phone1": 88005553535,
+            "phone2": 88005553536,
+            "lat": "51",
+            "lon": "51",
+            "status": "works",
+            "created_at": "2025-06-24T13:36:38.446172Z",
+            "created_by": 1,
+            "updated_at": "2025-06-24T14:10:51.842471Z",
+            "updated_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+ широта:
+ запрос: curl -X 'PUT'
+           'http://localhost:8080/v1/warehouse/5'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "lat": "53"
+         }'
+ ответ: {
+          "item": {
+            "id": 5,
+            "name": "Склад 2",
+            "address": "Сухонская 12",
+            "phone1": 88005553537,
+            "phone2": 88005553538,
+            "lat": "53",
+            "lon": "52",
+            "status": "works",
+            "created_at": "2025-06-24T13:38:35.397698Z",
+            "created_by": 1,
+            "updated_at": "2025-06-24T14:16:51.376267Z",
+            "updated_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+ имя:
+ запрос: curl -X 'PUT'
+           'http://localhost:8080/v1/warehouse/1'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "name": "Склад 3"
+         }'
+ ответ: {
+          "item": {
+            "id": 1,
+            "name": "Склад 3",
+            "address": "Невский 11",
+            "phone1": 88005553535,
+            "phone2": 88005553536,
+            "lat": "51",
+            "lon": "51",
+            "status": "works",
+            "created_at": "2025-06-24T13:36:38.446172Z",
+            "created_by": 1,
+            "updated_at": "2025-06-24T14:19:56.81724Z",
+            "updated_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+ номер:
+ запрос: curl -X 'PUT'
+           'http://localhost:8080/v1/warehouse/5'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "phone1": 88005553540
+         }'
+ ответ: {
+          "item": {
+            "id": 5,
+            "name": "Склад 2",
+            "address": "Сухонская 12",
+            "phone1": 88005553540,
+            "phone2": 88005553538,
+            "lat": "53",
+            "lon": "52",
+            "status": "works",
+            "created_at": "2025-06-24T13:38:35.397698Z",
+            "created_by": 1,
+            "updated_at": "2025-06-24T14:22:24.954883Z",
+            "updated_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+ статус:
+ запрос: curl -X 'PUT'
+           'http://localhost:8080/v1/warehouse/5'
+           -H 'accept: application/json'
+           -H 'Content-Type: application/json'
+           -d '{
+           "status": "does not accept"
+         }'
+ ответ: {
+          "item": {
+            "id": 5,
+            "name": "Склад 2",
+            "address": "Сухонская 12",
+            "phone1": 88005553540,
+            "phone2": 88005553538,
+            "lat": "53",
+            "lon": "52",
+            "status": "does not accept",
+            "created_at": "2025-06-24T13:38:35.397698Z",
+            "created_by": 1,
+            "updated_at": "2025-06-24T14:24:23.588871Z",
+            "updated_by": 1
+          },
+          "information": {
+            "total": 0
+          }
+        }
+
+
+удалить склад:
+ запрос: curl -X 'DELETE'
+           'http://localhost:8080/v1/warehouse/5'
+           -H 'accept: application/json'
+ ответ: {
+          "success": true
+        }
