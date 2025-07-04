@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{.Values.migrator.name}}-job
+spec:
+  template:
+    spec:
+      containers:
+        - name: {{.Values.migrator.name}}-container
+          image: "{{.Values.migrator.image.name}}:{{.Values.migrator.image.tag}}"
+          env:
+            - name: GOOSE_DBSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: goose_db_string
+            - name: GOOSE_DRIVER
+              value: postgres
+            - name: MIGRATIONS_PATH
+              value: {{.Values.migrator.migrations_path}}
+          volumeMounts:
+            - name: goose-volume
+              mountPath: /migrations
+      volumes:
+        - name: goose-volume
+          hostPath:
+            path: ../../../migrations
+            type: DirectoryOrCreate
+      restartPolicy: OnFailure
