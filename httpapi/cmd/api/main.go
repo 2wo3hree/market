@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"sync"
+	"time"
 
 	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
@@ -89,28 +90,26 @@ func main() {
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
 
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), timeoutWrite, logger)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), 5*time.Second, logger)
 	orderHandler := handlers.NewOrderHandlers(decoder, servicesClients.GetOrderService(), timeoutWrite, logger)
 
 	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
+	//healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
-
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
 
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
 	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
 
 	server.AddSwaggerRoute(webServer)
 	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
-
 
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)

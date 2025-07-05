@@ -28,6 +28,8 @@ type OrderHandlers struct {
 	logger  *zap.Logger
 }
 
+var DefaultHandlersTimeout = 5 * time.Second
+
 func NewOrderHandlers(decoder godecoder.Decoder, client orders.OrderServiceGRPC, timeout time.Duration,
 	logger *zap.Logger) *OrderHandlers {
 	ts := timeout

@@ -7,7 +7,6 @@ import (
 	"httpapi/internal/clients/service/orders"
 
 	"httpapi/internal/clients/service/warehouse"
-
 )
 
 // ServicesClients - клиенты сервисa
@@ -16,12 +15,10 @@ type ServicesClients struct {
 	catalogHealth   catalog.HealthServices
 	orderClient     orders.OrderServiceGRPC
 
-
 	warehouse       warehouse.WarehouseServices
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
 	authHealth      auth.HealthServices
-
 }
 
 // NewServicesClients - создает экземпляр клиентов сервисов
@@ -67,7 +64,6 @@ func (g *ServicesClients) GetHealthService() catalog.HealthServices {
 	return nil
 }
 
-
 // ----------------------------
 func (g *ServicesClients) SetOrderService(orders orders.OrderServiceGRPC) {
 	if orders == nil {
@@ -78,6 +74,9 @@ func (g *ServicesClients) SetOrderService(orders orders.OrderServiceGRPC) {
 func (g *ServicesClients) GetOrderService() orders.OrderServiceGRPC {
 	if g.orderClient != nil {
 		return g.orderClient
+	}
+	return nil
+}
 
 // SetAuthHealthService - устанавливает клиент сервиса проверки работоспособности сервиса пользователей
 func (g *ServicesClients) SetAuthHealthService(health auth.HealthServices) {
