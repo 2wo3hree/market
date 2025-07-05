@@ -36,50 +36,6 @@ func (s *ServerGRPC) Serve(ctx context.Context, cfg configcore.ServerConfig) err
 		s.srv.GracefulStop()
 	}()
 
-	return s.srv.Serve(l)
-
-	//chErr := make(chan error)
-	//
-	//go func() {
-	//	l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
-	//	if err != nil {
-	//		s.logger.Error("grpc server register error", zap.Error(err))
-	//		chErr <- err
-	//		return
-	//	}
-	//
-	//	for {
-	//		select {
-	//		case <-ctx.Done():
-	//			s.logger.Warn("grpc server: context canceled")
-	//			chErr <- ctx.Err()
-	//			return
-	//
-	//		default:
-	//			if ctx.Err() != nil {
-	//				s.logger.Error("grpc server: context error", zap.Error(err))
-	//				chErr <- ctx.Err()
-	//				return
-	//			}
-	//
-	//			go func() {
-	//				err = s.srv.Serve(l)
-	//				if err != nil {
-	//					s.logger.Error("grpc server: connection error", zap.Error(err))
-	//					chErr <- err
-	//					return
-	//				}
-	//			}()
-	//		}
-	//	}
-	//}()
-	//
-	//select {
-	//case err := <-chErr:
-	//	return err
-	//case <-ctx.Done():
-	//}
-	//
-	//s.srv.GracefulStop()
-	//return nil
+	s.logger.Info("grpc server started", zap.String("port", cfg.ServerPort))
+	return s.srv.Serve(l) // блокирующий вызов, выходим только по ошибке
 }

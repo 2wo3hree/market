@@ -8,10 +8,13 @@ import (
 
 // Config конфигурация сервиса каталога и аутентификации
 type Config struct {
-	AppName               string `envconfig:"APP_NAME"`
-	AppDebug              bool   `envconfig:"APP_DEBUG"`
-	HttpApiServerConfig   configcore.ServerConfig
+	AppName             string `envconfig:"APP_NAME"`
+	AppDebug            bool   `envconfig:"APP_DEBUG"`
+	HttpApiServerConfig configcore.ServerConfig
+
 	CatalogServiceConfig  CatalogServiceConfig
+	OrderServiceConfig    OrderServiceConfig
+
 	AuthServiceConfig     AuthServiceConfig
 	WarehouseServiceConfig WarehouseServiceConfig
 	LogLevel              string `envconfig:"LOG_LEVEL" default:"info"`
@@ -25,6 +28,11 @@ type CatalogServiceConfig struct {
 	HttpReadTimeout  time.Duration `envconfig:"HTTP_READ_TIMEOUT" default:"5s"`
 	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
 	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`
+}
+type OrderServiceConfig struct {
+	ServerHost       string        `envconfig:"ORDER_SERVER_HOST"`
+	ServerPort       string        `envconfig:"ORDER_SERVER_PORT"`
+	ServerType       string        `envconfig:"ORDER_SERVER_TYPE" default:"grpc"`
 }
 
 type AuthServiceConfig struct {

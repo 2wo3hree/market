@@ -1,4 +1,5 @@
 services:
+
   notify:
     restart: on-failure
     container_name: notify
@@ -9,7 +10,8 @@ services:
     ports:
       - "9091:9091"
     networks:
-      - mylocal
+      - market_network
+
 networks:
-  mylocal:
+  market_network:
     external: true
