@@ -287,13 +287,13 @@ func (o *ordersRepository) Update(ctx context.Context, order *models.Order, reqN
 		Set("store_id", order.Store_id)
 	id, err := strconv.ParseInt(clean, 10, 64)
 	if err != nil {
-		sqlBuilder = sqlBuilder.Where("request_number", clean)
+		sqlBuilder = sqlBuilder.Where("request_number = ?", clean)
 	} else {
 		if id < 1 {
 			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
 
 		}
-		sqlBuilder = sqlBuilder.Where("id", id)
+		sqlBuilder = sqlBuilder.Where("id = ?", id)
 	}
 	q, a, err := sqlBuilder.Suffix("RETURNING id, request_number, update_at").
 		PlaceholderFormat(sq.Dollar).ToSql()
