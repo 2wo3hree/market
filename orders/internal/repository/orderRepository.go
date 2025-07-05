@@ -8,18 +8,21 @@ import (
 	"log"
 	"math"
 	"net/url"
-	"orders/internal/models"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 
+	"go.uber.org/zap"
+
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/market/tools/pkg/dbtools"
 	errorm "github.com/market/tools/pkg/helpers"
+
 	sq "github.com/n-r-w/squirrel"
-	"go.uber.org/zap"
+
+	"orders/internal/models"
 )
 
 const DefaultRepositoryTimeout = 2 * time.Second
