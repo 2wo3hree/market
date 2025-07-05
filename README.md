@@ -47,6 +47,21 @@ docker compose up
 // docker compose up --build catalog
 ```
 
+### Тестирование сервисов с помощью Golang Plugin HTTP Client:
+
+```bash
+cd requests
+cp http-client.env.example.json http-client.env.json 
+```
+
+```
+Открыть <service name>.http
+Выбрать Environment (сверху) run with local
+Запустить поочерёдно запросы
+Изменения для локального тестирования можно вносить в http-client.env.json 
+Эти изменения коммититься в git не будут.
+```
+
 # Генерация сваггер документации:
 ```bash
 cd httpapi

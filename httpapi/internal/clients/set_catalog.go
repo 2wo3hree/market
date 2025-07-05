@@ -7,13 +7,14 @@ import (
 	"net/rpc/jsonrpc"
 	"time"
 
-	"httpapi/internal/clients/service/catalog"
-	"httpapi/internal/config"
-
-	errors "github.com/market/tools/pkg/helpers"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+
+	errors "github.com/market/tools/pkg/helpers"
+
+	"httpapi/internal/clients/service/catalog"
+	"httpapi/internal/config"
 )
 
 func SetCatalogClient(cfg config.CatalogServiceConfig, logger *zap.Logger) (catalog.CategoryServices, catalog.HealthServices, error) {
