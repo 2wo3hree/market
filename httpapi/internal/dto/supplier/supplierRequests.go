@@ -6,43 +6,45 @@ import (
 
 // SupplierRequest запрос на создание / редактирование supplier
 type SupplierRequest struct {
-	Name        string         `json:"name"`
-	Address     string         `json:"address"`
-	Phone1      string         `json:"phone1"`
-	Phone2      string         `json:"phone2"`
-	Lat         string         `json:"lat"`
-	Lon         string         `json:"lon"`
-	Status      SupplierStatus `json:"status"`
-	Description string         `json:"description"`
+    Name        string `json:"name" validate:"required"`
+    Address     string `json:"address" validate:"required"`
+    Phone1      string `json:"phone1" validate:"required"`
+    Phone2      string `json:"phone2,omitempty"`
+    Lat         string `json:"lat,omitempty"`
+    Lon         string `json:"lon,omitempty"`
+    Status      int    `json:"status" validate:"required,gte=1,lte=4"`
+    CreatedBy   int    `json:"created_by" validate:"required,gt=0"`
+    Description string `json:"description,omitempty"`
 }
 
 // ToModelSupplier преобразование структуры запроса в модель
 func (r *SupplierRequest) ToModel() *supplier.SupplierCreateIn {
-	return &supplier.SupplierCreateIn{
-		Name:        r.Name,
-		Address:     r.Address,
-		Phone1:      r.Phone1,
-		Phone2:      r.Phone2,
-		Lat:         r.Lat,
-		Lon:         r.Lon,
-		Status:      int32(r.Status), // Convert SupplierStatus to int32
-		Description: r.Description,
-	}
+    return &supplier.SupplierCreateIn{
+        Name:        r.Name,
+        Address:     r.Address,
+        Phone1:      r.Phone1,
+        Phone2:      r.Phone2,
+        Lat:         r.Lat,
+        Lon:         r.Lon,
+        Status:      int32(r.Status),
+        CreatedBy:   int64(r.CreatedBy),
+        Description: r.Description,
+    }
 }
 
 func (r *SupplierRequest) ConvertForUpdate(data *supplier.SupplierOut, updatedBy int) *supplier.SupplierUpdateIn {
-	item := &supplier.SupplierUpdateIn{
-		Id:          data.Id,
-		Name:        data.Name,
-		Address:     data.Address,
-		Phone1:      data.Phone1,
-		Phone2:      stringFromPtr(data.Phone2),
-		Lat:         data.Lat,
-		Lon:         data.Lon,
-		Status:      SupplierStatusFromString(data.Status).ToProto(),
-		Description: stringFromPtr(data.Description),
-		UpdatedBy:   int64(updatedBy),
-	}
+    item := &supplier.SupplierUpdateIn{
+        Id:          data.Id,
+        Name:        data.Name,
+        Address:     data.Address,
+        Phone1:      data.Phone1,
+        Phone2:      stringFromPtr(data.Phone2),
+        Lat:         data.Lat,
+        Lon:         data.Lon,
+        Status:      int32(r.Status),
+        Description: stringFromPtr(data.Description),
+        UpdatedBy:   int64(updatedBy),
+    }
 
 	if r.Name != "" {
 		item.Name = r.Name

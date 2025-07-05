@@ -19,11 +19,21 @@ type supplierClient struct {
 }
 
 func NewSupplierClient(client *rpc.Client, logger *zap.Logger) SupplierServices {
-	return &supplierClient{
-		Client: client,
-		logger: logger,
-	}
+    return &supplierClient{
+        Client: client,
+        logger: logger,
+    }
 }
+
+// // Connection monitoring
+// func (c *supplierClient) checkConnection() error {
+//     if c.Client == nil {
+//         return errors.New("RPC client not initialized")
+//     }
+//     // Simple ping test
+//     var reply struct{}
+//     return c.Client.Call("SupplierService.Ping", struct{}{}, &reply)
+// }
 
 func (c *supplierClient) Search(ctx context.Context, in *models.SupplierSearchIn) (*models.SupplierSearchOut, error) {
 	info := "client rpc supplier service search items"

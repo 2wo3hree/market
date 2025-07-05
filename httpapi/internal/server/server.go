@@ -29,6 +29,14 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 		StreamRequestBody: true,
 	})
 
+
+	// // Recovery FIRST
+	// app.Use(recover.New())
+
+	// // Then logger
+	// app.Use(logger.New())
+
+
 	logger.Info("http server started", zap.String("host", cfg.HttpApiServerConfig.ServerHost),
 		zap.String("port", cfg.HttpApiServerConfig.ServerPort))
 

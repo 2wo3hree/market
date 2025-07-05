@@ -12,7 +12,7 @@ type SupplierCreateIn struct {
     Phone2      string `json:"phone2,omitempty"`
     Lat         string `json:"lat" validate:"required"`
     Lon         string `json:"lon" validate:"required"`
-    Status      string `json:"status" validate:"oneof=active blocked pending"`
+    Status      int    `json:"status" validate:"gte=1,lte=4"`
     Description string `json:"description,omitempty"`
     CreatedBy   int64  `json:"created_by" validate:"required"`
 }
@@ -25,7 +25,8 @@ func (r *SupplierCreateIn) ToModel() *Supplier {
         Phone2:      sql.NullString{String: r.Phone2, Valid: r.Phone2 != ""},
         Lat:         r.Lat,
         Lon:         r.Lon,
-        Status:      SupplierStatusFromString(r.Status),
+        // Status:      SupplierStatusFromString(r.Status),
+        Status:      SupplierStatus(r.Status),
         Description: sql.NullString{String: r.Description, Valid: r.Description != ""},
         CreatedBy:   int(r.CreatedBy),
     }
@@ -39,7 +40,8 @@ type SupplierUpdateIn struct {
     Phone2      string `json:"phone2,omitempty"`
     Lat         string `json:"lat,omitempty" validate:"omitempty,required"`
     Lon         string `json:"lon,omitempty" validate:"omitempty,required"`
-    Status      string `json:"status,omitempty" validate:"omitempty,oneof=active blocked pending deleted"`
+    // Status      string `json:"status,omitempty" validate:"omitempty,oneof=active blocked pending deleted"`
+    Status      int    `json:"status,omitempty" validate:"omitempty,gte=1,lte=4"`
     Description string `json:"description,omitempty"`
     UpdatedBy   int64  `json:"updated_by" validate:"required"`
 }

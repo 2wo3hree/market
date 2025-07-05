@@ -18,11 +18,11 @@ func NewHealthServiceGrpc(logger *zap.Logger) *grpc.HealthServiceGrpc {
 }
 
 // NewSupplierService creates RPC service implementation
-func NewSupplierService(repo repository.SupplierRepository, logger *zap.Logger) *rpc.SupplierServiceRpc {
+func NewSupplierService(repo repository.SupplierRepository, logger *zap.Logger) *rpc.SupplierService {
 	return rpc.NewSupplierService(repo, logger)
 }
 
 // NewHealthService creates RPC health service
-func NewHealthService(logger *zap.Logger) *rpc.HealthServiceRpc {
+func NewHealthService(logger *zap.Logger) *rpc.HealthService {
 	return rpc.NewHealthService(logger)
 }

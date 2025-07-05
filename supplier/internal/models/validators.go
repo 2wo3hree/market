@@ -74,7 +74,7 @@ func (r *SupplierCreateIn) Validate() error {
 	}
 	
 	// Проверка статуса через преобразование
-	status := SupplierStatusFromString(r.Status)
+	status := SupplierStatusFromString(strconv.Itoa(r.Status))
 	if err := status.Validate(); err != nil {
 		return err
 	}
@@ -104,12 +104,9 @@ func (r *SupplierUpdateIn) Validate() error {
 	}
 	
 	// Проверка статуса если он указан
-	if r.Status != "" {
-		status := SupplierStatusFromString(r.Status)
-		if err := status.Validate(); err != nil {
-			return err
-		}
-	}
+	if r.Status < 1 || r.Status > 4 {
+        return errors.New("status must be between 1 and 4")
+    }
 	
 	return nil
 }
@@ -159,18 +156,24 @@ func (p *SupplierProduct) Validate() error {
 
 // SupplierStatusFromString преобразует строку в SupplierStatus
 func SupplierStatusFromString(s string) SupplierStatus {
-	switch strings.ToLower(s) {
-	case "active":
-		return StatusActive
-	case "blocked":
-		return StatusBlocked
-	case "pending":
-		return StatusPending
-	case "deleted":
-		return StatusDeleted
-	default:
-		return StatusActive
-	}
+    // parse as number first
+    if num, err := strconv.Atoi(s); err == nil {
+        return SupplierStatus(num)
+    }
+    
+    // back to string parsing
+    switch strings.ToLower(s) {
+		case "active": 
+			return StatusActive
+		case "blocked": 
+			return StatusBlocked
+		case "pending": 
+			return StatusPending
+		case "deleted": 
+			return StatusDeleted
+		default: 
+			return StatusActive
+    }
 }
 
 // GetPhone2 возвращает телефон или пустую строку

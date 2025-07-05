@@ -21,19 +21,19 @@ const (
 	DiffTimeout          = 500 * time.Microsecond
 )
 
-type SupplierServiceRpc struct {
+type SupplierService struct {
 	repo   repository.SupplierRepository
 	logger *zap.Logger
 }
 
-func NewSupplierService(repo repository.SupplierRepository, logger *zap.Logger) *SupplierServiceRpc {
-	return &SupplierServiceRpc{
+func NewSupplierService(repo repository.SupplierRepository, logger *zap.Logger) *SupplierService {
+	return &SupplierService{
 		repo:   repo,
 		logger: logger,
 	}
 }
 
-func (s *SupplierServiceRpc) Search(in *models.SupplierSearchIn, out *models.SupplierListOut) error {
+func (s *SupplierService) Search(in *models.SupplierSearchIn, out *models.SupplierListOut) error {
 	
 	info := "rpc supplier service search items"
 
@@ -83,7 +83,7 @@ func (s *SupplierServiceRpc) Search(in *models.SupplierSearchIn, out *models.Sup
 	return nil
 }
 
-func (s *SupplierServiceRpc) Item(in *models.SupplierItemIn, out *models.SupplierOut) error {
+func (s *SupplierService) Item(in *models.SupplierItemIn, out *models.SupplierOut) error {
 	
 	info := "rpc supplier service get item"
 
@@ -122,7 +122,7 @@ func (s *SupplierServiceRpc) Item(in *models.SupplierItemIn, out *models.Supplie
 	return nil
 }
 
-func (s *SupplierServiceRpc) Create(in *models.SupplierCreateIn, out *models.SupplierOut) error {
+func (s *SupplierService) Create(in *models.SupplierCreateIn, out *models.SupplierOut) error {
 	
 	info := "rpc supplier service create item"
 
@@ -162,7 +162,7 @@ func (s *SupplierServiceRpc) Create(in *models.SupplierCreateIn, out *models.Sup
 	return nil
 }
 
-func (s *SupplierServiceRpc) Update(in *models.SupplierUpdateIn, out *models.SupplierOut) error {
+func (s *SupplierService) Update(in *models.SupplierUpdateIn, out *models.SupplierOut) error {
 	
 	info := "rpc supplier service update item"
 
@@ -190,7 +190,7 @@ func (s *SupplierServiceRpc) Update(in *models.SupplierUpdateIn, out *models.Sup
 			Phone2:      sql.NullString{String: in.Phone2, Valid: in.Phone2 != ""},
 			Lat:         in.Lat,
 			Lon:         in.Lon,
-			Status:      models.SupplierStatusFromString(in.Status),
+			Status: 	 models.SupplierStatus(in.Status),
 			Description: sql.NullString{String: in.Description, Valid: in.Description != ""},
 			UpdatedBy:   sql.NullInt64{Int64: in.UpdatedBy, Valid: true},
 		}
@@ -214,7 +214,7 @@ func (s *SupplierServiceRpc) Update(in *models.SupplierUpdateIn, out *models.Sup
 	return nil
 }
 
-func (s *SupplierServiceRpc) Delete(in *models.SupplierDeleteIn, out *time.Time) error {
+func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *time.Time) error {
 	
 	info := "rpc supplier service delete item"
 
@@ -254,7 +254,7 @@ func (s *SupplierServiceRpc) Delete(in *models.SupplierDeleteIn, out *time.Time)
 	return nil
 }
 
-func (s *SupplierServiceRpc) GetProducts(in *models.SupplierProductsIn, out *[]models.SupplierProductOut) error {
+func (s *SupplierService) GetProducts(in *models.SupplierProductsIn, out *[]models.SupplierProductOut) error {
 	
 	info := "rpc supplier service get products"
 

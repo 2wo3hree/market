@@ -52,16 +52,19 @@ func SetServer(repo repository.SupplierRepository, cfg configcore.ServerConfig, 
 	} else {
 
 		supplierService := services.NewSupplierService(repo, logger) // services for our RPC server
-		heathService := services.NewHealthService(logger) // manual health check if our server works or not
+		healthService := services.NewHealthService(logger) // manual health check if our server works or not
 		srv := rpc.NewServer() // default RPC server (RPC and jRPC)
 		
-		// service register in server
+
+
 		err := srv.Register(supplierService)
+		// err := srv.RegisterName("SupplierService", supplierService)
 		if err != nil {
 			logger.Fatal("error register supplier rpc server methods", zap.Error(err))
 			return nil, err
 		}
-		err = srv.Register(heathService)
+		err = srv.Register(healthService)
+		// err = srv.RegisterName("HealthService", healthService)
 		if err != nil {
 			logger.Fatal("error register supplier health rpc server methods", zap.Error(err))
 			return nil, err

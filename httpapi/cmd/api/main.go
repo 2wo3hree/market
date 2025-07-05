@@ -11,6 +11,7 @@ import (
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/godecoder"
 	"github.com/market/tools/pkg/httptools"
+	"go.uber.org/zap"
 
 	"httpapi/internal/clients"
 	"httpapi/internal/config"
@@ -30,6 +31,9 @@ func main() {
 	// Создаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
 
+
+	logger.Info("Hi")
+
 	// инициализация rpc/grpc клиентов к сервисам
 	servicesClients := clients.NewServicesClients()
 	wg := &sync.WaitGroup{}
@@ -38,30 +42,45 @@ func main() {
 	go func() {
 		defer wg.Done()
 
-		// set rpc/grpc client for catalog
-		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		// // set rpc/grpc client for catalog
+		// catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		// if err != nil {
+		// 	log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+		// }
+
+		// servicesClients.SetCatalogService(catalogClient)
+		// servicesClients.SetHealthService(healthClient)
+
+		// authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
+		// if err != nil {
+		// 	log.Panic("can't start rpc/grpc clients for connect auth server", err)
+		// }
+
+		// servicesClients.SetAuthService(authClient)
+		// servicesClients.SetAuthHealthService(authHealthClient)
+
+		// warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		// if err != nil {
+		// 	log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+		// }
+
+		// servicesClients.SetWarehouseService(warehouseClient)
+		// servicesClients.SetHealthServiceW(healthClientWarehouse)
+
+		logger.Info("Supplier connection config", 
+			zap.String("host", cfg.SupplierServiceConfig.ServerHost),
+			zap.String("port", cfg.SupplierServiceConfig.ServerPort),
+			zap.String("type", cfg.SupplierServiceConfig.ServerType))
+
+		// set rpc/grpc client for supplier
+		supplierClient, supplierHealthClient, err := clients.SetSupplierClient(cfg.SupplierServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+			log.Panic("Can't start rpc/grpc clients for connect supplier server", err)
 		}
 
-		servicesClients.SetCatalogService(catalogClient)
-		servicesClients.SetHealthService(healthClient)
+		servicesClients.SetSupplierService(supplierClient)
+		servicesClients.SetSupplierHealthService(supplierHealthClient)
 
-		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
-		if err != nil {
-			log.Panic("can't start rpc/grpc clients for connect auth server", err)
-		}
-
-		servicesClients.SetAuthService(authClient)
-		servicesClients.SetAuthHealthService(authHealthClient)
-
-		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
-		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
-		}
-
-		servicesClients.SetWarehouseService(warehouseClient)
-		servicesClients.SetHealthServiceW(healthClientWarehouse)
 	}()
 	wg.Wait()
 
@@ -99,7 +118,7 @@ func main() {
 	// добавляем роуты для экземпляра сервера
 	server.AddSwaggerRoute(webServer)
 	
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	// server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
 	
 	// Create supplier health handler
 	supplierHealthHandler := handlersSupplier.NewSupplierHealthHandlers(
@@ -122,6 +141,16 @@ func main() {
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 
 	// запуск публичного web-сервера
+
+	
+	
+	for _, route := range webServer.Stack() {
+		for _, r := range route {
+			logger.Info(fmt.Sprintf("%s %s\n", r.Method, r.Path))
+		}
+	}
+
+
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
 	if err := webServer.Listen(addr); err != nil {
 		log.Panic(err)

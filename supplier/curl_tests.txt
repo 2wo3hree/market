@@ -1,0 +1,113 @@
+# From host machine
+curl -X GET http://localhost:8080/v1/supplier/ping
+# Should return {"success":true}
+
+# Test supplier creation
+curl -X PUT http://localhost:8080/v1/supplier/suppliers \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Test Supplier",
+    "address": "Moscow",
+    "phone1": "+79991234567",
+    "status": 1,
+    "created_by": 1
+  }'
+
+
+
+
+
+MANUAL
+
+# Health check
+curl -X GET http://localhost:8080/v1/supplier/ping/
+
+
+1. Create Supplier (PUT)
+
+curl -X PUT http://localhost:8080/v1/supplier/suppliers \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "New Supplier",
+    "address": "SPb",
+    "phone1": "+79997654321",
+    "status": 1,
+    "created_by": 1
+  }'
+
+
+2. Get Supplier
+
+curl http://localhost:8080/v1/supplier/suppliers/1
+
+
+3. Update Supplier
+
+curl -X PUT http://localhost:8080/v1/supplier/suppliers/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": 2,
+    "updated_by": 1
+  }'
+
+
+4. Delete Supplier
+
+curl -X DELETE http://localhost:8080/v1/supplier/suppliers/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "deleted_by": 1
+  }'
+
+Supplier routes:
+23:28.155Z","msg":"GET /v1/supplier/swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/suppliers/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/ping\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /swagger/*\n"}
+
+All routes:
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.060Z","msg":"Hi"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.061Z","msg":"Supplier connection config","host":"supplier","port":"9542","type":"rpc"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.148Z","msg":"supplier client started","host":"supplier","port":"9542","protocol":"rpc"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.149Z","msg":"http server started","host":"localhost","port":"8080"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/suppliers/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/ping\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/catalog/category/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/catalog/ping\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/auth/user/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/auth/ping\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/warehouse/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/warehouse/ping\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /v1/supplier/swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /swagger/*\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/supplier/suppliers/search\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/catalog/category/search\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/auth/user/search\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/warehouse/search\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/supplier/suppliers\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/supplier/suppliers/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/catalog/category\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/catalog/category/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/auth/user\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/auth/user/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/warehouse\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/warehouse/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/supplier/suppliers/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/catalog/category/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/auth/user/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/warehouse/:id<int>\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"CONNECT /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"OPTIONS /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"TRACE /\n"}
+http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PATCH /\n"}
