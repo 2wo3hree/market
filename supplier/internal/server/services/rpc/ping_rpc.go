@@ -1,9 +1,7 @@
 package rpc
 
 import (
-	"context"
 	"supplier/internal/models"
-
 	"go.uber.org/zap"
 )
 
@@ -15,7 +13,8 @@ func NewHealthService(logger *zap.Logger) *HealthService {
 	return &HealthService{logger: logger}
 }
 
-func (h *HealthService) Ping(ctx context.Context, in *models.PingIn, out *models.PingOut) error {
+// Must use this exact signature for RPC to work
+func (h *HealthService) PingGrpc(in *models.PingIn, out *models.PingOut) error {
 	h.logger.Debug("Health check request received")
 	out.Data = true
 	return nil

@@ -9,7 +9,7 @@ import (
 	"supplier/internal/models"
 )
 
-const DefaultRepositoryTimeout = 2 * time.Second
+const DefaultRepositoryTimeout = 10 * time.Second
 
 // SupplierRepository handles layer operations for suppliers
 type SupplierRepository interface {

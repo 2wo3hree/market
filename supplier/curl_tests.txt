@@ -1,113 +1,83 @@
-# From host machine
-curl -X GET http://localhost:8080/v1/supplier/ping
-# Should return {"success":true}
+# For both containers:
+docker-compose down && docker-compose up --build
 
-# Test supplier creation
+# CONNECTION CHECK ============================================================
+docker exec -it http-api ping supplier
+
+# HEALTH CHECK ================================================================
+curl -X GET http://localhost:8080/v1/supplier/ping
+# Result 
+{"success":true}
+
+# CREATE CHECK ================================================================
 curl -X PUT http://localhost:8080/v1/supplier/suppliers \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Test Supplier",
     "address": "Moscow",
     "phone1": "+79991234567",
+    "lat": "55.7558",
+    "lon": "37.6173",
     "status": 1,
     "created_by": 1
   }'
+# Result 
+{"item":{"id":1,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-05T23:28:26.648736Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false},"deleted_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"deleted_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
 
+# GET SUPPLIER ================================================================
+curl -X GET http://localhost:8080/v1/supplier/suppliers/1
+# Result 
+{"item":{"id":1,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-05T23:28:26.648736Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false},"deleted_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"deleted_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
 
-
-
-
-MANUAL
-
-# Health check
-curl -X GET http://localhost:8080/v1/supplier/ping/
-
-
-1. Create Supplier (PUT)
-
-curl -X PUT http://localhost:8080/v1/supplier/suppliers \
+# SEARCH SUPPLIERS ============================================================
+curl -X POST http://localhost:8080/v1/supplier/suppliers/search \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "New Supplier",
-    "address": "SPb",
-    "phone1": "+79997654321",
-    "status": 1,
-    "created_by": 1
+    "name": "Test",
+    "limit": 10,
+    "offset": 0
   }'
+# Result   
+{"data":[{"id":1,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-05T23:28:26.648736Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false},"deleted_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"deleted_by":{"Int64":0,"Valid":false}}],"information":{"total":0}}
+
+docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 1;"
+
+Shows:
+ id |     name      | address |    phone1    | phone2 |   lat   |   lon   | status | description |          created_at           | created_by | updated_at | updated_by | deleted_at | deleted_by 
+----+---------------+---------+--------------+--------+---------+---------+--------+-------------+-------------------------------+------------+------------+------------+------------+------------
+  1 | Test Supplier | Moscow  | +79991234567 |        | 55.7558 | 37.6173 |      1 |             | 2025-07-05 23:28:26.648736+00 |          1 |            |            |            |           
+(1 row)
 
 
-2. Get Supplier
-
-curl http://localhost:8080/v1/supplier/suppliers/1
-
-
-3. Update Supplier
-
-curl -X PUT http://localhost:8080/v1/supplier/suppliers/1 \
+# UPDATE SUPPLIER ============================================================
+curl -v -X PUT http://localhost:8080/v1/supplier/suppliers/1 \
   -H "Content-Type: application/json" \
-  -d '{
-    "status": 2,
-    "updated_by": 1
-  }'
+  -d '{"status": 2, "updated_by": 1}'
+# Result 
+{"message":"context deadline exceeded"}
 
-
-4. Delete Supplier
-
-curl -X DELETE http://localhost:8080/v1/supplier/suppliers/1 \
+# DELETE SUPPLIER ============================================================
+curl -v -X DELETE http://localhost:8080/v1/supplier/suppliers/1 \
   -H "Content-Type: application/json" \
-  -d '{
-    "deleted_by": 1
-  }'
+  -d '{"deleted_by": 1}'
+# Result 
+{"message":"internal error"}
 
-Supplier routes:
-23:28.155Z","msg":"GET /v1/supplier/swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/suppliers/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/ping\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /swagger/*\n"}
+# Check db for changes
+docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT id, status, updated_at, updated_by FROM suppliers WHERE id = 1;"
 
-All routes:
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.060Z","msg":"Hi"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.061Z","msg":"Supplier connection config","host":"supplier","port":"9542","type":"rpc"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.148Z","msg":"supplier client started","host":"supplier","port":"9542","protocol":"rpc"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.149Z","msg":"http server started","host":"localhost","port":"8080"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/suppliers/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/supplier/ping\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/catalog/category/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/catalog/ping\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/auth/user/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/auth/ping\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/warehouse/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"GET /v1/warehouse/ping\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /v1/supplier/swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"HEAD /swagger/*\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/supplier/suppliers/search\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/catalog/category/search\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/auth/user/search\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"POST /v1/warehouse/search\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/supplier/suppliers\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/supplier/suppliers/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/catalog/category\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/catalog/category/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/auth/user\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/auth/user/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/warehouse\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PUT /v1/warehouse/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/supplier/suppliers/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/catalog/category/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/auth/user/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"DELETE /v1/warehouse/:id<int>\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"CONNECT /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"OPTIONS /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"TRACE /\n"}
-http-api  | {"level":"info","ts":"2025-07-04T21:23:28.155Z","msg":"PATCH /\n"}
+ id | status | updated_at | updated_by 
+----+--------+------------+------------
+  1 |      1 |            |           
+(1 row)
+
+
+After cruds:
+
+docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 1;"
+
+s1nray@Katamaran:~/Desktop/market2/market_system_2$ docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 1;"
+ id |     name      | address |    phone1    | phone2 |   lat   |   lon   | status | description |          created_at           | created_by | updated_at | updated_by | deleted_at | deleted_by 
+----+---------------+---------+--------------+--------+---------+---------+--------+-------------+-------------------------------+------------+------------+------------+------------+------------
+  1 | Test Supplier | Moscow  | +79991234567 |        | 55.7558 | 37.6173 |      1 |             | 2025-07-05 23:28:26.648736+00 |          1 |            |            |            |           
+(1 row)

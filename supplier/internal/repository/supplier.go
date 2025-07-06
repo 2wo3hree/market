@@ -304,90 +304,25 @@ func (br *supplierRepository) Update(ctx context.Context, supplier *models.Suppl
     return result, err
 }
 
-// Delete performs a soft delete of the supplier and its associated products
-func (br *supplierRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
-    if ctx.Err() != nil {
-        return nil, ctx.Err()
-    }
-    
+func (r *supplierRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
     var deletedAt time.Time
     
-    err := br.WithTx(ctx, func(ctx context.Context) error {
-        // First check if supplier exists and isn't already deleted
-        var exists bool
-        
-        existingSupplierQuery := `
-            SELECT EXISTS(
-                SELECT 1 
-                FROM suppliers 
-                WHERE id=$1 AND deleted_at IS NULL
-            )
-        `
-
-        err := br.GetDb(ctx).QueryRow(ctx,
-            existingSupplierQuery,
-            id,
-        ).Scan(&exists)
-
-        if err != nil {
-            return errorm.Wrap(errorm.StatusDatabaseScanRecordError, 
-                fmt.Errorf("check supplier exists: %w", err))
-        }
-        if !exists {
-            return errorm.Wrap(errorm.StatusItemNotFound, 
-                fmt.Errorf("supplier %d not found or already deleted", id))
-        }
-
-        // Soft delete associated products first
-        softDelProductsQuery := `
-            UPDATE supplier_products 
-            SET deleted_at=CURRENT_TIMESTAMP, deleted_by=$1 
-            WHERE supplier_id=$2 AND deleted_at IS NULL
-        `
-
-        _, err = br.GetDb(ctx).Exec(ctx,
-            softDelProductsQuery,
-            deletedBy, 
-            id,
-        )
-        if err != nil {
-            return errorm.Wrap(errorm.StatusDatabaseScanRecordError, 
-                fmt.Errorf("delete supplier products: %w", err))
-        }
-
-        // Soft delete the supplier
-        softDelQuery := `
-            UPDATE suppliers SET 
-                deleted_at=CURRENT_TIMESTAMP, 
-                deleted_by=$1,
-                status=$2
-             WHERE id=$3 AND deleted_at IS NULL 
-             RETURNING deleted_at
-        `
-
-        err = br.GetDb(ctx).QueryRow(ctx,
-            softDelQuery,
-            deletedBy,
-            models.StatusDeleted,
-            id,
-        ).Scan(&deletedAt)
-
-        if err != nil {
-            return errorm.Wrap(errorm.StatusDatabaseScanRecordError, 
-                fmt.Errorf("delete supplier: %w", err))
-        }
-
-        return nil
-    })
+    // Simple update without transaction
+    err := r.GetDb(ctx).QueryRow(ctx, `
+        UPDATE suppliers SET 
+            deleted_at = NOW(),
+            deleted_by = $1,
+            status = $2
+        WHERE id = $3
+        RETURNING deleted_at
+    `, deletedBy, models.StatusDeleted, id).Scan(&deletedAt)
 
     if err != nil {
-        return nil, err
+        if errors.Is(err, pgx.ErrNoRows) {
+            return nil, fmt.Errorf("supplier not found")
+        }
+        return nil, fmt.Errorf("database error: %w", err)
     }
-
-    br.logger.Info("Supplier soft deleted",
-        zap.Int64("supplier_id", id),
-        zap.Int64("deleted_by", deletedBy),
-        zap.Time("deleted_at", deletedAt))
 
     return &deletedAt, nil
 }
