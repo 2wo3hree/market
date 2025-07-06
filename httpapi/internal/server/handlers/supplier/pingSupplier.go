@@ -54,14 +54,19 @@ func (h *SupplierHealthHandlers) PingSupplierServer(c *fiber.Ctx) (interface{}, 
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
 
-	result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
-	if err != nil {
-		h.logger.Error(info, 
-			zap.Error(err),
-			zap.String("path", c.Path()),
-		)
-		return false, err
+	var lastErr error
+	for i := 0; i < 3; i++ {
+		result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
+		if err == nil {
+			return httptools.NewSuccessResponse(result.Data), nil
+		}
+		lastErr = err
+		time.Sleep(100 * time.Millisecond) // small delay between retries
 	}
 
-	return httptools.NewSuccessResponse(result.Data), nil
+	h.logger.Error(info, 
+		zap.Error(lastErr),
+		zap.String("path", c.Path()),
+	)
+	return httptools.NewSuccessResponse(false), lastErr
 }

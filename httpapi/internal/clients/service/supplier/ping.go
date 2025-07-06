@@ -36,7 +36,7 @@ func (c *supplierHealthClient) Ping(ctx context.Context, in *models.PingIn) (*mo
 		defer close(chErr)
 
 		reply := new(models.PingOut)
-		err := c.client.Call("HealthService.Ping", in, reply)
+		err := c.client.Call("HealthService.PingGrpc", in, reply)
 
 		if err != nil {
 			chErr <- err
