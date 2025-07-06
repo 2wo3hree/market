@@ -1,0 +1,101 @@
+package repository
+
+import (
+	"context"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/market/tools/pkg/dbtools"
+	errorm "github.com/market/tools/pkg/helpers"
+	sq "github.com/n-r-w/squirrel"
+	"go.uber.org/zap"
+
+	"store/internal/models"
+)
+
+// storeRepository структура для сущности категории или подкатегории товара
+type storeRepository struct {
+	dbtools.TxRepository
+	logger *zap.Logger
+}
+
+func NewStoreRepository(db *pgxpool.Pool, logger *zap.Logger) *storeRepository {
+	return &storeRepository{
+		TxRepository: dbtools.NewTxRepository(db),
+		logger:       logger,
+	}
+}
+
+func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilter) ([]*models.Store, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
+
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+
+	// устанавливаем обязательные параметры для фильтрации запроса
+	sqEq := make(sq.Eq)
+	if filter.Status != "" {
+		sqEq["status"] = filter.Status
+	}
+
+	sqLike := make(sq.Like)
+	if filter.Name != "" {
+		sqLike["name"] = "%" + filter.Name + "%"
+	}
+	if filter.Address != "" {
+		sqLike["address"] = "%" + filter.Address + "%"
+	}
+
+	// устанавливаем не обязательные параметры для фильтрации запроса
+	if filter.Phone1 != nil {
+		sqEq["phone1"] = filter.Phone1
+	}
+	if filter.Phone2 != nil {
+		sqEq["phone2"] = filter.Phone2
+	}
+
+	if filter.Lat != nil && *filter.Lat != "" {
+		sqLike["lat"] = "%" + *filter.Lat + "%"
+	}
+	if filter.Lng != nil && *filter.Lng != "" {
+		sqLike["lng"] = "%" + *filter.Lng + "%"
+	}
+
+	// строим запрос
+	selectQuery := sqPsql.Select("id", "name", "adress", "phone1", "phone2", "lat",
+		"lng", "status", "created_at", "created_by", "updated_at", "updated_by", "deleted_at",
+		"deleted_by").
+		From("stores").
+		Where(sqEq).
+		Where(sqLike).
+		Where(sq.Eq{"deleted_at": nil})
+
+	if filter.OrderBy != "" {
+		selectQuery = selectQuery.OrderBy(filter.OrderBy)
+	}
+
+	// добавляем пагинацию в запрос и преобразуем его в sql формат
+	query, args, err := selectQuery.Limit(filter.GetLimit()).Offset(filter.GetOffset()).ToSql()
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	}
+
+	rows, err := s.GetDb(ctxDb).Query(ctxDb, query, args...)
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseMakeQueryError, err)
+
+	}
+	defer rows.Close()
+
+	result := make([]*models.Store, 0)
+	for rows.Next() {
+		item := &models.Store{}
+		if err = rows.Scan(&item.Id, &item.Name, &item.Adress, &item.Phone1, &item.Phone2,
+			&item.Lat, &item.Lng, &item.Status, &item.CreatedAt, &item.CreatedBy,
+			&item.UpdatedAt, &item.UpdatedBy); err != nil {
+			return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+		}
+		result = append(result, item)
+	}
+
+	return result, nil
+}

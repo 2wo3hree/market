@@ -2,13 +2,14 @@
 // versions:
 // 	protoc-gen-go v1.36.6
 // 	protoc        v3.21.12
-// source: store/store.proto
+// source: tools/pkg/store/store.proto
 
-package store_proto
+package store
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -22,24 +23,24 @@ const (
 )
 
 type StoreSearchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Address       string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
-	Phone1        int64                  `protobuf:"varint,3,opt,name=phone1,proto3" json:"phone1,omitempty"`
-	Phone2        int64                  `protobuf:"varint,4,opt,name=phone2,proto3" json:"phone2,omitempty"`
-	Lat           string                 `protobuf:"bytes,5,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           string                 `protobuf:"bytes,6,opt,name=lng,proto3" json:"lng,omitempty"`
-	Status        string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
-	OrderBy       string                 `protobuf:"bytes,8,opt,name=orderBy,proto3" json:"orderBy,omitempty"`
-	Limit         int64                  `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
-	Offset        int64                  `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Name          string                  `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                  `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Status        string                  `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	OrderBy       string                  `protobuf:"bytes,4,opt,name=orderBy,proto3" json:"orderBy,omitempty"`
+	Phone1        *wrapperspb.Int64Value  `protobuf:"bytes,5,opt,name=phone1,proto3" json:"phone1,omitempty"`
+	Phone2        *wrapperspb.Int64Value  `protobuf:"bytes,6,opt,name=phone2,proto3" json:"phone2,omitempty"`
+	Lat           *wrapperspb.StringValue `protobuf:"bytes,7,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           *wrapperspb.StringValue `protobuf:"bytes,8,opt,name=lng,proto3" json:"lng,omitempty"`
+	Limit         int64                   `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
+	Offset        int64                   `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StoreSearchRequest) Reset() {
 	*x = StoreSearchRequest{}
-	mi := &file_store_store_proto_msgTypes[0]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -51,7 +52,7 @@ func (x *StoreSearchRequest) String() string {
 func (*StoreSearchRequest) ProtoMessage() {}
 
 func (x *StoreSearchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[0]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -64,7 +65,7 @@ func (x *StoreSearchRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreSearchRequest.ProtoReflect.Descriptor instead.
 func (*StoreSearchRequest) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{0}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *StoreSearchRequest) GetName() string {
@@ -81,34 +82,6 @@ func (x *StoreSearchRequest) GetAddress() string {
 	return ""
 }
 
-func (x *StoreSearchRequest) GetPhone1() int64 {
-	if x != nil {
-		return x.Phone1
-	}
-	return 0
-}
-
-func (x *StoreSearchRequest) GetPhone2() int64 {
-	if x != nil {
-		return x.Phone2
-	}
-	return 0
-}
-
-func (x *StoreSearchRequest) GetLat() string {
-	if x != nil {
-		return x.Lat
-	}
-	return ""
-}
-
-func (x *StoreSearchRequest) GetLng() string {
-	if x != nil {
-		return x.Lng
-	}
-	return ""
-}
-
 func (x *StoreSearchRequest) GetStatus() string {
 	if x != nil {
 		return x.Status
@@ -121,6 +94,34 @@ func (x *StoreSearchRequest) GetOrderBy() string {
 		return x.OrderBy
 	}
 	return ""
+}
+
+func (x *StoreSearchRequest) GetPhone1() *wrapperspb.Int64Value {
+	if x != nil {
+		return x.Phone1
+	}
+	return nil
+}
+
+func (x *StoreSearchRequest) GetPhone2() *wrapperspb.Int64Value {
+	if x != nil {
+		return x.Phone2
+	}
+	return nil
+}
+
+func (x *StoreSearchRequest) GetLat() *wrapperspb.StringValue {
+	if x != nil {
+		return x.Lat
+	}
+	return nil
+}
+
+func (x *StoreSearchRequest) GetLng() *wrapperspb.StringValue {
+	if x != nil {
+		return x.Lng
+	}
+	return nil
 }
 
 func (x *StoreSearchRequest) GetLimit() int64 {
@@ -146,7 +147,7 @@ type StoreSearchResponse struct {
 
 func (x *StoreSearchResponse) Reset() {
 	*x = StoreSearchResponse{}
-	mi := &file_store_store_proto_msgTypes[1]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -158,7 +159,7 @@ func (x *StoreSearchResponse) String() string {
 func (*StoreSearchResponse) ProtoMessage() {}
 
 func (x *StoreSearchResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[1]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -171,7 +172,7 @@ func (x *StoreSearchResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreSearchResponse.ProtoReflect.Descriptor instead.
 func (*StoreSearchResponse) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{1}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *StoreSearchResponse) GetData() []*StoreResponse {
@@ -201,7 +202,7 @@ type StoreResponse struct {
 
 func (x *StoreResponse) Reset() {
 	*x = StoreResponse{}
-	mi := &file_store_store_proto_msgTypes[2]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -213,7 +214,7 @@ func (x *StoreResponse) String() string {
 func (*StoreResponse) ProtoMessage() {}
 
 func (x *StoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[2]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -226,7 +227,7 @@ func (x *StoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreResponse.ProtoReflect.Descriptor instead.
 func (*StoreResponse) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{2}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *StoreResponse) GetId() int64 {
@@ -322,7 +323,7 @@ type StoreItemRequest struct {
 
 func (x *StoreItemRequest) Reset() {
 	*x = StoreItemRequest{}
-	mi := &file_store_store_proto_msgTypes[3]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -334,7 +335,7 @@ func (x *StoreItemRequest) String() string {
 func (*StoreItemRequest) ProtoMessage() {}
 
 func (x *StoreItemRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[3]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -347,7 +348,7 @@ func (x *StoreItemRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreItemRequest.ProtoReflect.Descriptor instead.
 func (*StoreItemRequest) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{3}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *StoreItemRequest) GetId() int64 {
@@ -372,7 +373,7 @@ type StoreCreateRequest struct {
 
 func (x *StoreCreateRequest) Reset() {
 	*x = StoreCreateRequest{}
-	mi := &file_store_store_proto_msgTypes[4]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -384,7 +385,7 @@ func (x *StoreCreateRequest) String() string {
 func (*StoreCreateRequest) ProtoMessage() {}
 
 func (x *StoreCreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[4]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -397,7 +398,7 @@ func (x *StoreCreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreCreateRequest.ProtoReflect.Descriptor instead.
 func (*StoreCreateRequest) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{4}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *StoreCreateRequest) GetName() string {
@@ -466,7 +467,7 @@ type StoreUpdateRequest struct {
 
 func (x *StoreUpdateRequest) Reset() {
 	*x = StoreUpdateRequest{}
-	mi := &file_store_store_proto_msgTypes[5]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -478,7 +479,7 @@ func (x *StoreUpdateRequest) String() string {
 func (*StoreUpdateRequest) ProtoMessage() {}
 
 func (x *StoreUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[5]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -491,7 +492,7 @@ func (x *StoreUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreUpdateRequest.ProtoReflect.Descriptor instead.
 func (*StoreUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{5}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *StoreUpdateRequest) GetId() int64 {
@@ -567,7 +568,7 @@ type StoreDeleteRequest struct {
 
 func (x *StoreDeleteRequest) Reset() {
 	*x = StoreDeleteRequest{}
-	mi := &file_store_store_proto_msgTypes[6]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -579,7 +580,7 @@ func (x *StoreDeleteRequest) String() string {
 func (*StoreDeleteRequest) ProtoMessage() {}
 
 func (x *StoreDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[6]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -592,7 +593,7 @@ func (x *StoreDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreDeleteRequest.ProtoReflect.Descriptor instead.
 func (*StoreDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{6}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *StoreDeleteRequest) GetId() int64 {
@@ -618,7 +619,7 @@ type StoreDeleteResponse struct {
 
 func (x *StoreDeleteResponse) Reset() {
 	*x = StoreDeleteResponse{}
-	mi := &file_store_store_proto_msgTypes[7]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -630,7 +631,7 @@ func (x *StoreDeleteResponse) String() string {
 func (*StoreDeleteResponse) ProtoMessage() {}
 
 func (x *StoreDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_store_store_proto_msgTypes[7]
+	mi := &file_tools_pkg_store_store_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -643,7 +644,7 @@ func (x *StoreDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StoreDeleteResponse.ProtoReflect.Descriptor instead.
 func (*StoreDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{7}
+	return file_tools_pkg_store_store_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StoreDeleteResponse) GetTime() string {
@@ -653,20 +654,20 @@ func (x *StoreDeleteResponse) GetTime() string {
 	return ""
 }
 
-var File_store_store_proto protoreflect.FileDescriptor
+var File_tools_pkg_store_store_proto protoreflect.FileDescriptor
 
-const file_store_store_proto_rawDesc = "" +
+const file_tools_pkg_store_store_proto_rawDesc = "" +
 	"\n" +
-	"\x11store/store.proto\x12\x05store\"\xf6\x01\n" +
+	"\x1btools/pkg/store/store.proto\x12\x05store\x1a\x1egoogle/protobuf/wrappers.proto\"\xec\x02\n" +
 	"\x12StoreSearchRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
 	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x16\n" +
-	"\x06phone1\x18\x03 \x01(\x03R\x06phone1\x12\x16\n" +
-	"\x06phone2\x18\x04 \x01(\x03R\x06phone2\x12\x10\n" +
-	"\x03lat\x18\x05 \x01(\tR\x03lat\x12\x10\n" +
-	"\x03lng\x18\x06 \x01(\tR\x03lng\x12\x16\n" +
-	"\x06status\x18\a \x01(\tR\x06status\x12\x18\n" +
-	"\aorderBy\x18\b \x01(\tR\aorderBy\x12\x14\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x18\n" +
+	"\aorderBy\x18\x04 \x01(\tR\aorderBy\x123\n" +
+	"\x06phone1\x18\x05 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone1\x123\n" +
+	"\x06phone2\x18\x06 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone2\x12.\n" +
+	"\x03lat\x18\a \x01(\v2\x1c.google.protobuf.StringValueR\x03lat\x12.\n" +
+	"\x03lng\x18\b \x01(\v2\x1c.google.protobuf.StringValueR\x03lng\x12\x14\n" +
 	"\x05limit\x18\t \x01(\x03R\x05limit\x12\x16\n" +
 	"\x06offset\x18\n" +
 	" \x01(\x03R\x06offset\"?\n" +
@@ -720,70 +721,76 @@ const file_store_store_proto_rawDesc = "" +
 	"\n" +
 	"UpdateGrpc\x12\x19.store.StoreUpdateRequest\x1a\x14.store.StoreResponse\"\x00\x12E\n" +
 	"\n" +
-	"DeleteGrpc\x12\x19.store.StoreDeleteRequest\x1a\x1a.store.StoreDeleteResponse\"\x00B)Z'github.com/market/tools/pkg/store.protob\x06proto3"
+	"DeleteGrpc\x12\x19.store.StoreDeleteRequest\x1a\x1a.store.StoreDeleteResponse\"\x00B8Z6github.com/market/tools/pkg/store/grpc/gen/store;storeb\x06proto3"
 
 var (
-	file_store_store_proto_rawDescOnce sync.Once
-	file_store_store_proto_rawDescData []byte
+	file_tools_pkg_store_store_proto_rawDescOnce sync.Once
+	file_tools_pkg_store_store_proto_rawDescData []byte
 )
 
-func file_store_store_proto_rawDescGZIP() []byte {
-	file_store_store_proto_rawDescOnce.Do(func() {
-		file_store_store_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_store_store_proto_rawDesc), len(file_store_store_proto_rawDesc)))
+func file_tools_pkg_store_store_proto_rawDescGZIP() []byte {
+	file_tools_pkg_store_store_proto_rawDescOnce.Do(func() {
+		file_tools_pkg_store_store_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_tools_pkg_store_store_proto_rawDesc), len(file_tools_pkg_store_store_proto_rawDesc)))
 	})
-	return file_store_store_proto_rawDescData
+	return file_tools_pkg_store_store_proto_rawDescData
 }
 
-var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
-var file_store_store_proto_goTypes = []any{
-	(*StoreSearchRequest)(nil),  // 0: store.StoreSearchRequest
-	(*StoreSearchResponse)(nil), // 1: store.StoreSearchResponse
-	(*StoreResponse)(nil),       // 2: store.StoreResponse
-	(*StoreItemRequest)(nil),    // 3: store.StoreItemRequest
-	(*StoreCreateRequest)(nil),  // 4: store.StoreCreateRequest
-	(*StoreUpdateRequest)(nil),  // 5: store.StoreUpdateRequest
-	(*StoreDeleteRequest)(nil),  // 6: store.StoreDeleteRequest
-	(*StoreDeleteResponse)(nil), // 7: store.StoreDeleteResponse
+var file_tools_pkg_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_tools_pkg_store_store_proto_goTypes = []any{
+	(*StoreSearchRequest)(nil),     // 0: store.StoreSearchRequest
+	(*StoreSearchResponse)(nil),    // 1: store.StoreSearchResponse
+	(*StoreResponse)(nil),          // 2: store.StoreResponse
+	(*StoreItemRequest)(nil),       // 3: store.StoreItemRequest
+	(*StoreCreateRequest)(nil),     // 4: store.StoreCreateRequest
+	(*StoreUpdateRequest)(nil),     // 5: store.StoreUpdateRequest
+	(*StoreDeleteRequest)(nil),     // 6: store.StoreDeleteRequest
+	(*StoreDeleteResponse)(nil),    // 7: store.StoreDeleteResponse
+	(*wrapperspb.Int64Value)(nil),  // 8: google.protobuf.Int64Value
+	(*wrapperspb.StringValue)(nil), // 9: google.protobuf.StringValue
 }
-var file_store_store_proto_depIdxs = []int32{
-	2, // 0: store.StoreSearchResponse.data:type_name -> store.StoreResponse
-	0, // 1: store.StoreGrpc.SearchGrpc:input_type -> store.StoreSearchRequest
-	3, // 2: store.StoreGrpc.ItemGrpc:input_type -> store.StoreItemRequest
-	4, // 3: store.StoreGrpc.CreateGrpc:input_type -> store.StoreCreateRequest
-	5, // 4: store.StoreGrpc.UpdateGrpc:input_type -> store.StoreUpdateRequest
-	6, // 5: store.StoreGrpc.DeleteGrpc:input_type -> store.StoreDeleteRequest
-	1, // 6: store.StoreGrpc.SearchGrpc:output_type -> store.StoreSearchResponse
-	2, // 7: store.StoreGrpc.ItemGrpc:output_type -> store.StoreResponse
-	2, // 8: store.StoreGrpc.CreateGrpc:output_type -> store.StoreResponse
-	2, // 9: store.StoreGrpc.UpdateGrpc:output_type -> store.StoreResponse
-	7, // 10: store.StoreGrpc.DeleteGrpc:output_type -> store.StoreDeleteResponse
-	6, // [6:11] is the sub-list for method output_type
-	1, // [1:6] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+var file_tools_pkg_store_store_proto_depIdxs = []int32{
+	8,  // 0: store.StoreSearchRequest.phone1:type_name -> google.protobuf.Int64Value
+	8,  // 1: store.StoreSearchRequest.phone2:type_name -> google.protobuf.Int64Value
+	9,  // 2: store.StoreSearchRequest.lat:type_name -> google.protobuf.StringValue
+	9,  // 3: store.StoreSearchRequest.lng:type_name -> google.protobuf.StringValue
+	2,  // 4: store.StoreSearchResponse.data:type_name -> store.StoreResponse
+	0,  // 5: store.StoreGrpc.SearchGrpc:input_type -> store.StoreSearchRequest
+	3,  // 6: store.StoreGrpc.ItemGrpc:input_type -> store.StoreItemRequest
+	4,  // 7: store.StoreGrpc.CreateGrpc:input_type -> store.StoreCreateRequest
+	5,  // 8: store.StoreGrpc.UpdateGrpc:input_type -> store.StoreUpdateRequest
+	6,  // 9: store.StoreGrpc.DeleteGrpc:input_type -> store.StoreDeleteRequest
+	1,  // 10: store.StoreGrpc.SearchGrpc:output_type -> store.StoreSearchResponse
+	2,  // 11: store.StoreGrpc.ItemGrpc:output_type -> store.StoreResponse
+	2,  // 12: store.StoreGrpc.CreateGrpc:output_type -> store.StoreResponse
+	2,  // 13: store.StoreGrpc.UpdateGrpc:output_type -> store.StoreResponse
+	7,  // 14: store.StoreGrpc.DeleteGrpc:output_type -> store.StoreDeleteResponse
+	10, // [10:15] is the sub-list for method output_type
+	5,  // [5:10] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
-func init() { file_store_store_proto_init() }
-func file_store_store_proto_init() {
-	if File_store_store_proto != nil {
+func init() { file_tools_pkg_store_store_proto_init() }
+func file_tools_pkg_store_store_proto_init() {
+	if File_tools_pkg_store_store_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_store_proto_rawDesc), len(file_store_store_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tools_pkg_store_store_proto_rawDesc), len(file_tools_pkg_store_store_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_store_store_proto_goTypes,
-		DependencyIndexes: file_store_store_proto_depIdxs,
-		MessageInfos:      file_store_store_proto_msgTypes,
+		GoTypes:           file_tools_pkg_store_store_proto_goTypes,
+		DependencyIndexes: file_tools_pkg_store_store_proto_depIdxs,
+		MessageInfos:      file_tools_pkg_store_store_proto_msgTypes,
 	}.Build()
-	File_store_store_proto = out.File
-	file_store_store_proto_goTypes = nil
-	file_store_store_proto_depIdxs = nil
+	File_tools_pkg_store_store_proto = out.File
+	file_tools_pkg_store_store_proto_goTypes = nil
+	file_tools_pkg_store_store_proto_depIdxs = nil
 }

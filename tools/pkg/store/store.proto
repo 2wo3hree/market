@@ -2,7 +2,9 @@ syntax = "proto3";
 
 package store;
 
-option go_package = "github.com/market/tools/pkg/store.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "github.com/market/tools/pkg/store/grpc/gen/store;store";
 
 service StoreGrpc {
  rpc SearchGrpc(StoreSearchRequest) returns (StoreSearchResponse) {}
@@ -15,12 +17,12 @@ service StoreGrpc {
 message StoreSearchRequest {
     string name = 1;
     string address = 2;
-    int64 phone1 = 3;
-    int64 phone2 = 4;
-    string lat = 5;
-    string lng = 6;
-    string status = 7;
-    string orderBy = 8;
+    string status = 3;
+    string orderBy = 4;
+    google.protobuf.Int64Value phone1 = 5;
+    google.protobuf.Int64Value phone2 = 6;
+    google.protobuf.StringValue lat = 7;
+    google.protobuf.StringValue lng = 8;
     int64 limit = 9;
     int64 offset = 10;
 }

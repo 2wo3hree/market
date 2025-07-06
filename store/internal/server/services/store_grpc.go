@@ -1,0 +1,71 @@
+package services
+
+import (
+	"context"
+	"time"
+
+	"go.uber.org/zap"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	errors "github.com/market/tools/pkg/helpers"
+	"github.com/market/tools/pkg/httptools"
+	pb "github.com/market/tools/pkg/store/grpc/gen/store"
+
+	"store/internal/models"
+	"store/internal/repository"
+)
+
+const DefaultServiceTimeout = 3 * time.Second
+const DiffTimeout = 500 * time.Microsecond
+
+type StoreServiceGrpc struct {
+	pb.UnimplementedStoreGrpcServer
+	repo   repository.StoreRepository
+	logger *zap.Logger
+}
+
+func NewStoreServiceGrpc(repo repository.StoreRepository, logger *zap.Logger) *StoreServiceGrpc {
+	return &StoreServiceGrpc{
+		UnimplementedStoreGrpcServer: pb.UnimplementedStoreGrpcServer{},
+		repo:                         repo,
+		logger:                       logger,
+	}
+}
+
+func (s *StoreServiceGrpc) SearchGrpc(ctx context.Context, request *pb.StoreSearchRequest) (*pb.StoreSearchResponse, error) {
+	info := "grpc store service search store"
+
+	if request == nil {
+		s.logger.Warn(
+			info,
+			zap.String("error", errors.StatusInvalidArgumentError),
+			zap.Any("request", request),
+		)
+
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
+
+	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
+	defer cancel()
+
+	ch := make(chan *[]*models.Store)
+	chErr := make(chan error)
+
+	go func() {
+		defer close(ch)
+		defer close(chErr)
+
+		result, err := s.repo.Search(ctxRepo, toStoreSearchRequest(request))
+		if err != nil {
+			chErr <- err
+			return
+		}
+		ch <- &result
+		return
+	}()
+
+	items, err := httptools.SelectChannels[[]*models.Store](ctx, ch, chErr, info, request, s.logger)
+
+	return convertToSearchResponse(items), err
+}
