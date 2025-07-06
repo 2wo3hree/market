@@ -10,7 +10,7 @@ type Stores []*Store
 type Store struct {
 	Id        int64         `json:"id"`
 	Name      string        `json:"name"`
-	Adress    string        `json:"adress"`
+	Address   string        `json:"address"`
 	Phone1    int64         `json:"phone1"`
 	Phone2    int64         `json:"phone2"`
 	Lat       string        `json:"lat"`

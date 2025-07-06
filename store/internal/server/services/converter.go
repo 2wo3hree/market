@@ -44,7 +44,7 @@ func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
 		data[i] = &pb.StoreResponse{
 			Id:        val.Id,
 			Name:      val.Name,
-			Address:   val.Adress,
+			Address:   val.Address,
 			Phone1:    val.Phone1,
 			Phone2:    val.Phone2,
 			Lat:       val.Lat,
@@ -53,7 +53,7 @@ func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
 			CreatedAt: val.CreatedAt.String(),
 			CreatedBy: int64(val.CreatedBy),
 		}
-		if val.UpdatedAt.Valid != false {
+		if val.UpdatedAt.Valid {
 			data[i].UpdatedAt = val.UpdatedAt.Time.String()
 			data[i].UpdatedBy = val.UpdatedBy.Int64
 		}
@@ -64,4 +64,30 @@ func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
 		Data: data,
 	}
 
+}
+
+func convertToCategoryResponse(result *models.Store) *pb.StoreResponse {
+	if result == nil {
+		return &pb.StoreResponse{}
+	}
+
+	res := &pb.StoreResponse{
+		Id:        result.Id,
+		Name:      result.Name,
+		Address:   result.Address,
+		Phone1:    result.Phone1,
+		Phone2:    result.Phone2,
+		Lat:       result.Lat,
+		Lng:       result.Lng,
+		Status:    result.Status,
+		CreatedAt: result.CreatedAt.String(),
+		CreatedBy: int64(result.CreatedBy),
+	}
+
+	if result.UpdatedAt.Valid {
+		res.UpdatedAt = result.UpdatedAt.Time.String()
+		res.UpdatedBy = result.UpdatedBy.Int64
+	}
+
+	return res
 }

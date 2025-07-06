@@ -62,10 +62,41 @@ func (s *StoreServiceGrpc) SearchGrpc(ctx context.Context, request *pb.StoreSear
 			return
 		}
 		ch <- &result
-		return
 	}()
 
 	items, err := httptools.SelectChannels[[]*models.Store](ctx, ch, chErr, info, request, s.logger)
 
 	return convertToSearchResponse(items), err
+}
+
+func (s *StoreServiceGrpc) ItemGrpc(ctx context.Context, request *pb.StoreItemRequest) (*pb.StoreResponse, error) {
+	info := "grpc catalog service category get item"
+
+	if request == nil {
+		s.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
+
+	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
+	defer cancel()
+
+	ch := make(chan *models.Store)
+	chErr := make(chan error)
+
+	go func() {
+		defer close(ch)
+		defer close(chErr)
+
+		result, err := s.repo.Item(ctxRepo, request.GetId())
+		if err != nil {
+			chErr <- err
+			return
+		}
+
+		ch <- result
+	}()
+
+	item, err := httptools.SelectChannels[models.Store](ctx, ch, chErr, info, request, s.logger)
+
+	return convertToCategoryResponse(item), err
 }

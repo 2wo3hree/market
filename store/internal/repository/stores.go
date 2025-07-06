@@ -2,7 +2,9 @@ package repository
 
 import (
 	"context"
+	"errors"
 
+	"github.com/jackc/pgx"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/market/tools/pkg/dbtools"
 	errorm "github.com/market/tools/pkg/helpers"
@@ -61,7 +63,7 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 	}
 
 	// строим запрос
-	selectQuery := sqPsql.Select("id", "name", "adress", "phone1", "phone2", "lat",
+	selectQuery := sqPsql.Select("id", "name", "address", "phone1", "phone2", "lat",
 		"lng", "status", "created_at", "created_by", "updated_at", "updated_by", "deleted_at",
 		"deleted_by").
 		From("stores").
@@ -82,14 +84,13 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 	rows, err := s.GetDb(ctxDb).Query(ctxDb, query, args...)
 	if err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseMakeQueryError, err)
-
 	}
 	defer rows.Close()
 
 	result := make([]*models.Store, 0)
 	for rows.Next() {
 		item := &models.Store{}
-		if err = rows.Scan(&item.Id, &item.Name, &item.Adress, &item.Phone1, &item.Phone2,
+		if err = rows.Scan(&item.Id, &item.Name, &item.Address, &item.Phone1, &item.Phone2,
 			&item.Lat, &item.Lng, &item.Status, &item.CreatedAt, &item.CreatedBy,
 			&item.UpdatedAt, &item.UpdatedBy); err != nil {
 			return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
@@ -98,4 +99,45 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 	}
 
 	return result, nil
+}
+
+func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
+
+	var item models.Store
+
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+
+	sqEq := make(sq.Eq)
+	sqEq["id"] = id
+
+	// строим запрос
+	selectQuery := sqPsql.Select("id", "name", "address", "phone1", "phone2", "lat",
+		"lng", "status", "created_at", "created_by", "updated_at", "updated_by", "deleted_at",
+		"deleted_by").
+		From("stores").
+		Where(sqEq).
+		Where(sq.Eq{"deleted_at": nil})
+
+	// добавляем пагинацию в запрос и преобразуем его в sql формат
+	query, args, err := selectQuery.ToSql()
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	}
+
+	if err := s.GetDb(ctxDb).
+		QueryRow(ctxDb, query, args...).
+		Scan(&item.Id, &item.Name, &item.Address, &item.Phone1,
+			&item.Phone2, &item.Lat, &item.Lng, &item.Status,
+			&item.CreatedAt, &item.CreatedBy, &item.UpdatedAt,
+			&item.UpdatedBy); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
+		}
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	}
+	s.logger.Info("Db", zap.Any("item", item))
+
+	return &item, nil
 }
