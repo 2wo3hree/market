@@ -8,7 +8,7 @@ spec:
       initContainers:
       - name: wait-for-postgres
         image: busybox:1.28
-        command: ['sh', '-c', 'until nc -z postgres-service 5432; do echo waiting for postgres; sleep 2; done;']
+        command: ['sh', '-c', 'until nc -z postgres-service 5432 -w 2; do echo "Waiting for Postgres..."; sleep 2; done; echo "Postgres is ready!"']
       containers:
       - name: migrator
         image: "{{.Values.migrator.image.name}}:{{.Values.migrator.image.tag}}"
