@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: {{.Values.server.name}}-container
-          image: "{{.Values.server.image.name}}:{{.Values.server.image.tag}}"
+          image: "{{ .Values.server.image.repository }}:{{ .Values.server.image.tag }}"
           resources:
             limits:
               cpu: {{.Values.server.resources.limits.cpu}}

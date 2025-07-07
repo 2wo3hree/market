@@ -8,37 +8,39 @@ server:
   type: rpc
   nodePort: 30542
   image:
-    name: supplier-server
+    repository: eastwesser/supplier-server
     tag: latest
+    pullPolicy: Always
   resources:
     limits:
-      cpu: 1000m
-      memory: 512Mi
+      cpu: "1"
+      memory: "512Mi"
     requests:
-      cpu: 100m
-      memory: 128Mi
+      cpu: "100m"
+      memory: "128Mi"
   observability:
-    trace_timeout: 5s
-    metrics_timeout: 10s
+    trace_timeout: "5s"
+    metrics_timeout: "10s"
+
 postgres:
   name: postgres
-  port: 5442
-  cluster_ip_port: 15042
+  port: 5432
+  cluster_ip_port: 5432
   image:
-    repository: supplier-server
+    repository: postgres
+    tag: 15-alpine
     pullPolicy: IfNotPresent
-    name: postgres
-    tag: latest
   resources:
     limits:
-      cpu: 500M
-      memory: 1000Mi
+      cpu: "0.5"
+      memory: "1Gi"
     requests:
-      cpu: 500M
-      memory: 1000Mi
+      cpu: "0.5"
+      memory: "1Gi"
   mountPath: /var/lib/postgresql/data
-  storageSize: 1Gi
+  storageSize: "1Gi"
   accessMode: ReadWriteOnce
+
 migrator:
   dependsOn:
     - postgres-depl
@@ -48,6 +50,7 @@ migrator:
     tag: 3.22.1
   migrations_path: ./migrations
   driver: postgres
+
 kafka:
   enabled: false
   bootstrap_servers: kafka:9092

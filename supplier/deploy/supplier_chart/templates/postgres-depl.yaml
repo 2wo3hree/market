@@ -12,37 +12,46 @@ spec:
       labels:
         app: {{.Values.postgres.name}}
     spec:
+      securityContext:
+        fsGroup: 999
+      initContainers:
+      - name: init-db
+        image: busybox:1.36
+        command: ["sh", "-c", "mkdir -p /var/lib/postgresql/data/pgdata && chown -R 999:999 /var/lib/postgresql/data"]
+        volumeMounts:
+        - name: {{.Values.postgres.name}}-storage
+          mountPath: /var/lib/postgresql/data
       containers:
-        - name: {{.Values.postgres.name}}-container
-          image: "{{.Values.postgres.image.name}}:{{.Values.postgres.image.tag}}"
-          resources:
-            limits:
-              cpu: {{.Values.postgres.resources.limits.cpu}}
-              memory: {{.Values.postgres.resources.limits.memory}}
-            requests:
-              cpu: {{.Values.postgres.resources.requests.cpu}}
-              memory: {{.Values.postgres.resources.requests.memory}}
-          env:
-            - name: POSTGRES_USER
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-credentials
-                  key: postgres_user
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-credentials
-                  key: postgres_password
-            - name: POSTGRES_DB
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-credentials
-                  key: postgres_database
-          volumeMounts:
-          - name: {{.Values.postgres.name}}-storage
-            mountPath: {{.Values.postgres.mountPath}}
+      - name: {{.Values.postgres.name}}-container
+        securityContext:
+          runAsUser: 999
+          runAsGroup: 999
+        image: "{{.Values.postgres.image.repository}}:{{.Values.postgres.image.tag}}"
+        env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        - name: POSTGRES_USER
+          value: postgres  # Hardcoded for testing
+        - name: POSTGRES_PASSWORD
+          value: postgres  # Hardcoded for testing
+        - name: POSTGRES_DB
+          value: supplier  # Hardcoded for testing
+        volumeMounts:
+        - name: {{.Values.postgres.name}}-storage
+          mountPath: /var/lib/postgresql/data
+        ports:
+        - containerPort: {{.Values.postgres.port}}
+        livenessProbe:
+          exec:
+            command: ["pg_isready", "-U", "postgres"]
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          exec:
+            command: ["pg_isready", "-U", "postgres"]
+          initialDelaySeconds: 5
+          periodSeconds: 5
       volumes:
       - name: {{.Values.postgres.name}}-storage
         persistentVolumeClaim:
           claimName: {{.Values.postgres.name}}-storage
-
