@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{.Values.postgres.name}}-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{.Values.postgres.name}}
+  template:
+    metadata:
+      labels:
+        app: {{.Values.postgres.name}}
+    spec:
+      containers:
+        - name: {{.Values.postgres.name}}-container
+          image: "{{.Values.postgres.image.name}}:{{.Values.postgres.image.tag}}"
+          resources:
+            limits:
+              cpu: {{.Values.postgres.resources.limits.cpu}}
+              memory: {{.Values.postgres.resources.limits.memory}}
+            requests:
+              cpu: {{.Values.postgres.resources.requests.cpu}}
+              memory: {{.Values.postgres.resources.requests.memory}}
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: postgres_user
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: postgres_password
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: postgres_database
+          volumeMounts:
+          - name: {{.Values.postgres.name}}-storage
+            mountPath: {{.Values.postgres.mountPath}}
+      volumes:
+      - name: {{.Values.postgres.name}}-storage
+        persistentVolumeClaim:
+          claimName: {{.Values.postgres.name}}-storage
+

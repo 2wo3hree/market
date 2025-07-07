@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{.Values.migrator.name}}-migrations
+data:
+{{- $files := .Files }}
+{{- range $path, $bytes := $files.Glob "migrations/*.sql" }}
+  {{ base $path }}: |-
+    {{ $files.Get $path | indent 4 }}
+{{- end }}
