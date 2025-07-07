@@ -3,6 +3,7 @@ package services
 import (
 	"github.com/market/tools/pkg/helpers"
 	pb "github.com/market/tools/pkg/store/grpc/gen/store"
+	"google.golang.org/protobuf/types/known/wrapperspb"
 
 	"store/internal/models"
 )
@@ -35,6 +36,30 @@ func toStoreSearchRequest(request *pb.StoreSearchRequest) *models.StoresFilter {
 	return filter
 }
 
+func toStoreCreateIn(request *pb.StoreCreateRequest) *models.Store {
+	filter := &models.Store{
+		Name:      request.GetName(),
+		Address:   request.GetAddress(),
+		Status:    request.GetStatus(),
+		CreatedBy: request.GetCreatedBy(),
+	}
+
+	if request.Phone1 != nil {
+		filter.Phone1 = &request.Phone1.Value
+	}
+	if request.Phone2 != nil {
+		filter.Phone2 = &request.Phone2.Value
+	}
+	if request.Lat != nil {
+		filter.Lat = &request.Lat.Value
+	}
+	if request.Lng != nil {
+		filter.Lng = &request.Lng.Value
+	}
+
+	return filter
+}
+
 // ====================================================================================================================
 
 func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
@@ -45,13 +70,21 @@ func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
 			Id:        val.Id,
 			Name:      val.Name,
 			Address:   val.Address,
-			Phone1:    val.Phone1,
-			Phone2:    val.Phone2,
-			Lat:       val.Lat,
-			Lng:       val.Lng,
 			Status:    val.Status,
 			CreatedAt: val.CreatedAt.String(),
-			CreatedBy: int64(val.CreatedBy),
+			CreatedBy: val.CreatedBy,
+		}
+		if val.Phone1 != nil {
+			data[i].Phone1 = wrapperspb.Int64(*val.Phone1)
+		}
+		if val.Phone2 != nil {
+			data[i].Phone2 = wrapperspb.Int64(*val.Phone2)
+		}
+		if val.Lat != nil {
+			data[i].Lat = wrapperspb.String(*val.Lat)
+		}
+		if val.Lng != nil {
+			data[i].Lng = wrapperspb.String(*val.Lng)
 		}
 		if val.UpdatedAt.Valid {
 			data[i].UpdatedAt = val.UpdatedAt.Time.String()
@@ -75,15 +108,24 @@ func convertToCategoryResponse(result *models.Store) *pb.StoreResponse {
 		Id:        result.Id,
 		Name:      result.Name,
 		Address:   result.Address,
-		Phone1:    result.Phone1,
-		Phone2:    result.Phone2,
-		Lat:       result.Lat,
-		Lng:       result.Lng,
 		Status:    result.Status,
 		CreatedAt: result.CreatedAt.String(),
-		CreatedBy: int64(result.CreatedBy),
+		CreatedBy: result.CreatedBy,
+		UpdatedAt: result.UpdatedAt.Time.String(),
+		UpdatedBy: result.UpdatedBy.Int64,
 	}
-
+	if result.Phone1 != nil {
+		res.Phone1 = wrapperspb.Int64(*result.Phone1)
+	}
+	if result.Phone2 != nil {
+		res.Phone2 = wrapperspb.Int64(*result.Phone2)
+	}
+	if result.Lat != nil {
+		res.Lat = wrapperspb.String(*result.Lat)
+	}
+	if result.Lng != nil {
+		res.Lng = wrapperspb.String(*result.Lng)
+	}
 	if result.UpdatedAt.Valid {
 		res.UpdatedAt = result.UpdatedAt.Time.String()
 		res.UpdatedBy = result.UpdatedBy.Int64

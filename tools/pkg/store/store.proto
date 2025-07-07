@@ -35,10 +35,10 @@ message StoreResponse {
     int64 id = 1;
     string name = 2;
     string address = 3;
-    int64 phone1 = 4;
-    int64 phone2 = 5;
-    string lat = 6;
-    string lng = 7;
+    google.protobuf.Int64Value phone1 = 4;
+    google.protobuf.Int64Value phone2 = 5;
+    google.protobuf.StringValue lat = 6;
+    google.protobuf.StringValue lng = 7;
     string status = 8;
     string createdAt = 9;
     int64 createdBy = 10;
@@ -53,22 +53,23 @@ message StoreItemRequest {
 message StoreCreateRequest {
     string name = 1;
     string address = 2;
-    int64 phone1 = 3;
-    int64 phone2 = 4;
-    string lat = 5;
-    string lng = 6;
-    int64 status = 7;
+    google.protobuf.Int64Value phone1 = 3;
+    google.protobuf.Int64Value phone2 = 4;
+    google.protobuf.StringValue  lat = 5;
+    google.protobuf.StringValue  lng = 6;
+    string status = 7;
+    int64 createdBy = 8;
 }
 
 message StoreUpdateRequest {
     int64 id = 1;
-    string name = 2;
-    string address = 3;
-    int64 phone1 = 4;
-    int64 phone2 = 5;
-    string lat = 6;
-    string lng = 7;
-    string status = 8;
+    google.protobuf.StringValue  name = 2;
+    google.protobuf.StringValue  address = 3;
+    google.protobuf.Int64Value phone1 = 4;
+    google.protobuf.Int64Value phone2 = 5;
+    google.protobuf.StringValue  lat = 6;
+    google.protobuf.StringValue  lng = 7;
+    google.protobuf.StringValue  status = 8;
     int64 updatedBy = 9;
 }
 

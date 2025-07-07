@@ -27,6 +27,7 @@ func NewStoreRepository(db *pgxpool.Pool, logger *zap.Logger) *storeRepository {
 	}
 }
 
+// Search возвращает список найденных по фильтру магазинов
 func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilter) ([]*models.Store, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -64,8 +65,7 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 
 	// строим запрос
 	selectQuery := sqPsql.Select("id", "name", "address", "phone1", "phone2", "lat",
-		"lng", "status", "created_at", "created_by", "updated_at", "updated_by", "deleted_at",
-		"deleted_by").
+		"lng", "status", "created_at", "created_by", "updated_at", "updated_by").
 		From("stores").
 		Where(sqEq).
 		Where(sqLike).
@@ -101,6 +101,7 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 	return result, nil
 }
 
+// Item - возвращает категорию по идентификатору
 func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -114,13 +115,12 @@ func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, er
 
 	// строим запрос
 	selectQuery := sqPsql.Select("id", "name", "address", "phone1", "phone2", "lat",
-		"lng", "status", "created_at", "created_by", "updated_at", "updated_by", "deleted_at",
-		"deleted_by").
+		"lng", "status", "created_at", "created_by", "updated_at", "updated_by").
 		From("stores").
 		Where(sqEq).
 		Where(sq.Eq{"deleted_at": nil})
 
-	// добавляем пагинацию в запрос и преобразуем его в sql формат
+	// Преобразуем запрос в sql формат
 	query, args, err := selectQuery.ToSql()
 	if err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
@@ -140,4 +140,33 @@ func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, er
 	s.logger.Info("Db", zap.Any("item", item))
 
 	return &item, nil
+}
+
+func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*models.Store, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
+
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+
+	insertQuery := sqPsql.Insert("stores").
+		Columns("name", "address", "phone1",
+			"phone2", "lat", "lng", "status", "created_by").
+		Values(item.Name, item.Address, item.Phone1,
+			item.Phone2, item.Lat, item.Lng, item.Status, item.CreatedBy).
+		Suffix("RETURNING \"id\",\"created_at\"")
+
+		// Преобразуем запрос в sql формат
+	query, args, err := insertQuery.ToSql()
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	}
+
+	if err := s.GetDb(ctxDb).
+		QueryRow(ctxDb, query, args...).
+		Scan(&item.Id, &item.CreatedAt); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	}
+	s.logger.Info("Db", zap.Any("item", item))
+
+	return item, nil
 }

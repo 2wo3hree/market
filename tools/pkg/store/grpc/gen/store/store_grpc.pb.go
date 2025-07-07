@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.3.0
 // - protoc             v3.21.12
-// source: tools/pkg/store/store.proto
+// source: store/store.proto
 
 package store
 
@@ -253,5 +253,5 @@ var StoreGrpc_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "tools/pkg/store/store.proto",
+	Metadata: "store/store.proto",
 }
