@@ -31,11 +31,20 @@ spec:
         - name: PGDATA
           value: /var/lib/postgresql/data/pgdata
         - name: POSTGRES_USER
-          value: postgres  # Hardcoded for testing
+          valueFrom:
+            secretKeyRef:
+              name: postgres-credentials
+              key: postgres_user
         - name: POSTGRES_PASSWORD
-          value: postgres  # Hardcoded for testing
+          valueFrom:
+            secretKeyRef:
+              name: postgres-credentials
+              key: postgres_password
         - name: POSTGRES_DB
-          value: supplier  # Hardcoded for testing
+          valueFrom:
+            secretKeyRef:
+              name: postgres-credentials
+              key: postgres_database
         volumeMounts:
         - name: {{.Values.postgres.name}}-storage
           mountPath: /var/lib/postgresql/data
