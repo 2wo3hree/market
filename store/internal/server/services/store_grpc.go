@@ -161,3 +161,35 @@ func (s *StoreServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.StoreUpda
 
 	return convertToCategoryResponse(item), err
 }
+
+func (s *StoreServiceGrpc) DeleteGrpc(ctx context.Context, request *pb.StoreDeleteRequest) (*pb.StoreDeleteResponse, error) {
+	info := "grpc store service stores delete item"
+
+	if request == nil {
+		s.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
+
+	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
+	defer cancel()
+
+	ch := make(chan *time.Time)
+	chErr := make(chan error)
+
+	go func() {
+		defer close(ch)
+		defer close(chErr)
+
+		result, err := s.repo.Delete(ctxRepo, request.DeletedBy, request.Id)
+		if err != nil {
+			chErr <- err
+			return
+		}
+
+		ch <- result
+	}()
+
+	item, err := httptools.SelectChannels[time.Time](ctx, ch, chErr, info, request, s.logger)
+
+	return convertToStoreDeleteResponse(item), err
+}

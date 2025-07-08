@@ -222,3 +222,31 @@ func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateF
 
 	return result, nil
 }
+
+func (s *storeRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
+
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+
+	deleteQuery := sqPsql.Update("stores").
+		Set("deleted_at", time.Now()).
+		Set("deleted_by", deletedBy).
+		Where(sq.Eq{"id": id}).
+		Where(sq.Eq{"deleted_at": nil}).
+		Suffix("RETURNING \"id\",\"deleted_at\"")
+
+		// Преобразуем запрос в sql формат
+	query, args, err := deleteQuery.ToSql()
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	}
+
+	var deletedAt time.Time
+
+	if err := s.GetDb(ctxDb).QueryRow(ctxDb, query, args...).Scan(&deletedAt); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	}
+
+	return &deletedAt, nil
+}

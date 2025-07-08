@@ -1,6 +1,8 @@
 package services
 
 import (
+	"time"
+
 	"github.com/market/tools/pkg/dbtools"
 	"github.com/market/tools/pkg/helpers"
 	pb "github.com/market/tools/pkg/store/grpc/gen/store"
@@ -163,4 +165,10 @@ func convertToCategoryResponse(result *models.Store) *pb.StoreResponse {
 	}
 
 	return res
+}
+
+func convertToStoreDeleteResponse(result *time.Time) *pb.StoreDeleteResponse {
+	return &pb.StoreDeleteResponse{
+		Time: result.String(),
+	}
 }
