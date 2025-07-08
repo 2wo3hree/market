@@ -48,8 +48,4 @@ require (
 	golang.org/x/sys v0.30.0 // indirect
 	golang.org/x/text v0.22.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20250218202821-56aae31c358a // indirect
-<<<<<<< HEAD
-	google.golang.org/protobuf v1.36.5
-=======
->>>>>>> f967da41c03981e0b6edc62dcb74761a112d2fe1
 )

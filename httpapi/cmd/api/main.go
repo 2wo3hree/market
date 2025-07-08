@@ -119,7 +119,7 @@ func main() {
 	)
 
 	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
-	//healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
+	healthHandler = handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
 
@@ -128,12 +128,12 @@ func main() {
 
 	// добавляем роуты для экземпляра сервера
 
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
 	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
 
 	server.AddSwaggerRoute(webServer)
 	
-	// server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
 	
 	// Create supplier health handler
 	supplierHealthHandler := handlersSupplier.NewSupplierHealthHandlers(
