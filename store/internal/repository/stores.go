@@ -3,6 +3,7 @@ package repository
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/jackc/pgx"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -155,7 +156,7 @@ func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*mode
 			item.Phone2, item.Lat, item.Lng, item.Status, item.CreatedBy).
 		Suffix("RETURNING \"id\",\"created_at\"")
 
-		// Преобразуем запрос в sql формат
+	// Преобразуем запрос в sql формат
 	query, args, err := insertQuery.ToSql()
 	if err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
@@ -169,4 +170,55 @@ func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*mode
 	s.logger.Info("Db", zap.Any("item", item))
 
 	return item, nil
+}
+
+func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateFilter) (*models.Store, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
+
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar).Update("stores")
+
+	if item.Name != nil {
+		sqPsql = sqPsql.Set("name", item.Name)
+	}
+	if item.Address != nil {
+		sqPsql = sqPsql.Set("address", item.Address)
+	}
+	if item.Phone1 != nil {
+		sqPsql = sqPsql.Set("phone1", item.Phone1)
+	}
+	if item.Phone2 != nil {
+		sqPsql = sqPsql.Set("phone2", item.Phone2)
+	}
+	if item.Lat != nil {
+		sqPsql = sqPsql.Set("lat", item.Lat)
+	}
+	if item.Lng != nil {
+		sqPsql = sqPsql.Set("lng", item.Lng)
+	}
+	if item.Status != nil {
+		sqPsql = sqPsql.Set("status", item.Status)
+	}
+
+	sqPsql = sqPsql.
+		Set("updated_at", time.Now()).
+		Set("updated_by", item.UpdatedBy).
+		Where(sq.Eq{"id": item.Id}).
+		Where(sq.Eq{"deleted_at": nil}).
+		Suffix("RETURNING \"id\",\"updated_at\",\"created_at\",\"created_by\"")
+
+	// Преобразуем запрос в sql формат
+	query, args, err := sqPsql.ToSql()
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	}
+
+	var result *models.Store
+
+	if err := s.GetDb(ctxDb).
+		QueryRow(ctxDb, query, args...).Scan(&result.Id, &result.UpdatedAt, &result.CreatedAt, &result.CreatedBy); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	}
+
+	return result, nil
 }

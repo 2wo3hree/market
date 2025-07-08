@@ -1,6 +1,7 @@
 package services
 
 import (
+	"github.com/market/tools/pkg/dbtools"
 	"github.com/market/tools/pkg/helpers"
 	pb "github.com/market/tools/pkg/store/grpc/gen/store"
 	"google.golang.org/protobuf/types/known/wrapperspb"
@@ -55,6 +56,36 @@ func toStoreCreateIn(request *pb.StoreCreateRequest) *models.Store {
 	}
 	if request.Lng != nil {
 		filter.Lng = &request.Lng.Value
+	}
+
+	return filter
+}
+
+func toCategoryUpdateIn(request *pb.StoreUpdateRequest) *models.StoresUpdateFilter {
+	filter := &models.StoresUpdateFilter{
+		Id:        request.Id,
+		UpdatedBy: dbtools.ToSqlNullInt64(request.GetUpdatedBy()),
+	}
+	if request.Name != nil {
+		filter.Name = &request.GetName().Value
+	}
+	if request.Address != nil {
+		filter.Address = &request.GetAddress().Value
+	}
+	if request.Phone1 != nil {
+		filter.Phone1 = &request.Phone1.Value
+	}
+	if request.Phone2 != nil {
+		filter.Phone2 = &request.Phone2.Value
+	}
+	if request.Lat != nil {
+		filter.Lat = &request.Lat.Value
+	}
+	if request.Lng != nil {
+		filter.Lng = &request.Lng.Value
+	}
+	if request.Status != nil {
+		filter.Status = &request.GetStatus().Value
 	}
 
 	return filter

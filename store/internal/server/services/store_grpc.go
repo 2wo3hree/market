@@ -131,3 +131,33 @@ func (s *StoreServiceGrpc) CreateGrpc(ctx context.Context, request *pb.StoreCrea
 	item, err := httptools.SelectChannels[models.Store](ctx, ch, chErr, info, request, s.logger)
 	return convertToCategoryResponse(item), err
 }
+
+func (s *StoreServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.StoreUpdateRequest) (*pb.StoreResponse, error) {
+	info := "grpc store service stores update item"
+
+	if request == nil {
+		s.logger.Warn(info, zap.String("error", errors.StatusInvalidArgumentError), zap.Any("request", request))
+		return nil, status.Error(codes.InvalidArgument, errors.StatusInvalidArgumentError)
+	}
+
+	ctxRepo, cancel := context.WithTimeout(ctx, DefaultServiceTimeout)
+	defer cancel()
+
+	ch := make(chan *models.Store)
+	chErr := make(chan error)
+
+	go func() {
+		defer close(ch)
+		defer close(chErr)
+
+		result, err := s.repo.Update(ctxRepo, toCategoryUpdateIn(request))
+		if err != nil {
+			chErr <- err
+			return
+		}
+		ch <- result
+	}()
+	item, err := httptools.SelectChannels[models.Store](ctx, ch, chErr, info, request, s.logger)
+
+	return convertToCategoryResponse(item), err
+}
