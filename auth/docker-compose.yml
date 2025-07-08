@@ -27,6 +27,7 @@ services:
     environment:
       - GOOSE_DRIVER=postgres
       - GOOSE_DBSTRING=host=${DB_HOST} port=${DB_PORT} user=${DB_USER} password=${DB_PASSWORD} dbname=${DB_NAME}
+      - MIGRATION_PATH=./migrations
     volumes:
       - ./migrations:/migrations
     restart: on-failure

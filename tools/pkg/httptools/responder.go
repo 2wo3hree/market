@@ -3,11 +3,10 @@ package httptools
 import (
 	"strings"
 
+	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/godecoder"
 	errors "github.com/market/tools/pkg/helpers"
 	"go.uber.org/zap"
-
-	"github.com/gofiber/fiber/v2"
 )
 
 type Responder interface {
@@ -55,7 +54,9 @@ func (r *Respond) OutputErrorWrapper(c *fiber.Ctx, err error) error {
 	case strings.Contains(err.Error(), errors.StatusForbiddenError):
 		c.Status(fiber.StatusForbidden)
 		return r.Encode(c.Response().BodyWriter(), Response{Message: errors.StatusForbiddenError})
-
+	case strings.Contains(err.Error(), errors.StatusOrderError):
+		c.Status(fiber.StatusBadRequest)
+		return r.Encode(c.Response().BodyWriter(), Response{Message: strings.TrimSpace(strings.TrimPrefix(err.Error(), errors.StatusOrderError))})
 	case strings.Contains(err.Error(), errors.StatusUnauthorizedError):
 		c.Status(fiber.StatusUnauthorized)
 		return r.Encode(c.Response().BodyWriter(), Response{Message: errors.StatusUnauthorizedError})

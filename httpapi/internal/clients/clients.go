@@ -3,6 +3,9 @@ package clients
 import (
 	"httpapi/internal/clients/service/auth"
 	"httpapi/internal/clients/service/catalog"
+
+	"httpapi/internal/clients/service/orders"
+
 	"httpapi/internal/clients/service/warehouse"
 	"httpapi/internal/clients/service/supplier"
 )
@@ -11,6 +14,7 @@ import (
 type ServicesClients struct {
 	catalogCategory catalog.CategoryServices
 	catalogHealth   catalog.HealthServices
+	orderClient     orders.OrderServiceGRPC
 	warehouse       warehouse.WarehouseServices
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
@@ -62,6 +66,20 @@ func (g *ServicesClients) GetHealthService() catalog.HealthServices {
 	return nil
 }
 
+// ----------------------------
+func (g *ServicesClients) SetOrderService(orders orders.OrderServiceGRPC) {
+	if orders == nil {
+		return
+	}
+	g.orderClient = orders
+}
+func (g *ServicesClients) GetOrderService() orders.OrderServiceGRPC {
+	if g.orderClient != nil {
+		return g.orderClient
+	}
+	return nil
+}
+
 // SetAuthHealthService - устанавливает клиент сервиса проверки работоспособности сервиса пользователей
 func (g *ServicesClients) SetAuthHealthService(health auth.HealthServices) {
 	if health == nil {
@@ -98,6 +116,7 @@ func (g *ServicesClients) SetHealthServiceW(health warehouse.HealthServices) {
 func (g *ServicesClients) GetHealthServiceW() warehouse.HealthServices {
 	if g.warehouseHealth != nil {
 		return g.warehouseHealth
+
 	}
 	return nil
 }

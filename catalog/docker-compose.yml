@@ -44,7 +44,7 @@ services:
       context: ../
       dockerfile: ./catalog/Dockerfile
     volumes:
-      - ../tools:/app/tools
+      - ./tools:/app/tools
     env_file:
       - .env
     ports:
