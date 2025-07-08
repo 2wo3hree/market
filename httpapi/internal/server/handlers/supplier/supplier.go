@@ -180,30 +180,43 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 //	@Failure		500		{object}	httptools.Response					"Internal error"
 //	@Router			/v1/supplier/{id}	[put]
 func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
-	info := "supplier update"
+    info := "supplier update"
 
-	supplier, err := tools.GetItem[models.SupplierOut](h.service, c)
+	id, err := c.ParamsInt("id")
     if err != nil {
-        code, errFinal := errors.Require(info, err, supplier, h.logger)
+        code, errFinal := errors.Require(info, err, id, h.logger)
         return httptools.NewItemResponse(nil, code), errFinal
     }
 
 	var req dto.SupplierRequest
-	if err = h.FiberDecode(c, &req); err != nil {
-		code, errFinal := errors.Require(info, err, req, h.logger)
-		return httptools.NewItemsResponse(dto.NewSupplier, nil, code), errFinal
-	}
+    if err = h.FiberDecode(c, &req); err != nil {
+        code, errFinal := errors.Require(info, err, req, h.logger)
+        return httptools.NewItemResponse(nil, code), errFinal
+    }
 
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
-	defer cancel()
+    defer cancel()
 
-	data := req.ConvertForUpdate(supplier, 1)
+	// Create the update input with proper type conversion
+    data := &models.SupplierUpdateIn{
+        Id:        int64(id),
+        Status:    int32(req.Status),
+        UpdatedBy: 1,
+    }
+
+    h.logger.Debug("Update request data",
+        zap.Any("data", data),
+        zap.Int("id", id),
+        zap.Int("status", req.Status))
 
 	item, err := h.service.Update(ctx, data)
-	if err != nil {
-		code, errFinal := errors.Require(info, err, item, h.logger)
-		return httptools.NewItemResponse(nil, code), errFinal
-	}
+    if err != nil {
+        h.logger.Error("Update failed",
+            zap.Error(err),
+            zap.Int("id", id))
+        code, errFinal := errors.Require(info, err, data, h.logger)
+        return httptools.NewItemResponse(nil, code), errFinal
+    }
 
 	//observability.GetCounter(git_api_service, permission, "update").Add(c.Context(), 1)
 	return httptools.NewItemResponse(dto.NewSupplier(item), errors.NoError), nil

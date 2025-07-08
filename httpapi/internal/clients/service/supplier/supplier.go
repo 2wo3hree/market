@@ -23,7 +23,7 @@ type supplierClient struct {
 	logger    *zap.Logger
 	mutex     sync.Mutex
 	connected bool
-	address   string // store the original connection address for reconnection
+	address   string
 }
 
 func NewSupplierClient(client *rpc.Client, logger *zap.Logger, address string) SupplierServices {

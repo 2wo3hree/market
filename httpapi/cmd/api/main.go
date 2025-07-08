@@ -31,8 +31,7 @@ func main() {
 	// Создаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
 
-
-	logger.Info("Hi")
+	// logger.Info("Hi, Kata Academy")
 
 	// инициализация rpc/grpc клиентов к сервисам
 	servicesClients := clients.NewServicesClients()
@@ -140,17 +139,13 @@ func main() {
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 
+	// for _, route := range webServer.Stack() {
+	// 	for _, r := range route {
+	// 		logger.Info(fmt.Sprintf("%s %s\n", r.Method, r.Path))
+	// 	}
+	// }
+
 	// запуск публичного web-сервера
-
-	
-	
-	for _, route := range webServer.Stack() {
-		for _, r := range route {
-			logger.Info(fmt.Sprintf("%s %s\n", r.Method, r.Path))
-		}
-	}
-
-
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)
 	if err := webServer.Listen(addr); err != nil {
 		log.Panic(err)

@@ -1,6 +1,7 @@
 # For both containers:
 docker-compose down && docker-compose up --build
 
+
 # CONNECTION CHECK ============================================================
 docker exec -it http-api ping supplier
 

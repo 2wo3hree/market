@@ -163,64 +163,57 @@ func (s *SupplierService) Create(in *models.SupplierCreateIn, out *models.Suppli
 }
 
 func (s *SupplierService) Update(in *models.SupplierUpdateIn, out *models.SupplierOut) error {
-    if in == nil || in.Id == 0 {
-        s.logger.Warn("Invalid update input", 
-            zap.Any("input", in))
-        return status.Error(codes.InvalidArgument, "invalid input")
+    if in == nil {
+        s.logger.Warn("Nil update input")
+        return status.Error(codes.InvalidArgument, "nil input")
     }
 
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+    ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
     defer cancel()
-
-    // First get the existing supplier to ensure it exists
-    existing, err := s.repo.Item(ctx, in.Id)
-    if err != nil {
-        s.logger.Error("Failed to get supplier for update",
-            zap.Int64("id", in.Id),
-            zap.Error(err))
-        return status.Error(codes.NotFound, "supplier not found")
-    }
-
-    s.logger.Debug("Update request received",
+	
+    s.logger.Debug("RPC Update called",
         zap.Int64("id", in.Id),
-        zap.Int("status", in.Status),
+        zap.Int32("status", int32(in.Status)),
         zap.Int64("updated_by", in.UpdatedBy))
 
     // Update only the changed fields
     updateData := &models.Supplier{
-        Id:          in.Id,
-        Name:        existing.Name,        // Keep existing if not provided
-        Address:     existing.Address,     // Keep existing if not provided
-        Phone1:      existing.Phone1,      // Keep existing if not provided
-        Phone2:      existing.Phone2,      // Keep existing if not provided
-        Lat:         existing.Lat,         // Keep existing if not provided
-        Lon:         existing.Lon,         // Keep existing if not provided
-        Status:      models.SupplierStatus(in.Status),
-        Description: existing.Description, // Keep existing if not provided
-        UpdatedBy:   sql.NullInt64{Int64: in.UpdatedBy, Valid: true},
+        Id:        in.Id,
+        Status:    models.SupplierStatus(in.Status),
+        UpdatedBy: sql.NullInt64{Int64: in.UpdatedBy, Valid: true},
     }
 
     updated, err := s.repo.Update(ctx, updateData)
     if err != nil {
-        s.logger.Error("Update operation failed",
+        s.logger.Error("Repository update failed",
             zap.Int64("id", in.Id),
             zap.Error(err))
-        return status.Errorf(codes.Internal, "update failed: %v", err)
+        return status.Error(codes.Internal, "update failed")
     }
 
     *out = *models.ConvertSupplierToOut(updated)
     return nil
 }
 
+
 func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *time.Time) error {
-    if in == nil || in.Id == 0 || in.DeletedBy == 0 {
+    if in == nil {
+        s.logger.Warn("Nil delete input")
+        return status.Error(codes.InvalidArgument, "nil input")
+    }
+	
+	ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
+    defer cancel()
+
+	s.logger.Debug("RPC Delete called",
+        zap.Int64("id", in.Id),
+        zap.Int64("deleted_by", in.DeletedBy))
+
+    if in.Id == 0 || in.DeletedBy == 0 {
         s.logger.Warn("Invalid delete input",
             zap.Any("input", in))
         return status.Error(codes.InvalidArgument, "invalid input")
     }
-
-    ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-    defer cancel()
 
     // First verify the supplier exists
     if _, err := s.repo.Item(ctx, in.Id); err != nil {
@@ -229,7 +222,6 @@ func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *time.Time) er
             zap.Error(err))
         return status.Error(codes.NotFound, "supplier not found")
     }
-
 
     // Now delete the supplier
     deletedAt, err := s.repo.Delete(ctx, in.DeletedBy, in.Id)

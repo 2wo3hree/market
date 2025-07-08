@@ -9,6 +9,7 @@ import (
 	models "httpapi/internal/models/supplier"
 )
 
+
 // supplierHealthClient структура RPC-клиента (первая конкретная фабрика)
 type supplierHealthClient struct {
 	client *rpc.Client

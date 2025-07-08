@@ -254,31 +254,17 @@ func (br *supplierRepository) Update(ctx context.Context, supplier *models.Suppl
         // Update supplier
         updateQuery := `
             UPDATE suppliers SET
-                name = $1,
-                address = $2,
-                phone1 = $3,
-                phone2 = $4,
-                lat = $5,
-                lon = $6,
-                status = $7,
-                description = $8,
-                updated_by = $9,
+                status = $1,
+                updated_by = $2,
                 updated_at = CURRENT_TIMESTAMP
-            WHERE id = $10
+            WHERE id = $3
             RETURNING updated_at, created_at, created_by
         `
 
         err = br.GetDb(ctx).QueryRow(
             ctx, 
             updateQuery,
-            supplier.Name,
-            supplier.Address,
-            supplier.Phone1,
-            supplier.Phone2,
-            supplier.Lat,
-            supplier.Lon,
             supplier.Status,
-            supplier.Description,
             supplier.UpdatedBy,
             supplier.Id,
         ).Scan(

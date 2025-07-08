@@ -10,7 +10,7 @@ import (
 const DefaultClientServiceTimeout = 4 * time.Second
 const DefaultDiffTimeout = 1 * time.Second
 
-//go:generate mockgen -source=interface.go
+//go:generate mockgen -destination=mocks/mock_supplier.go -package=mocks . SupplierServices,SupplierHealthServices
 
 type SupplierServices interface {
 	Search(ctx context.Context, in *models.SupplierSearchIn) (*models.SupplierSearchOut, error)
