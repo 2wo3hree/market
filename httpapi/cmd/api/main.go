@@ -31,8 +31,6 @@ func main() {
 	// Создаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
 
-	// logger.Info("Hi, Kata Academy")
-
 	// инициализация rpc/grpc клиентов к сервисам
 	servicesClients := clients.NewServicesClients()
 	wg := &sync.WaitGroup{}
@@ -41,30 +39,30 @@ func main() {
 	go func() {
 		defer wg.Done()
 
-		// // set rpc/grpc client for catalog
-		// catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
-		// if err != nil {
-		// 	log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
-		// }
+		// set rpc/grpc client for catalog
+		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+		}
 
-		// servicesClients.SetCatalogService(catalogClient)
-		// servicesClients.SetHealthService(healthClient)
+		servicesClients.SetCatalogService(catalogClient)
+		servicesClients.SetHealthService(healthClient)
 
-		// authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
-		// if err != nil {
-		// 	log.Panic("can't start rpc/grpc clients for connect auth server", err)
-		// }
+		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
+		if err != nil {
+			log.Panic("can't start rpc/grpc clients for connect auth server", err)
+		}
 
-		// servicesClients.SetAuthService(authClient)
-		// servicesClients.SetAuthHealthService(authHealthClient)
+		servicesClients.SetAuthService(authClient)
+		servicesClients.SetAuthHealthService(authHealthClient)
 
-		// warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
-		// if err != nil {
-		// 	log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
-		// }
+		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+		}
 
-		// servicesClients.SetWarehouseService(warehouseClient)
-		// servicesClients.SetHealthServiceW(healthClientWarehouse)
+		servicesClients.SetWarehouseService(warehouseClient)
+		servicesClients.SetHealthServiceW(healthClientWarehouse)
 
 		logger.Info("Supplier connection config", 
 			zap.String("host", cfg.SupplierServiceConfig.ServerHost),
@@ -138,12 +136,6 @@ func main() {
 	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
-
-	// for _, route := range webServer.Stack() {
-	// 	for _, r := range route {
-	// 		logger.Info(fmt.Sprintf("%s %s\n", r.Method, r.Path))
-	// 	}
-	// }
 
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)

@@ -17,8 +17,8 @@ import (
 )
 
 const (
-    DefaultServiceTimeout = 15 * time.Second  // Increased from 3s
-    DiffTimeout           = 1 * time.Second   // Increased buffer
+    DefaultServiceTimeout = 15 * time.Second
+    DiffTimeout           = 1 * time.Second
 )
 
 type SupplierService struct {
@@ -170,7 +170,7 @@ func (s *SupplierService) Update(in *models.SupplierUpdateIn, out *models.Suppli
 
     ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
     defer cancel()
-	
+
     s.logger.Debug("RPC Update called",
         zap.Int64("id", in.Id),
         zap.Int32("status", int32(in.Status)),

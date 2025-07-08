@@ -11,7 +11,6 @@ import (
 
 	pb "github.com/market/tools/pkg/supplier/grpc/gen"
 	"github.com/market/tools/pkg/httptools"
-
 	models "httpapi/internal/models/supplier"
 )
 

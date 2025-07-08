@@ -128,30 +128,3 @@ func (s *SupplierServiceGrpc) GetProductsGrpc(ctx context.Context, req *pb.Suppl
 
 	return convertToProductsResponse(products), nil
 }
-
-// THE FOLLOWING CODE IS "TODO: FOR KAFKA INTEGRATION"
-// func (s *SupplierServiceGrpc) HandleOrderProcessedGrpc(ctx context.Context, event *pb.OrderProcessedEvent) (*pb.Empty, error) {
-// 	processedEvent := toOrderProcessedEvent(event)
-// 	if processedEvent == nil {
-// 		return nil, status.Error(codes.InvalidArgument, "invalid event data")
-// 	}
-
-// 	// Handle each item in the order
-// 	for _, item := range processedEvent.Items {
-// 		product := &models.SupplierProduct{
-// 			SupplierId:       processedEvent.SupplierId,
-// 			ProductId:        item.ProductId,
-// 			Price:            item.Price,
-// 			MinOrderQuantity: item.Quantity,
-// 		}
-
-// 		if err := s.repo.AddProductToSupplier(ctx, product); err != nil {
-// 			s.logger.Error("failed to process order item", 
-// 				zap.Error(err),
-// 				zap.Int64("product_id", item.ProductId))
-// 			return nil, status.Error(codes.Internal, "failed to process order")
-// 		}
-// 	}
-
-// 	return &pb.Empty{}, nil
-// }

@@ -4,7 +4,6 @@ import (
 	"context"
 	"log"
 	"os"
-	// "strings"
 
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/dbtools"
@@ -14,7 +13,6 @@ import (
 	logs "supplier/internal/logger"
 	"supplier/internal/repository"
 	"supplier/internal/server"
-	// "supplier/internal/kafka"
 )
 
 func main() {
@@ -48,27 +46,4 @@ func main() {
 		logger.Panic("run supplier rpc/grpc server error", zap.Error(err))
 	}
 
-	// // Kafka components
-	// kafkaProducer := kafka.NewProducer(
-	// 	strings.Split(cfg.KafkaBrokers, ","),
-	// 	os.Getenv("KAFKA_NOTIFICATIONS_TOPIC"),
-	// )
-	// defer kafkaProducer.Close()
-
-	// // Service instance for Kafka handler
-	// supplierService := service.NewSupplierService(repo, kafkaProducer, logger)
-
-	// kafkaConsumer := kafka.NewConsumer(
-	// 	strings.Split(cfg.KafkaBrokers, ","),
-	// 	os.Getenv("KAFKA_ORDERS_TOPIC"),
-	// 	os.Getenv("KAFKA_CONSUMER_GROUP"),
-	// 	supplierService,
-	// )
-
-	// // Run consumer in background with proper context
-	// go func() {
-	// 	if err := kafkaConsumer.Run(context.Background()); err != nil {
-	// 		logger.Fatal("kafka consumer failed", zap.Error(err))
-	// 	}
-	// }()
 }

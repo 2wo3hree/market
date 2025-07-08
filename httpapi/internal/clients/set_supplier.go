@@ -7,16 +7,14 @@ import (
 	"net/rpc/jsonrpc"
 	"time"
 
-	"httpapi/internal/clients/service/supplier"
-	supcon "httpapi/internal/config/supplierConfig"
-	
-	// "httpapi/internal/models"
-	supmod "httpapi/internal/models/supplier"
-
 	errors "github.com/market/tools/pkg/helpers"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
+
+	"httpapi/internal/clients/service/supplier"
+	supcon "httpapi/internal/config/supplierConfig"
+	supmod "httpapi/internal/models/supplier"
 )
 
 const (
