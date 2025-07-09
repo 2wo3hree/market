@@ -111,7 +111,6 @@ func main() {
 
 	// добавляем роуты для экземпляра сервера
 
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
 	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
 
 	server.AddSwaggerRoute(webServer)
