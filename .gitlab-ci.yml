@@ -9,7 +9,7 @@ build-store:
     - go mod tidy  # обновляем зависимости
   script:
     - cd cmd/api  # переходим к main.go
-    - env GOOS=linux GOARCH=amd64 go build -o store/cmd/api/store-api ./store/cmd/api  # собираем бинарь под Linux
+    - GOOS=linux GOARCH=amd64 go build -o store-api
   artifacts:
     paths:
       - store/cmd/api/store-api  # путь к бинарнику, который будет сохранён
