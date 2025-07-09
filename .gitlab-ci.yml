@@ -3,7 +3,7 @@ stages:
 
 build-store:
   stage: build  # имя этапа
-  image: golang:1.21  # официальный образ Go
+  image: golang:1.24  # официальный образ Go
   before_script:
     - cd store  # переходим в папку с go.mod
     - go mod tidy  # обновляем зависимости
