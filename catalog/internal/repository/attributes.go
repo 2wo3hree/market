@@ -33,18 +33,25 @@ func (r *attributeRepository) Search(ctx context.Context, filter *models.Attribu
 
 	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
 	sqEq := make(sq.Eq)
+	sqLike := make(sq.Like)
+
 	if filter.Name != "" {
-		sqEq["name"] = filter.Name
+		sqLike["name"] = "%" + filter.Name + "%"
 	}
 	if filter.Value != "" {
-		sqEq["value"] = filter.Value
+		sqLike["value"] = "%" + filter.Value + "%"
 	}
 
-	selectQuery := sqPsql.Select("id", "name", "value").From("attributes").Where(sqEq)
+	selectQuery := sqPsql.Select("id", "name", "value").From("attributes").Where(sqEq).Where(sqLike)
 	if filter.OrderBy != "" {
 		selectQuery = selectQuery.OrderBy(filter.OrderBy)
 	}
-	query, args, err := selectQuery.Limit(uint64(filter.Limit)).Offset(uint64(filter.Offset)).ToSql()
+	// Дефолтный лимит
+	limit := filter.Limit
+	if limit == 0 {
+		limit = 100
+	}
+	query, args, err := selectQuery.Limit(uint64(limit)).Offset(uint64(filter.Offset)).ToSql()
 	if err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
 	}
