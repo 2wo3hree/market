@@ -255,3 +255,93 @@ var StoreGrpc_ServiceDesc = grpc.ServiceDesc{
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "store/store.proto",
 }
+
+const (
+	StoreHealthGrpc_PingGrpc_FullMethodName = "/store.StoreHealthGrpc/PingGrpc"
+)
+
+// StoreHealthGrpcClient is the client API for StoreHealthGrpc service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+type StoreHealthGrpcClient interface {
+	PingGrpc(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*PingResponse, error)
+}
+
+type storeHealthGrpcClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewStoreHealthGrpcClient(cc grpc.ClientConnInterface) StoreHealthGrpcClient {
+	return &storeHealthGrpcClient{cc}
+}
+
+func (c *storeHealthGrpcClient) PingGrpc(ctx context.Context, in *PingRequest, opts ...grpc.CallOption) (*PingResponse, error) {
+	out := new(PingResponse)
+	err := c.cc.Invoke(ctx, StoreHealthGrpc_PingGrpc_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// StoreHealthGrpcServer is the server API for StoreHealthGrpc service.
+// All implementations must embed UnimplementedStoreHealthGrpcServer
+// for forward compatibility
+type StoreHealthGrpcServer interface {
+	PingGrpc(context.Context, *PingRequest) (*PingResponse, error)
+	mustEmbedUnimplementedStoreHealthGrpcServer()
+}
+
+// UnimplementedStoreHealthGrpcServer must be embedded to have forward compatible implementations.
+type UnimplementedStoreHealthGrpcServer struct {
+}
+
+func (UnimplementedStoreHealthGrpcServer) PingGrpc(context.Context, *PingRequest) (*PingResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PingGrpc not implemented")
+}
+func (UnimplementedStoreHealthGrpcServer) mustEmbedUnimplementedStoreHealthGrpcServer() {}
+
+// UnsafeStoreHealthGrpcServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to StoreHealthGrpcServer will
+// result in compilation errors.
+type UnsafeStoreHealthGrpcServer interface {
+	mustEmbedUnimplementedStoreHealthGrpcServer()
+}
+
+func RegisterStoreHealthGrpcServer(s grpc.ServiceRegistrar, srv StoreHealthGrpcServer) {
+	s.RegisterService(&StoreHealthGrpc_ServiceDesc, srv)
+}
+
+func _StoreHealthGrpc_PingGrpc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(StoreHealthGrpcServer).PingGrpc(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: StoreHealthGrpc_PingGrpc_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(StoreHealthGrpcServer).PingGrpc(ctx, req.(*PingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+// StoreHealthGrpc_ServiceDesc is the grpc.ServiceDesc for StoreHealthGrpc service.
+// It's only intended for direct use with grpc.RegisterService,
+// and not to be introspected or modified (even as a copy)
+var StoreHealthGrpc_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "store.StoreHealthGrpc",
+	HandlerType: (*StoreHealthGrpcServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "PingGrpc",
+			Handler:    _StoreHealthGrpc_PingGrpc_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "store/store.proto",
+}

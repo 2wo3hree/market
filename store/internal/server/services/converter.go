@@ -3,6 +3,7 @@ package services
 import (
 	"time"
 
+	"github.com/gofiber/fiber/v2/log"
 	"github.com/market/tools/pkg/dbtools"
 	"github.com/market/tools/pkg/helpers"
 	pb "github.com/market/tools/pkg/store/grpc/gen/store"
@@ -96,6 +97,11 @@ func toCategoryUpdateIn(request *pb.StoreUpdateRequest) *models.StoresUpdateFilt
 // ====================================================================================================================
 
 func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
+	if result == nil {
+		log.Warn("convertToSearchResponse: got nil input")
+		return &pb.StoreSearchResponse{Data: []*pb.StoreResponse{}}
+	}
+
 	data := make([]*pb.StoreResponse, len(*result))
 
 	for i, val := range *result {

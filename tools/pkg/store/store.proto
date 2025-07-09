@@ -81,3 +81,13 @@ message StoreDeleteRequest {
 message StoreDeleteResponse {
     string time = 1;
 }
+
+service StoreHealthGrpc {
+  rpc PingGrpc(PingRequest) returns (PingResponse) {}
+}
+
+message PingRequest {}
+
+message PingResponse{
+  bool data = 1;
+}

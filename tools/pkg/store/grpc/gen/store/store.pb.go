@@ -662,6 +662,86 @@ func (x *StoreDeleteResponse) GetTime() string {
 	return ""
 }
 
+type PingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PingRequest) Reset() {
+	*x = PingRequest{}
+	mi := &file_store_store_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PingRequest) ProtoMessage() {}
+
+func (x *PingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_store_store_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PingRequest.ProtoReflect.Descriptor instead.
+func (*PingRequest) Descriptor() ([]byte, []int) {
+	return file_store_store_proto_rawDescGZIP(), []int{8}
+}
+
+type PingResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          bool                   `protobuf:"varint,1,opt,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PingResponse) Reset() {
+	*x = PingResponse{}
+	mi := &file_store_store_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PingResponse) ProtoMessage() {}
+
+func (x *PingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_store_store_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PingResponse.ProtoReflect.Descriptor instead.
+func (*PingResponse) Descriptor() ([]byte, []int) {
+	return file_store_store_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *PingResponse) GetData() bool {
+	if x != nil {
+		return x.Data
+	}
+	return false
+}
+
 var File_store_store_proto protoreflect.FileDescriptor
 
 const file_store_store_proto_rawDesc = "" +
@@ -720,7 +800,10 @@ const file_store_store_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1c\n" +
 	"\tdeletedBy\x18\x02 \x01(\x03R\tdeletedBy\")\n" +
 	"\x13StoreDeleteResponse\x12\x12\n" +
-	"\x04time\x18\x01 \x01(\tR\x04time2\xd8\x02\n" +
+	"\x04time\x18\x01 \x01(\tR\x04time\"\r\n" +
+	"\vPingRequest\"\"\n" +
+	"\fPingResponse\x12\x12\n" +
+	"\x04data\x18\x01 \x01(\bR\x04data2\xd8\x02\n" +
 	"\tStoreGrpc\x12E\n" +
 	"\n" +
 	"SearchGrpc\x12\x19.store.StoreSearchRequest\x1a\x1a.store.StoreSearchResponse\"\x00\x12;\n" +
@@ -730,7 +813,9 @@ const file_store_store_proto_rawDesc = "" +
 	"\n" +
 	"UpdateGrpc\x12\x19.store.StoreUpdateRequest\x1a\x14.store.StoreResponse\"\x00\x12E\n" +
 	"\n" +
-	"DeleteGrpc\x12\x19.store.StoreDeleteRequest\x1a\x1a.store.StoreDeleteResponse\"\x00B8Z6github.com/market/tools/pkg/store/grpc/gen/store;storeb\x06proto3"
+	"DeleteGrpc\x12\x19.store.StoreDeleteRequest\x1a\x1a.store.StoreDeleteResponse\"\x002H\n" +
+	"\x0fStoreHealthGrpc\x125\n" +
+	"\bPingGrpc\x12\x12.store.PingRequest\x1a\x13.store.PingResponse\"\x00B8Z6github.com/market/tools/pkg/store/grpc/gen/store;storeb\x06proto3"
 
 var (
 	file_store_store_proto_rawDescOnce sync.Once
@@ -744,7 +829,7 @@ func file_store_store_proto_rawDescGZIP() []byte {
 	return file_store_store_proto_rawDescData
 }
 
-var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_store_store_proto_goTypes = []any{
 	(*StoreSearchRequest)(nil),     // 0: store.StoreSearchRequest
 	(*StoreSearchResponse)(nil),    // 1: store.StoreSearchResponse
@@ -754,42 +839,46 @@ var file_store_store_proto_goTypes = []any{
 	(*StoreUpdateRequest)(nil),     // 5: store.StoreUpdateRequest
 	(*StoreDeleteRequest)(nil),     // 6: store.StoreDeleteRequest
 	(*StoreDeleteResponse)(nil),    // 7: store.StoreDeleteResponse
-	(*wrapperspb.Int64Value)(nil),  // 8: google.protobuf.Int64Value
-	(*wrapperspb.StringValue)(nil), // 9: google.protobuf.StringValue
+	(*PingRequest)(nil),            // 8: store.PingRequest
+	(*PingResponse)(nil),           // 9: store.PingResponse
+	(*wrapperspb.Int64Value)(nil),  // 10: google.protobuf.Int64Value
+	(*wrapperspb.StringValue)(nil), // 11: google.protobuf.StringValue
 }
 var file_store_store_proto_depIdxs = []int32{
-	8,  // 0: store.StoreSearchRequest.phone1:type_name -> google.protobuf.Int64Value
-	8,  // 1: store.StoreSearchRequest.phone2:type_name -> google.protobuf.Int64Value
-	9,  // 2: store.StoreSearchRequest.lat:type_name -> google.protobuf.StringValue
-	9,  // 3: store.StoreSearchRequest.lng:type_name -> google.protobuf.StringValue
+	10, // 0: store.StoreSearchRequest.phone1:type_name -> google.protobuf.Int64Value
+	10, // 1: store.StoreSearchRequest.phone2:type_name -> google.protobuf.Int64Value
+	11, // 2: store.StoreSearchRequest.lat:type_name -> google.protobuf.StringValue
+	11, // 3: store.StoreSearchRequest.lng:type_name -> google.protobuf.StringValue
 	2,  // 4: store.StoreSearchResponse.data:type_name -> store.StoreResponse
-	8,  // 5: store.StoreResponse.phone1:type_name -> google.protobuf.Int64Value
-	8,  // 6: store.StoreResponse.phone2:type_name -> google.protobuf.Int64Value
-	9,  // 7: store.StoreResponse.lat:type_name -> google.protobuf.StringValue
-	9,  // 8: store.StoreResponse.lng:type_name -> google.protobuf.StringValue
-	8,  // 9: store.StoreCreateRequest.phone1:type_name -> google.protobuf.Int64Value
-	8,  // 10: store.StoreCreateRequest.phone2:type_name -> google.protobuf.Int64Value
-	9,  // 11: store.StoreCreateRequest.lat:type_name -> google.protobuf.StringValue
-	9,  // 12: store.StoreCreateRequest.lng:type_name -> google.protobuf.StringValue
-	9,  // 13: store.StoreUpdateRequest.name:type_name -> google.protobuf.StringValue
-	9,  // 14: store.StoreUpdateRequest.address:type_name -> google.protobuf.StringValue
-	8,  // 15: store.StoreUpdateRequest.phone1:type_name -> google.protobuf.Int64Value
-	8,  // 16: store.StoreUpdateRequest.phone2:type_name -> google.protobuf.Int64Value
-	9,  // 17: store.StoreUpdateRequest.lat:type_name -> google.protobuf.StringValue
-	9,  // 18: store.StoreUpdateRequest.lng:type_name -> google.protobuf.StringValue
-	9,  // 19: store.StoreUpdateRequest.status:type_name -> google.protobuf.StringValue
+	10, // 5: store.StoreResponse.phone1:type_name -> google.protobuf.Int64Value
+	10, // 6: store.StoreResponse.phone2:type_name -> google.protobuf.Int64Value
+	11, // 7: store.StoreResponse.lat:type_name -> google.protobuf.StringValue
+	11, // 8: store.StoreResponse.lng:type_name -> google.protobuf.StringValue
+	10, // 9: store.StoreCreateRequest.phone1:type_name -> google.protobuf.Int64Value
+	10, // 10: store.StoreCreateRequest.phone2:type_name -> google.protobuf.Int64Value
+	11, // 11: store.StoreCreateRequest.lat:type_name -> google.protobuf.StringValue
+	11, // 12: store.StoreCreateRequest.lng:type_name -> google.protobuf.StringValue
+	11, // 13: store.StoreUpdateRequest.name:type_name -> google.protobuf.StringValue
+	11, // 14: store.StoreUpdateRequest.address:type_name -> google.protobuf.StringValue
+	10, // 15: store.StoreUpdateRequest.phone1:type_name -> google.protobuf.Int64Value
+	10, // 16: store.StoreUpdateRequest.phone2:type_name -> google.protobuf.Int64Value
+	11, // 17: store.StoreUpdateRequest.lat:type_name -> google.protobuf.StringValue
+	11, // 18: store.StoreUpdateRequest.lng:type_name -> google.protobuf.StringValue
+	11, // 19: store.StoreUpdateRequest.status:type_name -> google.protobuf.StringValue
 	0,  // 20: store.StoreGrpc.SearchGrpc:input_type -> store.StoreSearchRequest
 	3,  // 21: store.StoreGrpc.ItemGrpc:input_type -> store.StoreItemRequest
 	4,  // 22: store.StoreGrpc.CreateGrpc:input_type -> store.StoreCreateRequest
 	5,  // 23: store.StoreGrpc.UpdateGrpc:input_type -> store.StoreUpdateRequest
 	6,  // 24: store.StoreGrpc.DeleteGrpc:input_type -> store.StoreDeleteRequest
-	1,  // 25: store.StoreGrpc.SearchGrpc:output_type -> store.StoreSearchResponse
-	2,  // 26: store.StoreGrpc.ItemGrpc:output_type -> store.StoreResponse
-	2,  // 27: store.StoreGrpc.CreateGrpc:output_type -> store.StoreResponse
-	2,  // 28: store.StoreGrpc.UpdateGrpc:output_type -> store.StoreResponse
-	7,  // 29: store.StoreGrpc.DeleteGrpc:output_type -> store.StoreDeleteResponse
-	25, // [25:30] is the sub-list for method output_type
-	20, // [20:25] is the sub-list for method input_type
+	8,  // 25: store.StoreHealthGrpc.PingGrpc:input_type -> store.PingRequest
+	1,  // 26: store.StoreGrpc.SearchGrpc:output_type -> store.StoreSearchResponse
+	2,  // 27: store.StoreGrpc.ItemGrpc:output_type -> store.StoreResponse
+	2,  // 28: store.StoreGrpc.CreateGrpc:output_type -> store.StoreResponse
+	2,  // 29: store.StoreGrpc.UpdateGrpc:output_type -> store.StoreResponse
+	7,  // 30: store.StoreGrpc.DeleteGrpc:output_type -> store.StoreDeleteResponse
+	9,  // 31: store.StoreHealthGrpc.PingGrpc:output_type -> store.PingResponse
+	26, // [26:32] is the sub-list for method output_type
+	20, // [20:26] is the sub-list for method input_type
 	20, // [20:20] is the sub-list for extension type_name
 	20, // [20:20] is the sub-list for extension extendee
 	0,  // [0:20] is the sub-list for field type_name
@@ -806,9 +895,9 @@ func file_store_store_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_store_proto_rawDesc), len(file_store_store_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_store_store_proto_goTypes,
 		DependencyIndexes: file_store_store_proto_depIdxs,
