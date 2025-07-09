@@ -1,29 +1,17 @@
-# Используем официальный образ Go как базовый
-FROM golang:1.24-alpine AS builder
-
-# Устанавливаем рабочую директорию внутри контейнера
-WORKDIR /app/store
-
-# Копируем исходники приложения в рабочую директорию
-COPY . .
-
-# Скачиваем все зависимости
-RUN cd ./store && go mod tidy
-
-# Собираем приложение
-RUN cd ./store/cmd/api && go build -o /app/main
-
-RUN cp ./store/.env /app/.env
-
-
-# Начинаем новую стадию сборки на основе минимального образа
 FROM alpine:latest
 
-# Добавляем исполняемый файл из первой стадии в корневую директорию контейнера
-COPY --from=builder app/main /main
-COPY --from=builder app/.env /.env
+# Установим curl для скачивания бинарника
+RUN apk add --no-cache curl
 
-# Открываем порт 9555
+# Скачиваем собранный бинарник из GitLab artifacts
+# ⚠️ ЗАМЕНИ JOB_ID на ID успешной сборки build-store
+RUN curl --location --output /main \
+  "https://studentgit.kata.academy/api/v4/projects/4376/jobs/1200857/artifacts/store/cmd/api/store-api"
+
+# Даем права на выполнение
+RUN chmod +x /main
+
+# Открываем порт
 EXPOSE 9555
 
 # Запускаем приложение
