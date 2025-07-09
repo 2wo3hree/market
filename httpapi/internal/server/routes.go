@@ -16,8 +16,17 @@ import (
 )
 
 // addCatalogRoutesV1 добавляем роутинг для версии catalog API v1
+func addAttributeRoutesV1(router fiber.Router, response httptools.Responder, attributeHandlers *handlers.AttributeHandlers) {
+	attributeGroup := router.Group("/attribute")
+	attributeGroup.Add("POST", "/search", response.OutputJSONWrapper(attributeHandlers.Search))
+	attributeGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(attributeHandlers.Item))
+	attributeGroup.Add("PUT", "", response.OutputJSONWrapper(attributeHandlers.Create))
+	attributeGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(attributeHandlers.Update))
+	attributeGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(attributeHandlers.Delete))
+}
+
 func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catalogHandlers *handlers.CatalogHandlers,
-	healthHandlers *handlers.HealthHandlers) {
+	healthHandlers *handlers.HealthHandlers, attributeHandlers *handlers.AttributeHandlers) {
 
 	router.Get("/swagger/*", fiberSwagger.WrapHandler)
 
@@ -27,6 +36,8 @@ func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catal
 	catalogGroup.Add("PUT", "", response.OutputJSONWrapper(catalogHandlers.Create))
 	catalogGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(catalogHandlers.Update))
 	catalogGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(catalogHandlers.Delete))
+
+	addAttributeRoutesV1(router, response, attributeHandlers)
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingCatalogServer))

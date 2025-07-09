@@ -14,6 +14,7 @@ import (
 	"github.com/market/tools/pkg/httptools"
 
 	"httpapi/internal/clients"
+	"httpapi/internal/clients/service/catalog"
 	"httpapi/internal/config"
 	logs "httpapi/internal/logger"
 	"httpapi/internal/server"
@@ -45,6 +46,12 @@ func main() {
 		}
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
+
+		// Инициализация AttributeServices
+		if rpcClient, ok := catalogClient.(*catalog.CatalogCategoryClient); ok {
+			attrClient := catalog.NewAttributeClient(rpcClient.Client)
+			servicesClients.SetAttributeService(attrClient)
+		}
 
 		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
 		if err != nil {
@@ -97,6 +104,7 @@ func main() {
 	//healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
+	attributeHandler := handlers.NewAttributeHandlers(decoder, servicesClients.GetAttributeService(), timeoutWrite, logger)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
@@ -107,7 +115,7 @@ func main() {
 	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
 
 	server.AddSwaggerRoute(webServer)
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, attributeHandler)
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 

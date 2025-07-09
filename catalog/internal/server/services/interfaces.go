@@ -22,3 +22,12 @@ type CategoryServices interface {
 type HealthServices interface {
 	Ping(in *models.PingIn, out *models.PingOut) error
 }
+
+// AttributeServices интерфейс сервиса для работы с атрибутами
+type AttributeServices interface {
+	Search(in *models.AttributeSearchIn, out *models.Attributes) error
+	Item(in *models.AttributeItemIn, out *models.Attribute) error
+	Create(in *models.AttributeCreateIn, out *models.Attribute) error
+	Update(in *models.AttributeUpdateIn, out *models.Attribute) error
+	Delete(in *models.AttributeDeleteIn, out *models.AttributeDeleteOut) error
+}
