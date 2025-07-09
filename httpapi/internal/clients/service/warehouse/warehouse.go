@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+	"httpapi/internal/models/warehouse"
 
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
-	"httpapi/internal/models"
 )
 
 // warehouseClient структура RPC-клиента (первая конкретная фабрика)
@@ -25,7 +25,7 @@ func NewWarehouseClient(client *rpc.Client, logger *zap.Logger) WarehouseService
 	}
 }
 
-func (c *warehouseClient) Search(ctx context.Context, in *models.WarehouseSearchIn) (*models.WarehouseSearchOut, error) {
+func (c *warehouseClient) Search(ctx context.Context, in *warehouse.WarehouseSearchIn) (*warehouse.WarehouseSearchOut, error) {
 	info := "client rpc warehouse service search items"
 
 	deadline, ok := ctx.Deadline()
@@ -35,11 +35,11 @@ func (c *warehouseClient) Search(ctx context.Context, in *models.WarehouseSearch
 	}
 	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
 
-	ch := make(chan *models.WarehouseSearchOut)
+	ch := make(chan *warehouse.WarehouseSearchOut)
 	chErr := make(chan error)
 
 	go func() {
-		reply := new(models.WarehouseSearchOut)
+		reply := new(warehouse.WarehouseSearchOut)
 		err := c.Client.Call("WarehouseService.Search", in, reply)
 
 		if err != nil {
@@ -52,10 +52,10 @@ func (c *warehouseClient) Search(ctx context.Context, in *models.WarehouseSearch
 		return
 	}()
 
-	return httptools.SelectChannels[models.WarehouseSearchOut](ctx, ch, chErr, info, in, c.logger)
+	return httptools.SelectChannels[warehouse.WarehouseSearchOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *warehouseClient) Item(ctx context.Context, id int64) (*models.WarehouseOut, error) {
+func (c *warehouseClient) Item(ctx context.Context, id int64) (*warehouse.WarehouseOut, error) {
 	info := "client rpc warehouse service get item"
 
 	deadline, ok := ctx.Deadline()
@@ -64,15 +64,15 @@ func (c *warehouseClient) Item(ctx context.Context, id int64) (*models.Warehouse
 		return nil, errors.Wrap(errors.StatusDeadlineExceeded, nil)
 	}
 	timeout := time.Until(deadline) - DefaultDiffTimeout
-	in := &models.WarehouseItemIn{Id: id, Timeout: timeout}
+	in := &warehouse.WarehouseItemIn{Id: id, Timeout: timeout}
 
-	ch := make(chan *models.WarehouseOut)
+	ch := make(chan *warehouse.WarehouseOut)
 	chErr := make(chan error)
 
 	go func() {
 		defer close(ch)
 		defer close(chErr)
-		reply := new(models.WarehouseOut)
+		reply := new(warehouse.WarehouseOut)
 		err := c.Client.Call("WarehouseService.Item", in, reply)
 		c.logger.Info("Client", zap.Any("reply", reply))
 		c.logger.Info("Client", zap.Error(err))
@@ -84,10 +84,10 @@ func (c *warehouseClient) Item(ctx context.Context, id int64) (*models.Warehouse
 		return
 	}()
 
-	return httptools.SelectChannels[models.WarehouseOut](ctx, ch, chErr, info, in, c.logger)
+	return httptools.SelectChannels[warehouse.WarehouseOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *warehouseClient) Create(ctx context.Context, in *models.WarehouseCreateIn) (*models.WarehouseOut, error) {
+func (c *warehouseClient) Create(ctx context.Context, in *warehouse.WarehouseCreateIn) (*warehouse.WarehouseOut, error) {
 	info := "client rpc warehouse service create item"
 
 	deadline, ok := ctx.Deadline()
@@ -97,11 +97,11 @@ func (c *warehouseClient) Create(ctx context.Context, in *models.WarehouseCreate
 	}
 	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
 
-	ch := make(chan *models.WarehouseOut)
+	ch := make(chan *warehouse.WarehouseOut)
 	chErr := make(chan error)
 
 	go func() {
-		reply := new(models.WarehouseOut)
+		reply := new(warehouse.WarehouseOut)
 		err := c.Client.Call("WarehouseService.Create", in, reply)
 
 		if err != nil {
@@ -114,10 +114,10 @@ func (c *warehouseClient) Create(ctx context.Context, in *models.WarehouseCreate
 		return
 	}()
 
-	return httptools.SelectChannels[models.WarehouseOut](ctx, ch, chErr, info, in, c.logger)
+	return httptools.SelectChannels[warehouse.WarehouseOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *warehouseClient) Update(ctx context.Context, in *models.WarehouseUpdateIn) (*models.WarehouseOut, error) {
+func (c *warehouseClient) Update(ctx context.Context, in *warehouse.WarehouseUpdateIn) (*warehouse.WarehouseOut, error) {
 	info := "client rpc warehouse service update item"
 
 	deadline, ok := ctx.Deadline()
@@ -127,11 +127,11 @@ func (c *warehouseClient) Update(ctx context.Context, in *models.WarehouseUpdate
 	}
 	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
 
-	ch := make(chan *models.WarehouseOut)
+	ch := make(chan *warehouse.WarehouseOut)
 	chErr := make(chan error)
 
 	go func() {
-		reply := new(models.WarehouseOut)
+		reply := new(warehouse.WarehouseOut)
 		err := c.Client.Call("WarehouseService.Update", in, reply)
 		c.logger.Info("rpc!!!!", zap.Any("reply", reply), zap.Any("in", in))
 
@@ -145,10 +145,10 @@ func (c *warehouseClient) Update(ctx context.Context, in *models.WarehouseUpdate
 		return
 	}()
 
-	return httptools.SelectChannels[models.WarehouseOut](ctx, ch, chErr, info, in, c.logger)
+	return httptools.SelectChannels[warehouse.WarehouseOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *warehouseClient) Delete(ctx context.Context, in *models.WarehouseDeleteIn) (*models.WarehouseDeleteOut, error) {
+func (c *warehouseClient) Delete(ctx context.Context, in *warehouse.WarehouseDeleteIn) (*warehouse.WarehouseDeleteOut, error) {
 	info := "client rpc warehouse service delete item"
 
 	deadline, ok := ctx.Deadline()
@@ -158,11 +158,11 @@ func (c *warehouseClient) Delete(ctx context.Context, in *models.WarehouseDelete
 	}
 	in.Timeout = time.Until(deadline) - DefaultDiffTimeout
 
-	ch := make(chan *models.WarehouseDeleteOut)
+	ch := make(chan *warehouse.WarehouseDeleteOut)
 	chErr := make(chan error)
 
 	go func() {
-		reply := new(models.WarehouseDeleteOut)
+		reply := new(warehouse.WarehouseDeleteOut)
 		err := c.Client.Call("WarehouseService.Delete", in, reply)
 
 		if err != nil {
@@ -175,5 +175,5 @@ func (c *warehouseClient) Delete(ctx context.Context, in *models.WarehouseDelete
 		return
 	}()
 
-	return httptools.SelectChannels[models.WarehouseDeleteOut](ctx, ch, chErr, info, in, c.logger)
+	return httptools.SelectChannels[warehouse.WarehouseDeleteOut](ctx, ch, chErr, info, in, c.logger)
 }

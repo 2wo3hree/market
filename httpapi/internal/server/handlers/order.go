@@ -4,23 +4,26 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"httpapi/internal/clients/service/orders"
-	"httpapi/internal/dto"
 	"log"
 	"strconv"
 	"time"
+
+	"go.uber.org/zap"
 
 	"github.com/gofiber/fiber/v2"
 	pb "github.com/market/tools/order/grpc/gen"
 	"github.com/market/tools/pkg/godecoder"
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
-	"go.uber.org/zap"
+
+	"httpapi/internal/clients/service/orders"
+	dto "httpapi/internal/dto/order"
+	"httpapi/internal/tools"
 )
 
 var orderErr = "order error не заполнен обязательный параметр"
 
-// CatalogHandlers handlers для взаимодействия с order api
+// OrderHandlers handlers для взаимодействия с order api
 type OrderHandlers struct {
 	godecoder.Decoder
 	orders.OrderServiceGRPC
@@ -28,13 +31,11 @@ type OrderHandlers struct {
 	logger  *zap.Logger
 }
 
-var DefaultHandlersTimeout = 5 * time.Second
-
 func NewOrderHandlers(decoder godecoder.Decoder, client orders.OrderServiceGRPC, timeout time.Duration,
 	logger *zap.Logger) *OrderHandlers {
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 	return &OrderHandlers{
 		Decoder:          decoder,
@@ -286,8 +287,8 @@ func orderValidator(item *dto.OrderCrtUpdRequest) error {
 	return nil
 }
 
-// health
-func (o OrderHandlers) HealthChecker(c *fiber.Ctx) (any, error) {
+// HealthChecker health
+func (o *OrderHandlers) HealthChecker(c *fiber.Ctx) (any, error) {
 	info := "ping order service"
 
 	ctx, cancel := context.WithTimeout(c.Context(), o.timeout)

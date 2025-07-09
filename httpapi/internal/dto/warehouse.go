@@ -3,7 +3,7 @@ package dto
 import (
 	"time"
 
-	"httpapi/internal/models"
+	"httpapi/internal/models/warehouse"
 )
 
 type Warehouses []*Warehouse
@@ -25,7 +25,7 @@ type Warehouse struct {
 }
 
 // NewWarehouse конструктор сущности
-func NewWarehouse(data *models.WarehouseOut) *Warehouse {
+func NewWarehouse(data *warehouse.WarehouseOut) *Warehouse {
 	if data == nil {
 		return nil
 	}

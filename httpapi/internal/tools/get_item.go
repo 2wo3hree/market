@@ -17,27 +17,30 @@ type itemCatalog[T any] interface {
 
 // itemSupplier - общий интерфейс хранилища supplier
 type itemSupplier[T any] interface {
-	Item(ctx context.Context, id int64) (*T, error)  // Changed to use same method name
+	Item(ctx context.Context, id int64) (*T, error) // Changed to use same method name
 }
 
 // GetItem - универсальная функция для получения элемента
 func GetItem[T any, S interface {
-    Item(ctx context.Context, id int64) (*T, error)
+	Item(ctx context.Context, id int64) (*T, error)
 }](service S, c *fiber.Ctx) (*T, error) {
-    id, err := c.ParamsInt("id")
-    if err != nil || id <= 0 {
-        return nil, err
-    }
+	id, err := c.ParamsInt("id")
+	if err != nil || id <= 0 {
+		return nil, err
+	}
 
-    item, err := service.Item(c.Context(), int64(id))
-    if err != nil {
-        return nil, err
-    }
-    if item == nil {
-        return nil, errors.New(errors.StatusItemNotFound)
-    }
+	ctx, cancel := context.WithTimeout(c.Context(), DefaultHandlersTimeout)
+	defer cancel()
 
-    return item, nil
+	item, err := service.Item(ctx, int64(id))
+	if err != nil {
+		return nil, err
+	}
+	if item == nil {
+		return nil, errors.New(errors.StatusItemNotFound)
+	}
+
+	return item, nil
 }
 
 // T - *models.Item

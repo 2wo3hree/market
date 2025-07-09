@@ -1,6 +1,8 @@
-package dto
+package order
 
-import "github.com/market/tools/pkg/httptools"
+import (
+	"github.com/market/tools/pkg/httptools"
+)
 
 type OrderResponse struct {
 	Data    *Order

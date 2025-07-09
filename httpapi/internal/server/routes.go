@@ -1,18 +1,13 @@
 package server
 
 import (
-//	"httpapi/internal/server/handlers"
-	_ "httpapi/swagger"
-
 	"github.com/gofiber/fiber/v2"
-
-	// fiberSwagger "github.com/swaggo/fiber-swagger"
-
 	"github.com/market/tools/pkg/httptools"
 	fiberSwagger "github.com/swaggo/fiber-swagger"
-
+	"httpapi/internal/server/handlers/supplier"
 
 	"httpapi/internal/server/handlers"
+	_ "httpapi/swagger"
 )
 
 // addCatalogRoutesV1 добавляем роутинг для версии catalog API v1
@@ -68,11 +63,23 @@ func addWarehouseRoutesV1(router fiber.Router, response httptools.Responder, war
 	//warehouseGroup := router.Group("/warehouse")
 	router.Add("POST", "/search", response.OutputJSONWrapper(warehouseHandlers.Search))
 	router.Add("GET", "/:id<int>", response.OutputJSONWrapper(warehouseHandlers.Item))
-	// TODO: POST сделать для создания объекта (?)
 	router.Add("PUT", "", response.OutputJSONWrapper(warehouseHandlers.Create))
 	router.Add("PUT", "/:id<int>", response.OutputJSONWrapper(warehouseHandlers.Update))
 	router.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(warehouseHandlers.Delete))
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingWarehouseServer))
+}
+
+func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supplierHandlers *supplier.SupplierHandlers,
+	healthHandlers *supplier.SupplierHealthHandlers) {
+	supplierGroup := router.Group("")
+	supplierGroup.Add("POST", "/search", response.OutputJSONWrapper(supplierHandlers.Search))
+	supplierGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Item))
+	supplierGroup.Add("PUT", "", response.OutputJSONWrapper(supplierHandlers.Create))
+	supplierGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Update))
+	supplierGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Delete))
+
+	healthGroup := router.Group("/ping")
+	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingSupplierServer))
 }

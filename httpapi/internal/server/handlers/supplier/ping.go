@@ -13,16 +13,16 @@ import (
 
 // SupplierHealthHandlers handler для ping проверки работоспособности сервисов
 type SupplierHealthHandlers struct {
-	health   supplier.SupplierHealthServices
-	timeout  time.Duration
-	logger   *zap.Logger
+	health  supplier.SupplierHealthServices
+	timeout time.Duration
+	logger  *zap.Logger
 }
 
 // NewSupplierHealthHandlers - конструктор для HealthHandlers
 
 func NewSupplierHealthHandlers(
 	healthService supplier.SupplierHealthServices,
-	timeout time.Duration, 
+	timeout time.Duration,
 	logger *zap.Logger,
 ) *SupplierHealthHandlers {
 	ts := timeout
@@ -36,7 +36,6 @@ func NewSupplierHealthHandlers(
 		logger:  logger,
 	}
 }
-
 
 //  PingSupplierServer возвращает bool ответ supplier сервера о работоспособности
 //
@@ -64,7 +63,7 @@ func (h *SupplierHealthHandlers) PingSupplierServer(c *fiber.Ctx) (interface{}, 
 		time.Sleep(100 * time.Millisecond) // small delay between retries
 	}
 
-	h.logger.Error(info, 
+	h.logger.Error(info,
 		zap.Error(lastErr),
 		zap.String("path", c.Path()),
 	)

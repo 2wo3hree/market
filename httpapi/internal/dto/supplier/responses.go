@@ -2,8 +2,7 @@ package supplier
 
 import "github.com/market/tools/pkg/httptools"
 
-
-// SupplierResponse структура ответа со списком
+// SuppliersResponse структура ответа со списком
 type SuppliersResponse struct {
 	Data    []*Supplier       `json:"data"`
 	Details httptools.Details `json:"details"`
