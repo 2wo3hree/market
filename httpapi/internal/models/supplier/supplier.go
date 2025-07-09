@@ -29,8 +29,6 @@ type Supplier struct {
 	CreatedBy   int           `json:"created_by"`
 	UpdatedAt   sql.NullTime  `json:"updated_at"`
 	UpdatedBy   sql.NullInt64 `json:"updated_by"`
-	DeletedAt   sql.NullTime  `json:"deleted_at"`
-	DeletedBy   sql.NullInt64 `json:"deleted_by"`
 }
 
 func (s SupplierStatus) ToProto() int32 {

@@ -3,18 +3,18 @@ package models
 import "time"
 
 type SupplierOut struct {
-	Id          int64      `json:"id"`
-	Name        string     `json:"name"`
-	Address     string     `json:"address"`
-	Phone1      string     `json:"phone1"`
-	Phone2      *string    `json:"phone2,omitempty"`
-	Lat         string     `json:"lat"`
-	Lon         string     `json:"lon"`
-	Status      string     `json:"status"`
-	Description *string    `json:"description,omitempty"`
-	CreatedAt   time.Time  `json:"created_at"`
-	CreatedBy   int64      `json:"created_by"`
-	UpdatedAt   *time.Time `json:"updated_at,omitempty"`
+	Id          int64                `json:"id"`
+	Name        string               `json:"name"`
+	Address     string               `json:"address"`
+	Phone1      string               `json:"phone1"`
+	Phone2      *string              `json:"phone2,omitempty"`
+	Lat         string               `json:"lat"`
+	Lon         string               `json:"lon"`
+	Status      string               `json:"status"`
+	Description *string              `json:"description,omitempty"`
+	CreatedAt   time.Time            `json:"created_at"`
+	CreatedBy   int64                `json:"created_by"`
+	UpdatedAt   *time.Time           `json:"updated_at,omitempty"`
 	Products    []SupplierProductOut `json:"products,omitempty"`
 }
 

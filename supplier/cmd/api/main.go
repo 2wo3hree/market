@@ -24,6 +24,7 @@ func main() {
 
 	// Создаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
+	
 
 	// инициализация БД
 	db, err := dbtools.NewClient(context.Background(), cfg.DatabaseURI)

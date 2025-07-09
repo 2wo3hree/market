@@ -2,16 +2,17 @@ package repository
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"time"
 
-	"go.uber.org/zap"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/market/tools/pkg/dbtools"
 	errorm "github.com/market/tools/pkg/helpers"
 	sq "github.com/n-r-w/squirrel"
+	"go.uber.org/zap"
 
 	"supplier/internal/models"
 )
@@ -226,95 +227,133 @@ func (br *supplierRepository) Create(ctx context.Context, supplier *models.Suppl
 
 // Update modifies supplier information and returns the updated entity
 func (br *supplierRepository) Update(ctx context.Context, supplier *models.Supplier) (*models.Supplier, error) {
-    var result *models.Supplier
-    err := br.WithTx(ctx, func(ctx context.Context) error {
-        
-        // Verify supplier exists
-        var exists bool
+    ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+    defer cancel()
 
-        existQuery := `
-            SELECT EXISTS(
-                SELECT 1 
-                FROM suppliers 
-                WHERE id=$1 AND deleted_at IS NULL
-            )
-        `
-        err := br.GetDb(ctx).QueryRow(ctx,
-            existQuery,
-            supplier.Id,
-        ).Scan(&exists)
-        
-        if err != nil {
-            return fmt.Errorf("check supplier exists: %w", err)
-        }
-        if !exists {
-            return fmt.Errorf("supplier %d not found", supplier.Id)
-        }
-
-        // Update supplier
-        updateQuery := `
-            UPDATE suppliers SET
-                status = $1,
-                updated_by = $2,
-                updated_at = CURRENT_TIMESTAMP
-            WHERE id = $3
-            RETURNING updated_at, created_at, created_by
-        `
-
-        err = br.GetDb(ctx).QueryRow(
-            ctx, 
-            updateQuery,
-            supplier.Status,
-            supplier.UpdatedBy,
-            supplier.Id,
-        ).Scan(
-            &supplier.UpdatedAt,
-            &supplier.CreatedAt,
-            &supplier.CreatedBy,
-        )
-
-        if err != nil {
-            return fmt.Errorf("update supplier: %w", err)
-        }
-
-        result = supplier
-        return nil
-    })
-
-    if err == nil && result != nil {
-        br.logger.Debug("Supplier updated",
-            zap.Int64("supplier_id", result.Id),
-            zap.Int64("updated_by", result.UpdatedBy.Int64))
+    // First get the current values from the database
+    current, err := br.Item(ctxDb, supplier.Id)
+    if err != nil {
+        return nil, err
     }
 
-    return result, err
+    // Build the update query
+    sqlBuilder := sq.Update("suppliers").
+        Set("updated_at", time.Now()).
+        Set("updated_by", supplier.UpdatedBy)
+
+    // Only update fields that have non-zero values
+    if supplier.Name != "" {
+        sqlBuilder = sqlBuilder.Set("name", supplier.Name)
+    } else {
+        sqlBuilder = sqlBuilder.Set("name", current.Name)
+    }
+
+    if supplier.Address != "" {
+        sqlBuilder = sqlBuilder.Set("address", supplier.Address)
+    } else {
+        sqlBuilder = sqlBuilder.Set("address", current.Address)
+    }
+
+    if supplier.Phone1 != "" {
+        sqlBuilder = sqlBuilder.Set("phone1", supplier.Phone1)
+    } else {
+        sqlBuilder = sqlBuilder.Set("phone1", current.Phone1)
+    }
+
+    // Handle Phone2 (which might be NULL in database)
+    if supplier.Phone2.Valid {
+        sqlBuilder = sqlBuilder.Set("phone2", supplier.Phone2)
+    } else {
+        sqlBuilder = sqlBuilder.Set("phone2", current.Phone2)
+    }
+
+    // Continue for other fields...
+    if supplier.Lat != "" {
+        sqlBuilder = sqlBuilder.Set("lat", supplier.Lat)
+    } else {
+        sqlBuilder = sqlBuilder.Set("lat", current.Lat)
+    }
+
+    if supplier.Lon != "" {
+        sqlBuilder = sqlBuilder.Set("lon", supplier.Lon)
+    } else {
+        sqlBuilder = sqlBuilder.Set("lon", current.Lon)
+    }
+
+    if supplier.Status != 0 {
+        sqlBuilder = sqlBuilder.Set("status", supplier.Status)
+    } else {
+        sqlBuilder = sqlBuilder.Set("status", current.Status)
+    }
+
+    if supplier.Description.Valid {
+        sqlBuilder = sqlBuilder.Set("description", supplier.Description)
+    } else {
+        sqlBuilder = sqlBuilder.Set("description", current.Description)
+    }
+
+    sqlBuilder = sqlBuilder.Where("id = ?", supplier.Id).
+        Suffix("RETURNING updated_at")
+
+    q, a, err := sqlBuilder.PlaceholderFormat(sq.Dollar).ToSql()
+    if err != nil {
+        return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+    }
+
+    var updatedAt time.Time
+    err = br.TxRepository.GetDb(ctxDb).QueryRow(ctxDb, q, a...).Scan(&updatedAt)
+    if errors.Is(err, pgx.ErrNoRows) {
+        return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
+    }
+    if err != nil {
+        return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+    }
+    
+    br.logger.Debug("Supplier updated",
+        zap.Int64("supplier_id", supplier.Id),
+        zap.String("name", supplier.Name),
+        zap.Time("updated_at", updatedAt))
+    
+    supplier.UpdatedAt = sql.NullTime{Time: updatedAt, Valid: true}
+    return supplier, nil
 }
 
-func (r *supplierRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
-    var deletedAt time.Time
-    
-    // Simple update without transaction
-    err := r.GetDb(ctx).QueryRow(ctx, `
-        UPDATE suppliers SET 
-            deleted_at = NOW(),
+// Delete updates (soft-delete) supplier information and returns the updated entity
+func (br *supplierRepository) Delete(ctx context.Context, id, userID int64) (*time.Time, error) {
+    ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+    defer cancel()
+
+    q := `
+        UPDATE suppliers 
+        SET deleted_at = NOW(),
             deleted_by = $1,
             status = $2
-        WHERE id = $3
+        WHERE id = $3 AND deleted_at IS NULL
         RETURNING deleted_at
-    `, deletedBy, models.StatusDeleted, id).Scan(&deletedAt)
-
-    if err != nil {
-        if errors.Is(err, pgx.ErrNoRows) {
-            return nil, fmt.Errorf("supplier not found")
-        }
-        return nil, fmt.Errorf("database error: %w", err)
+    `
+    
+    var deletedAt time.Time
+    err := br.GetDb(ctxDb).QueryRow(ctxDb, q, 
+        userID, 
+        models.StatusDeleted,
+        id,
+    ).Scan(&deletedAt)
+    
+    if errors.Is(err, pgx.ErrNoRows) {
+        return nil, nil
     }
-
+    if err != nil {
+        br.logger.Error("Delete query failed",
+            zap.Int64("id", id),
+            zap.Error(err))
+        return nil, err
+    }
+    
     return &deletedAt, nil
 }
 
-// This method counts total number of suppliers
-func (r *supplierRepository) Count(ctx context.Context, filter *models.SuppliersFilter) (int64, error) {
+// total number of suppliers
+func (br *supplierRepository) Count(ctx context.Context, filter *models.SuppliersFilter) (int64, error) {
     if ctx.Err() != nil {
         return 0, ctx.Err()
     }
@@ -341,7 +380,7 @@ func (r *supplierRepository) Count(ctx context.Context, filter *models.Suppliers
     }
 
     var count int64
-    err = r.GetDb(ctx).QueryRow(ctx, sql, args...).Scan(&count)
+    err = br.GetDb(ctx).QueryRow(ctx, sql, args...).Scan(&count)
     if err != nil {
         return 0, fmt.Errorf("failed to count suppliers: %w", err)
     }

@@ -8,7 +8,6 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
-
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
 
@@ -163,7 +162,12 @@ func (s *SupplierService) Create(in *models.SupplierCreateIn, out *models.Suppli
 }
 
 func (s *SupplierService) Update(in *models.SupplierUpdateIn, out *models.SupplierOut) error {
-    if in == nil {
+    
+	s.logger.Info("Update request started",
+        zap.Any("input", in),
+        zap.Stack("stacktrace"))
+    
+	if in == nil {
         s.logger.Warn("Nil update input")
         return status.Error(codes.InvalidArgument, "nil input")
     }
@@ -171,67 +175,63 @@ func (s *SupplierService) Update(in *models.SupplierUpdateIn, out *models.Suppli
     ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
     defer cancel()
 
-    s.logger.Debug("RPC Update called",
-        zap.Int64("id", in.Id),
-        zap.Int32("status", int32(in.Status)),
-        zap.Int64("updated_by", in.UpdatedBy))
-
-    // Update only the changed fields
+    // Convert UpdateIn to Supplier model
     updateData := &models.Supplier{
-        Id:        in.Id,
-        Status:    models.SupplierStatus(in.Status),
-        UpdatedBy: sql.NullInt64{Int64: in.UpdatedBy, Valid: true},
+        Id:          in.Id,
+        Name:        in.Name,
+        Address:     in.Address,
+        Phone1:      in.Phone1,
+        Phone2:      sql.NullString{String: in.Phone2, Valid: in.Phone2 != ""},
+        Lat:         in.Lat,
+        Lon:         in.Lon,
+        Status:      models.SupplierStatus(in.Status),
+        Description: sql.NullString{String: in.Description, Valid: in.Description != ""},
+        UpdatedBy:   sql.NullInt64{Int64: in.UpdatedBy, Valid: true},
     }
 
-    updated, err := s.repo.Update(ctx, updateData)
+    ch := make(chan *models.Supplier)
+    chErr := make(chan error)
+
+    go func() {
+        defer close(ch)
+        defer close(chErr)
+
+        updated, err := s.repo.Update(ctx, updateData)
+        if err != nil {
+            s.logger.Error("Repository update failed",
+                zap.Error(err),
+                zap.Any("input", updateData))
+            chErr <- err
+            return
+        }
+        ch <- updated
+    }()
+
+    item, err := httptools.SelectChannels[models.Supplier](ctx, ch, chErr, "supplier update", in, s.logger)
     if err != nil {
-        s.logger.Error("Repository update failed",
-            zap.Int64("id", in.Id),
-            zap.Error(err))
-        return status.Error(codes.Internal, "update failed")
+        s.logger.Error("Update failed completely",
+            zap.Error(err),
+            zap.Any("original_input", in),
+            zap.Any("db_input", updateData))
+        return status.Errorf(codes.Internal, "update failed: %v", err)
     }
 
-    *out = *models.ConvertSupplierToOut(updated)
+    *out = *models.ConvertSupplierToOut(item)
     return nil
 }
 
-
 func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *time.Time) error {
-    if in == nil {
-        s.logger.Warn("Nil delete input")
-        return status.Error(codes.InvalidArgument, "nil input")
-    }
-	
-	ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
+    ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
     defer cancel()
 
-	s.logger.Debug("RPC Delete called",
-        zap.Int64("id", in.Id),
-        zap.Int64("deleted_by", in.DeletedBy))
-
-    if in.Id == 0 || in.DeletedBy == 0 {
-        s.logger.Warn("Invalid delete input",
-            zap.Any("input", in))
-        return status.Error(codes.InvalidArgument, "invalid input")
-    }
-
-    // First verify the supplier exists
-    if _, err := s.repo.Item(ctx, in.Id); err != nil {
-        s.logger.Warn("Supplier not found for deletion",
-            zap.Int64("id", in.Id),
-            zap.Error(err))
-        return status.Error(codes.NotFound, "supplier not found")
-    }
-
-    // Now delete the supplier
-    deletedAt, err := s.repo.Delete(ctx, in.DeletedBy, in.Id)
+    deletedAt, err := s.repo.Delete(ctx, in.Id, in.DeletedBy)
     if err != nil {
-        s.logger.Error("Delete operation failed",
+        s.logger.Error("Delete failed",
             zap.Int64("id", in.Id),
             zap.Error(err))
         return status.Error(codes.Internal, "delete failed")
     }
-
+    
     *out = *deletedAt
     return nil
 }

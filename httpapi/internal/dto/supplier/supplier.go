@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"time"
 
-	"httpapi/internal/models/supplier"
+	models "httpapi/internal/models/supplier"
 )
 
 type SupplierStatus int
@@ -32,8 +32,6 @@ type Supplier struct {
 	CreatedBy   int            `json:"created_by"`
 	UpdatedAt   sql.NullTime   `json:"updated_at"`
 	UpdatedBy   sql.NullInt64  `json:"updated_by"`
-	DeletedAt   sql.NullTime   `json:"deleted_at"`
-	DeletedBy   sql.NullInt64  `json:"deleted_by"`
 }
 
 func (s SupplierStatus) ToProto() int32 {
@@ -67,7 +65,7 @@ func SupplierStatusFromString(s string) SupplierStatus {
 }
 
 // NewSupplier конструктор сущности
-func NewSupplier(data *supplier.SupplierOut) *Supplier {
+func NewSupplier(data *models.SupplierOut) *Supplier {
     if data == nil {
         return nil
     }
@@ -85,10 +83,8 @@ func NewSupplier(data *supplier.SupplierOut) *Supplier {
         CreatedAt:   data.CreatedAt,
         CreatedBy:   int(data.CreatedBy),
         UpdatedAt:   timeFromPtr(data.UpdatedAt),
-        UpdatedBy:   int64FromPtr(data.UpdatedBy),
     }
 }
-
 
 func stringFromPtr(s *string) string {
     if s == nil {
@@ -102,11 +98,4 @@ func timeFromPtr(t *time.Time) sql.NullTime {
         return sql.NullTime{Valid: false}
     }
     return sql.NullTime{Time: *t, Valid: true}
-}
-
-func int64FromPtr(i *int64) sql.NullInt64 {
-    if i == nil {
-        return sql.NullInt64{Valid: false}
-    }
-    return sql.NullInt64{Int64: *i, Valid: true}
 }
