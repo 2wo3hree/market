@@ -33,7 +33,8 @@ type SupplierOut struct {
 
 // SupplierDeleteOut ответ на удаление suppliers
 type SupplierDeleteOut struct {
-	Time *time.Time `json:"time"`
+    Success bool        `json:"success"`
+    Time    *time.Time  `json:"time"`
 }
 
 func ConvertToSupplierSearchOut(res *pbsupplier.SupplierSearchResponse) *SupplierSearchOut {

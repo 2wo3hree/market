@@ -252,11 +252,10 @@ func (h *SupplierHandlers) Delete(c *fiber.Ctx) (any, error) {
     ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
     defer cancel()
 
-    var deleteOut models.SupplierDeleteOut
-    err = h.service.Delete(ctx, &models.SupplierDeleteIn{
+    deleteOut, err := h.service.Delete(ctx, &models.SupplierDeleteIn{
         Id:        int64(id),
         DeletedBy: req.DeletedBy,
-    }, &deleteOut)
+    })
     
     if err != nil {
         code, errFinal := errors.Require(info, err, id, h.logger)
@@ -268,5 +267,5 @@ func (h *SupplierHandlers) Delete(c *fiber.Ctx) (any, error) {
         return httptools.NewSuccessResponse(false), errFinal
     }
 
-    return httptools.NewSuccessResponse(deleteOut.Success), nil
+    return httptools.NewSuccessResponse(deleteOut.Time != nil), nil
 }
