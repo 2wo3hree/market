@@ -32,19 +32,6 @@ func SetSupplierClient(cfg supcon.SupplierServiceConfig, logger *zap.Logger) (su
 	}
 
 	addr := rpcSupplierClientAddress(cfg)
-	
-	// if cfg.ServerType == "rpc" {
-	// 	clientConn, err := rpc.Dial("tcp", rpcSupplierClientAddress(cfg))
-	// 	if err != nil {
-	// 		logger.Error("failed to create client to supplier service connect", zap.Error(err), zap.String("type", cfg.ServerType))
-	// 		return nil, nil, err
-	// 	}
-
-	// 	logger.Info("supplier client started", zap.String("host", cfg.ServerHost),
-	// 		zap.String("port", cfg.ServerPort), zap.String("protocol", cfg.ServerType))
-
-	// 	return supplier.NewSupplierClient(clientConn, logger), supplier.NewSupplierHealthClient(clientConn, logger), nil
-	// }
 
 	if cfg.ServerType == "rpc" || cfg.ServerType == "json-rpc" {
 		var clientConn *rpc.Client

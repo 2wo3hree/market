@@ -19,6 +19,8 @@ import (
 
 	"catalog/internal/repository"
 	"catalog/internal/server/services"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type Server interface {
@@ -48,6 +50,10 @@ func SetServer(repo repository.CategoryRepository, cfg configcore.ServerConfig, 
 
 	} else {
 		categoryService := services.NewCategoryService(repo, logger) //сервисы для RPC-сервера
+		// Получаем *pgxpool.Pool из categoryRepo через GetNative()
+		categoryRepoWithNative, _ := repo.(interface{ GetNative() *pgxpool.Pool })
+		attributeRepo := repository.NewAttributeRepository(categoryRepoWithNative.GetNative(), logger)
+		attributeService := services.NewAttributeService(attributeRepo, logger)
 		healthService := services.NewHealthService(logger)
 		srv := rpc.NewServer() //дефолтный RPC-сервер (rpc и json-rpc)
 
@@ -55,6 +61,11 @@ func SetServer(repo repository.CategoryRepository, cfg configcore.ServerConfig, 
 		err := srv.Register(categoryService)
 		if err != nil {
 			logger.Fatal("error register catalog category rpc server methods", zap.Error(err))
+			return nil, err
+		}
+		err = srv.Register(attributeService)
+		if err != nil {
+			logger.Fatal("error register catalog attribute rpc server methods", zap.Error(err))
 			return nil, err
 		}
 		err = srv.Register(healthService)

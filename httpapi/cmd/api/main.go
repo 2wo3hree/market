@@ -15,6 +15,7 @@ import (
 	"go.uber.org/zap"
 
 	"httpapi/internal/clients"
+	// "httpapi/internal/clients/service/catalog"
 	"httpapi/internal/config"
 	logs "httpapi/internal/logger"
 	"httpapi/internal/server"
@@ -41,28 +42,34 @@ func main() {
 		defer wg.Done()
 
 		// set rpc/grpc client for catalog
-		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
-		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
-		}
-		servicesClients.SetCatalogService(catalogClient)
-		servicesClients.SetHealthService(healthClient)
+		// catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		// if err != nil {
+		// 	log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+		// }
+		// servicesClients.SetCatalogService(catalogClient)
+		// servicesClients.SetHealthService(healthClient)
 
-		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
-		if err != nil {
-			log.Panic("can't start rpc/grpc clients for connect auth server", err)
-		}
+		// // Инициализация AttributeServices
+		// if rpcClient, ok := catalogClient.(*catalog.CatalogCategoryClient); ok {
+		// 	attrClient := catalog.NewAttributeClient(rpcClient.Client)
+		// 	servicesClients.SetAttributeService(attrClient)
+		// }
 
-		servicesClients.SetAuthService(authClient)
-		servicesClients.SetAuthHealthService(authHealthClient)
+		// authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
+		// if err != nil {
+		// 	log.Panic("can't start rpc/grpc clients for connect auth server", err)
+		// }
 
-		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
-		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
-		}
+		// servicesClients.SetAuthService(authClient)
+		// servicesClients.SetAuthHealthService(authHealthClient)
 
-		servicesClients.SetWarehouseService(warehouseClient)
-		servicesClients.SetHealthServiceW(healthClientWarehouse)
+		// warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		// if err != nil {
+		// 	log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+		// }
+
+		// servicesClients.SetWarehouseService(warehouseClient)
+		// servicesClients.SetHealthServiceW(healthClientWarehouse)
 
 		logger.Info("Supplier connection config", 
 			zap.String("host", cfg.SupplierServiceConfig.ServerHost),
@@ -122,18 +129,16 @@ func main() {
 	healthHandler = handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), timeoutWrite, logger)
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
+	attributeHandler := handlers.NewAttributeHandlers(decoder, servicesClients.GetAttributeService(), timeoutWrite, logger)
 
 	// инициализация http сервера
 	webServer := server.NewHttpServer(cfg, logger)
 
 	// добавляем роуты для экземпляра сервера
-
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, attributeHandler)
 	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
 
 	server.AddSwaggerRoute(webServer)
-	
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
 	
 	// Create supplier health handler
 	supplierHealthHandler := handlersSupplier.NewSupplierHealthHandlers(
@@ -150,8 +155,9 @@ func main() {
 		supplierHealthHandler,
 		logger,
 	)
+
 	server.AddSwaggerRoute(webServer)
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, logger)
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, attributeHandler)
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 

@@ -1,4 +1,52 @@
 definitions:
+  dto.Attribute:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.AttributeRequest:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.AttributeResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Attribute'
+    type: object
+  dto.AttributeSearchRequest:
+    properties:
+      limit:
+        type: integer
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.AttributeUpdateRequest:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.Attributes:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Attribute'
+        type: array
+    type: object
   dto.Category:
     properties:
       created_at:
@@ -37,6 +85,129 @@ definitions:
         $ref: '#/definitions/httptools.Details'
       item:
         $ref: '#/definitions/dto.Category'
+    type: object
+  dto.Order:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      orderItem:
+        items:
+          $ref: '#/definitions/dto.OrderItem'
+        type: array
+      parent_id:
+        description: в случае отмены заявки
+        type: integer
+      product_id:
+        description: ид конкретного товара
+        type: integer
+      quantity:
+        description: количество 1 товара
+        type: integer
+      request_number:
+        type: string
+      status:
+        type: string
+      store_id:
+        type: integer
+      suppliers_id:
+        type: integer
+      total_amount:
+        type: integer
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  dto.OrderCrtUpdRequest:
+    properties:
+      createBy:
+        type: integer
+      description:
+        type: string
+      id:
+        type: string
+      parent_id:
+        type: integer
+      quantity:
+        type: integer
+      status:
+        type: string
+      store_id:
+        type: integer
+      suppliers_id:
+        type: integer
+      total_amount:
+        type: integer
+      updateBy:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  dto.OrderItem:
+    properties:
+      Idempotency_key:
+        type: string
+      create_at:
+        type: string
+      create_by:
+        type: integer
+      delete_at:
+        type: string
+      delete_by:
+        type: integer
+      description:
+        type: string
+      discount_ratio:
+        type: integer
+      id:
+        type: integer
+      old_uni_price:
+        type: integer
+      order_id:
+        type: integer
+      products_id:
+        type: integer
+      quantity:
+        type: integer
+      status:
+        type: string
+      total_price:
+        type: integer
+      unit_price:
+        type: integer
+      update_at:
+        type: string
+      update_by:
+        type: integer
+    type: object
+  dto.OrderSearchRequest:
+    properties:
+      createFrom:
+        type: string
+      createTo:
+        type: string
+      description:
+        type: string
+      limit:
+        type: integer
+      offset:
+        type: integer
+      order_by:
+        type: string
+      status:
+        type: string
+      totalFrom:
+        type: integer
+      totalTo:
+        type: integer
     type: object
   dto.SearchCategoriesRequest:
     properties:
@@ -480,6 +651,182 @@ paths:
       summary: returns list of users
       tags:
       - User
+  /v1/catalog/attribute:
+    put:
+      consumes:
+      - application/json
+      description: Создает новый атрибут
+      operationId: catalog-attribute-create
+      parameters:
+      - description: Данные атрибута
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AttributeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Создать атрибут
+      tags:
+      - Attribute
+  /v1/catalog/attribute/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Удаляет атрибут по id
+      operationId: catalog-attribute-delete
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Удалить атрибут
+      tags:
+      - Attribute
+    get:
+      consumes:
+      - application/json
+      description: Возвращает атрибут по идентификатору
+      operationId: catalog-attribute-item
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Получить атрибут по id
+      tags:
+      - Attribute
+    put:
+      consumes:
+      - application/json
+      description: Обновляет атрибут по id
+      operationId: catalog-attribute-update
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные атрибута
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AttributeUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Обновить атрибут
+      tags:
+      - Attribute
+  /v1/catalog/attribute/search/:
+    post:
+      consumes:
+      - application/json
+      description: Возвращает список атрибутов по фильтру
+      operationId: catalog-attribute-search
+      parameters:
+      - description: Фильтр поиска
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AttributeSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Attributes'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Поиск атрибутов
+      tags:
+      - Attribute
   /v1/catalog/category:
     put:
       consumes:
@@ -676,6 +1023,110 @@ paths:
       summary: возвращает bool ответ catalog сервера о работоспособности
       tags:
       - Health
+  /v1/order/order:
+    post:
+      consumes:
+      - application/json
+      description: запрос на создание нового заказа
+      operationId: order-order-create
+      parameters:
+      - description: category info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.OrderCrtUpdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.Order'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание заказа
+      tags:
+      - Orders
+  /v1/order/order/{id}:
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта заказа
+      operationId: order-order-item
+      parameters:
+      - description: category id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.Order'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает заказ по уникальному идентификатору
+      tags:
+      - Orders
+  /v1/order/order/search:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск  заказов
+      operationId: order-order-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.OrderSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/dto.Order'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список  заказов
+      tags:
+      - Orders
   /v1/warehouse:
     put:
       consumes:

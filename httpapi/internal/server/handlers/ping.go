@@ -18,11 +18,11 @@ import (
 
 // HealthHandlers handler для ping проверки работоспособности сервисов
 type HealthHandlers struct {
-	health  		catalog.HealthServices
-	auth    		auth.HealthServices
-	healthWarehouse warehouse.HealthServices
-	timeout 		time.Duration
-	logger  		*zap.Logger
+	catalog   catalog.HealthServices
+	auth      auth.HealthServices
+	warehouse warehouse.HealthServices
+	timeout   time.Duration
+	logger    *zap.Logger
 }
 
 // NewHealthHandlers - конструктор для HealthHandlers
@@ -40,11 +40,11 @@ func NewHealthHandlers(
 	}
 
 	return &HealthHandlers{
-		health:  healthService,
-		auth:    authHealthService,
-		healthWarehouse: healthWarehouse,
-		timeout: ts,
-		logger:  logger,
+		catalog:   healthService,
+		auth:      authHealthService,
+		warehouse: healthWarehouse,
+		timeout:   ts,
+		logger:    logger,
 	}
 }
 
@@ -64,7 +64,7 @@ func (h *HealthHandlers) PingCatalogServer(c *fiber.Ctx) (any, error) {
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
 
-	result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
+	result, err := h.catalog.Ping(ctx, &models.PingIn{Data: struct{}{}})
 	if err != nil {
 		h.logger.Error(info, zap.Error(err))
 		return false, err
@@ -116,7 +116,7 @@ func (h *HealthHandlers) PingWarehouseServer(c *fiber.Ctx) (any, error) {
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
 
-	result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
+	result, err := h.warehouse.Ping(ctx, &models.PingIn{Data: struct{}{}})
 	if err != nil {
 		h.logger.Error(info, zap.Error(err))
 		return false, err

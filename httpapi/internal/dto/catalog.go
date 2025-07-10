@@ -44,3 +44,22 @@ func NewCategory(data *models.CategoryOut) *Category {
 
 	return item
 }
+
+// Attribute модель ответа атрибута
+type Attribute struct {
+	Id    int64  `json:"id"`
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
+
+// NewAttribute конструктор сущности
+func NewAttribute(data *models.AttributeOut) *Attribute {
+	if data == nil {
+		return nil
+	}
+	return &Attribute{
+		Id:    data.Id,
+		Name:  data.Name,
+		Value: data.Value,
+	}
+}

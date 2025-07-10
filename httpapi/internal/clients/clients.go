@@ -15,6 +15,7 @@ type ServicesClients struct {
 	catalogCategory catalog.CategoryServices
 	catalogHealth   catalog.HealthServices
 	orderClient     orders.OrderServiceGRPC
+	catalogAttribute catalog.AttributeServices
 	warehouse       warehouse.WarehouseServices
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
@@ -37,6 +38,16 @@ func (g *ServicesClients) SetCatalogService(catalog catalog.CategoryServices) {
 func (g *ServicesClients) GetCatalogService() catalog.CategoryServices {
 	return g.catalogCategory
 }
+
+func (g *ServicesClients) SetAttributeService(attr catalog.AttributeServices) {
+	g.catalogAttribute = attr
+}
+
+func (g *ServicesClients) GetAttributeService() catalog.AttributeServices {
+	return g.catalogAttribute
+}
+
+// -------------------------------------------
 
 // SetAuthService - устанавливает клиент сервиса пользователей
 func (g *ServicesClients) SetAuthService(auth auth.UserServices) {
