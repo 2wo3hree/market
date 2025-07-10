@@ -267,5 +267,5 @@ func (h *SupplierHandlers) Delete(c *fiber.Ctx) (any, error) {
         return httptools.NewSuccessResponse(false), errFinal
     }
 
-    return httptools.NewSuccessResponse(deleteOut.Time != nil), nil
+    return httptools.NewSuccessResponse(deleteOut.Success), nil
 }

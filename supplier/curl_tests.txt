@@ -1,18 +1,18 @@
-# For both containers:
+[+] For both containers:
 docker-compose down && docker-compose up --build
 
 
-# CONNECTION CHECK ============================================================
+[+] CONNECTION CHECK ============================================================
 docker exec -it http-api ping supplier
 
 
-# HEALTH CHECK ================================================================
+[+] HEALTH CHECK ================================================================
 curl -X GET http://localhost:8080/v1/supplier/ping
 # Result 
 {"success":true}
 
 
-# CREATE CHECK ================================================================
+[+] CREATE CHECK ================================================================
 curl -X PUT http://localhost:8080/v1/supplier \
   -H "Content-Type: application/json" \
   -d '{
@@ -25,37 +25,36 @@ curl -X PUT http://localhost:8080/v1/supplier \
     "created_by": 1
   }'
 # Result 
-{"item":{"id":10,"name":"New Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-10T01:14:10.979863Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
+{"item":{"id":12,"name":"New Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-10T13:16:37.460393Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
 
 
-# GET SUPPLIER ================================================================
-curl -X GET http://localhost:8080/v1/supplier/10
+[+] GET SUPPLIER ================================================================
+curl -X GET http://localhost:8080/v1/supplier/12
 # Result 
-{"item":{"id":10,"name":"New Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-10T01:14:10.979863Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
+{"item":{"id":12,"name":"New Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-10T13:16:37.460393Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
 
 
-# SEARCH SUPPLIERS ============================================================
-curl -X POST http://localhost:8080/v1/supplier/suppliers/search \
+[+] SEARCH SUPPLIERS ============================================================
+curl -X POST http://localhost:8080/v1/supplier/search \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Test",
-    "limit": 10,
+    "limit": 100,
     "offset": 0
   }'
 # Result   
-{"data":[{"id":2,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T17:33:14.772003Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":1,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":2,"description":"","created_at":"2025-07-08T21:47:49.130827Z","created_by":1,"updated_at":{"Time":"2025-07-09T20:53:23.180021Z","Valid":true},"updated_by":{"Int64":0,"Valid":false}},{"id":3,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T21:04:33.010403Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}}],"information":{"total":0}}
+{"data":[{"id":11,"name":"New Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-10T01:27:54.669935Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":2,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T17:33:14.772003Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":3,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T21:04:33.010403Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":4,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T21:20:23.413098Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":5,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T21:41:59.247459Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":6,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T22:27:12.496402Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":7,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T22:27:52.885278Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":8,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-09T23:06:59.659107Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}},{"id":9,"name":"Test Supplier","address":"Moscow","phone1":"+79991234567","phone2":"","lat":"55.7558","lon":"37.6173","status":1,"description":"","created_at":"2025-07-10T00:57:24.011095Z","created_by":1,"updated_at":{"Time":"0001-01-01T00:00:00Z","Valid":false},"updated_by":{"Int64":0,"Valid":false}}],"information":{"total":0}}
 
-docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 1;"
+docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 12;"
 
-Shows:
- id |     name      | address |    phone1    | phone2 |   lat   |   lon   | status | description |          created_at           | created_by | updated_at | updated_by | deleted_at | deleted_by 
-----+---------------+---------+--------------+--------+---------+---------+--------+-------------+-------------------------------+------------+------------+------------+------------+------------
-  1 | Test Supplier | Moscow  | +79991234567 |        | 55.7558 | 37.6173 |      1 |             | 2025-07-05 23:28:26.648736+00 |          1 |            |            |            |           
-(1 row)
+ id |       name        | address |    phone1    | phone2 |   lat   |   lon   | status | description |          created_at           | created_by |          updated_at           | updated_by |          deleted_at           | deleted_by 
+----+-------------------+---------+--------------+--------+---------+---------+--------+-------------+-------------------------------+------------+-------------------------------+------------+-------------------------------+------------
+ 12 | New Test Supplier | Moscow  | +79991234567 |        | 55.7558 | 37.6173 |      2 |             | 2025-07-10 13:16:37.460393+00 |          1 | 2025-07-10 13:19:06.546664+00 |          1 | 2025-07-10 13:21:26.422458+00 |          1
+(1 row)  
 
 
-# UPDATE SUPPLIER ============================================================
-curl -X PUT http://localhost:8080/v1/supplier/10 \
+[+] UPDATE SUPPLIER ============================================================
+curl -X PUT http://localhost:8080/v1/supplier/12 \
   -H "Content-Type: application/json" \
   -d '{
     "supplier": {
@@ -64,33 +63,32 @@ curl -X PUT http://localhost:8080/v1/supplier/10 \
     "updated_by": 1
   }'
 # Result 
-{"item":{"id":10,"name":"","address":"","phone1":"","phone2":"","lat":"","lon":"","status":2,"description":"","created_at":"0001-01-01T00:00:00Z","created_by":0,"updated_at":{"Time":"2025-07-10T01:16:01.727185Z","Valid":true},"updated_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
+{"item":{"id":12,"name":"","address":"","phone1":"","phone2":"","lat":"","lon":"","status":2,"description":"","created_at":"0001-01-01T00:00:00Z","created_by":0,"updated_at":{"Time":"2025-07-10T13:19:06.546664Z","Valid":true},"updated_by":{"Int64":0,"Valid":false}},"information":{"total":0}}
 
 
-# DELETE SUPPLIER ============================================================
-curl -v -X DELETE http://localhost:8080/v1/supplier/suppliers/1 \
+[+] DELETE SUPPLIER ============================================================
+curl -X DELETE http://localhost:8080/v1/supplier/12 \
   -H "Content-Type: application/json" \
   -d '{
     "deleted_by": 1
   }'
 # Result 
-{"message":"internal error"}
+{"success":true}
+
 
 # Check db for changes
-docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT id, status, updated_at, updated_by FROM suppliers WHERE id = 1;"
+docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT id, status, updated_at, updated_by FROM suppliers WHERE id = 12;"
 
- id | status | updated_at | updated_by 
-----+--------+------------+------------
-  1 |      1 |            |           
+ id | status |          updated_at           | updated_by 
+----+--------+-------------------------------+------------
+ 12 |      2 | 2025-07-10 13:19:06.546664+00 |          1
 (1 row)
 
 
 After cruds:
+docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 12;"
 
-docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 1;"
-
-s1nray@Katamaran:~/Desktop/market2/market_system_2$ docker exec -it supplier_db psql -U postgres -d supplier -c "SELECT * FROM suppliers WHERE id = 1;"
- id |     name      | address |    phone1    | phone2 |   lat   |   lon   | status | description |          created_at           | created_by | updated_at | updated_by | deleted_at | deleted_by 
-----+---------------+---------+--------------+--------+---------+---------+--------+-------------+-------------------------------+------------+------------+------------+------------+------------
-  1 | Test Supplier | Moscow  | +79991234567 |        | 55.7558 | 37.6173 |      1 |             | 2025-07-05 23:28:26.648736+00 |          1 |            |            |            |           
-(1 row)
+ id |       name        | address |    phone1    | phone2 |   lat   |   lon   | status | description |          created_at           | created_by |          updated_at           | updated_by |          deleted_at           | deleted_by 
+----+-------------------+---------+--------------+--------+---------+---------+--------+-------------+-------------------------------+------------+-------------------------------+------------+-------------------------------+------------
+ 12 | New Test Supplier | Moscow  | +79991234567 |        | 55.7558 | 37.6173 |      2 |             | 2025-07-10 13:16:37.460393+00 |          1 | 2025-07-10 13:19:06.546664+00 |          1 | 2025-07-10 13:21:26.422458+00 |          1
+(1 row)  
