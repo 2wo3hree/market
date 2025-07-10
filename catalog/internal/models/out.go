@@ -62,3 +62,39 @@ type CategoryDeleteOut struct {
 type PingOut struct {
 	Data bool `json:"data"`
 }
+
+// AttributeSearchOut ответ со списком атрибутов
+type AttributeSearchOut struct {
+	Data []*AttributeOut `json:"data"`
+}
+
+// AttributeOut ответ с атрибутом
+type AttributeOut struct {
+	Id    int64  `json:"id"`
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
+
+func ConvertAttributeToOut(item *Attribute) *AttributeOut {
+	if item == nil {
+		return &AttributeOut{}
+	}
+	return &AttributeOut{
+		Id:    item.Id,
+		Name:  item.Name,
+		Value: item.Value,
+	}
+}
+
+func ConvertAttributeToSearchOut(items *[]*Attribute) *AttributeSearchOut {
+	if len(*items) == 0 {
+		return &AttributeSearchOut{}
+	}
+	result := make([]*AttributeOut, 0, len(*items))
+	for _, item := range *items {
+		result = append(result, ConvertAttributeToOut(item))
+	}
+	return &AttributeSearchOut{
+		Data: result,
+	}
+}

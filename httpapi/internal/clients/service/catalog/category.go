@@ -7,25 +7,26 @@ import (
 
 	"go.uber.org/zap"
 
+	"httpapi/internal/models"
+
 	errors "github.com/market/tools/pkg/helpers"
 	"github.com/market/tools/pkg/httptools"
-	"httpapi/internal/models"
 )
 
 // catalogCategoryClient структура RPC-клиента (первая конкретная фабрика)
-type catalogCategoryClient struct {
+type CatalogCategoryClient struct {
 	Client *rpc.Client
 	logger *zap.Logger
 }
 
 func NewCatalogClient(client *rpc.Client, logger *zap.Logger) CategoryServices {
-	return &catalogCategoryClient{
+	return &CatalogCategoryClient{
 		Client: client,
 		logger: logger,
 	}
 }
 
-func (c *catalogCategoryClient) Search(ctx context.Context, in *models.CategorySearchIn) (*models.CategorySearchOut, error) {
+func (c *CatalogCategoryClient) Search(ctx context.Context, in *models.CategorySearchIn) (*models.CategorySearchOut, error) {
 	info := "client rpc catalog service category search items"
 
 	deadline, ok := ctx.Deadline()
@@ -55,7 +56,7 @@ func (c *catalogCategoryClient) Search(ctx context.Context, in *models.CategoryS
 	return httptools.SelectChannels[models.CategorySearchOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *catalogCategoryClient) Item(ctx context.Context, id int64) (*models.CategoryOut, error) {
+func (c *CatalogCategoryClient) Item(ctx context.Context, id int64) (*models.CategoryOut, error) {
 	info := "client rpc catalog service category get item"
 
 	deadline, ok := ctx.Deadline()
@@ -83,11 +84,11 @@ func (c *catalogCategoryClient) Item(ctx context.Context, id int64) (*models.Cat
 		ch <- reply
 		return
 	}()
-	
+
 	return httptools.SelectChannels[models.CategoryOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *catalogCategoryClient) Create(ctx context.Context, in *models.CategoryCreateIn) (*models.CategoryOut, error) {
+func (c *CatalogCategoryClient) Create(ctx context.Context, in *models.CategoryCreateIn) (*models.CategoryOut, error) {
 	info := "client rpc catalog service category create item"
 
 	deadline, ok := ctx.Deadline()
@@ -117,7 +118,7 @@ func (c *catalogCategoryClient) Create(ctx context.Context, in *models.CategoryC
 	return httptools.SelectChannels[models.CategoryOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *catalogCategoryClient) Update(ctx context.Context, in *models.CategoryUpdateIn) (*models.CategoryOut, error) {
+func (c *CatalogCategoryClient) Update(ctx context.Context, in *models.CategoryUpdateIn) (*models.CategoryOut, error) {
 	info := "client rpc catalog service category update item"
 
 	deadline, ok := ctx.Deadline()
@@ -148,7 +149,7 @@ func (c *catalogCategoryClient) Update(ctx context.Context, in *models.CategoryU
 	return httptools.SelectChannels[models.CategoryOut](ctx, ch, chErr, info, in, c.logger)
 }
 
-func (c *catalogCategoryClient) Delete(ctx context.Context, in *models.CategoryDeleteIn) (*models.CategoryDeleteOut, error) {
+func (c *CatalogCategoryClient) Delete(ctx context.Context, in *models.CategoryDeleteIn) (*models.CategoryDeleteOut, error) {
 	info := "client rpc catalog service category delete item"
 
 	deadline, ok := ctx.Deadline()

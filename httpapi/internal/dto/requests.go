@@ -2,6 +2,7 @@ package dto
 
 import (
 	"errors"
+	"time"
 
 	"httpapi/internal/models"
 
@@ -344,4 +345,58 @@ func (r *SearchWarehousesRequest) ToModel() *models.WarehouseSearchIn {
 		Limit:   r.Limit,
 		Offset:  r.Offset,
 	}
+}
+
+// AttributeSearchRequest запрос на поиск атрибутов
+type AttributeSearchRequest struct {
+	Name    string `json:"name"`
+	Value   string `json:"value"`
+	OrderBy string `json:"order_by"`
+	Limit   int64  `json:"limit"`
+	Offset  int64  `json:"offset"`
+}
+
+func (r *AttributeSearchRequest) ToModel(timeout time.Duration) *models.AttributeSearchIn {
+	return &models.AttributeSearchIn{
+		Name:    r.Name,
+		Value:   r.Value,
+		OrderBy: r.OrderBy,
+		Limit:   r.Limit,
+		Offset:  r.Offset,
+		Timeout: timeout,
+	}
+}
+
+// AttributeRequest запрос на создание атрибута
+type AttributeRequest struct {
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
+
+func (r *AttributeRequest) ToModel(timeout time.Duration) *models.AttributeCreateIn {
+	return &models.AttributeCreateIn{
+		Name:    r.Name,
+		Value:   r.Value,
+		Timeout: timeout,
+	}
+}
+
+// AttributeUpdateRequest запрос на обновление атрибута
+type AttributeUpdateRequest struct {
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
+
+func (r *AttributeUpdateRequest) ToModel(id int64, timeout time.Duration) *models.AttributeUpdateIn {
+	return &models.AttributeUpdateIn{
+		Id:      id,
+		Name:    r.Name,
+		Value:   r.Value,
+		Timeout: timeout,
+	}
+}
+
+// AttributeDeleteRequest запрос на удаление атрибута
+type AttributeDeleteRequest struct {
+	Id int64 `json:"id"`
 }

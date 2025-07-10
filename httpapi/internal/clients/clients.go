@@ -15,6 +15,8 @@ type ServicesClients struct {
 	catalogHealth   catalog.HealthServices
 	orderClient     orders.OrderServiceGRPC
 
+	catalogAttribute catalog.AttributeServices
+
 	warehouse       warehouse.WarehouseServices
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
@@ -117,4 +119,12 @@ func (g *ServicesClients) GetHealthServiceW() warehouse.HealthServices {
 
 	}
 	return nil
+}
+
+func (g *ServicesClients) SetAttributeService(attr catalog.AttributeServices) {
+	g.catalogAttribute = attr
+}
+
+func (g *ServicesClients) GetAttributeService() catalog.AttributeServices {
+	return g.catalogAttribute
 }

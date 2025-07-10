@@ -39,3 +39,13 @@ type WarehouseResponse struct {
 	Item    Warehouse         `json:"item"`
 	Details httptools.Details `json:"details"`
 }
+
+// Attributes ответ со списком атрибутов
+type Attributes struct {
+	Data []*Attribute `json:"data"`
+}
+
+// AttributeResponse ответ с атрибутом
+type AttributeResponse struct {
+	Data *Attribute `json:"data"`
+}
