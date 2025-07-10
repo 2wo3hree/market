@@ -15,7 +15,7 @@ import (
 	"go.uber.org/zap"
 
 	"httpapi/internal/clients"
-	// "httpapi/internal/clients/service/catalog"
+	"httpapi/internal/clients/service/catalog"
 	"httpapi/internal/config"
 	logs "httpapi/internal/logger"
 	"httpapi/internal/server"
@@ -42,34 +42,34 @@ func main() {
 		defer wg.Done()
 
 		// set rpc/grpc client for catalog
-		// catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
-		// if err != nil {
-		// 	log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
-		// }
-		// servicesClients.SetCatalogService(catalogClient)
-		// servicesClients.SetHealthService(healthClient)
+		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+		}
+		servicesClients.SetCatalogService(catalogClient)
+		servicesClients.SetHealthService(healthClient)
 
-		// // Инициализация AttributeServices
-		// if rpcClient, ok := catalogClient.(*catalog.CatalogCategoryClient); ok {
-		// 	attrClient := catalog.NewAttributeClient(rpcClient.Client)
-		// 	servicesClients.SetAttributeService(attrClient)
-		// }
+		// Инициализация AttributeServices
+		if rpcClient, ok := catalogClient.(*catalog.CatalogCategoryClient); ok {
+			attrClient := catalog.NewAttributeClient(rpcClient.Client)
+			servicesClients.SetAttributeService(attrClient)
+		}
 
-		// authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
-		// if err != nil {
-		// 	log.Panic("can't start rpc/grpc clients for connect auth server", err)
-		// }
+		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
+		if err != nil {
+			log.Panic("can't start rpc/grpc clients for connect auth server", err)
+		}
 
-		// servicesClients.SetAuthService(authClient)
-		// servicesClients.SetAuthHealthService(authHealthClient)
+		servicesClients.SetAuthService(authClient)
+		servicesClients.SetAuthHealthService(authHealthClient)
 
-		// warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
-		// if err != nil {
-		// 	log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
-		// }
+		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+		}
 
-		// servicesClients.SetWarehouseService(warehouseClient)
-		// servicesClients.SetHealthServiceW(healthClientWarehouse)
+		servicesClients.SetWarehouseService(warehouseClient)
+		servicesClients.SetHealthServiceW(healthClientWarehouse)
 
 		logger.Info("Supplier connection config", 
 			zap.String("host", cfg.SupplierServiceConfig.ServerHost),
