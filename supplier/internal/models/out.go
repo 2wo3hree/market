@@ -94,3 +94,8 @@ func ConvertSupplierProductToOut(p *SupplierProduct) SupplierProductOut {
         MinOrderQuantity: p.MinOrderQuantity,
     }
 }
+
+type SupplierDeleteOut struct {
+    DeletedAt *time.Time `json:"deleted_at"`
+    Success   bool       `json:"success"`
+}

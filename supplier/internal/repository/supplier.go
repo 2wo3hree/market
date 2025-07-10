@@ -326,18 +326,13 @@ func (br *supplierRepository) Delete(ctx context.Context, id, userID int64) (*ti
     q := `
         UPDATE suppliers 
         SET deleted_at = NOW(),
-            deleted_by = $1,
-            status = $2
-        WHERE id = $3 AND deleted_at IS NULL
+            deleted_by = $1
+        WHERE id = $2 AND deleted_at IS NULL
         RETURNING deleted_at
     `
     
     var deletedAt time.Time
-    err := br.GetDb(ctxDb).QueryRow(ctxDb, q, 
-        userID, 
-        models.StatusDeleted,
-        id,
-    ).Scan(&deletedAt)
+    err := br.GetDb(ctxDb).QueryRow(ctxDb, q, userID, id).Scan(&deletedAt)
     
     if errors.Is(err, pgx.ErrNoRows) {
         return nil, nil

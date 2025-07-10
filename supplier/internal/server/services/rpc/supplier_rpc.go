@@ -220,7 +220,7 @@ func (s *SupplierService) Update(in *models.SupplierUpdateIn, out *models.Suppli
     return nil
 }
 
-func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *time.Time) error {
+func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *models.SupplierDeleteOut) error {
     ctx, cancel := context.WithTimeout(context.Background(), DefaultServiceTimeout-DiffTimeout)
     defer cancel()
 
@@ -232,7 +232,8 @@ func (s *SupplierService) Delete(in *models.SupplierDeleteIn, out *time.Time) er
         return status.Error(codes.Internal, "delete failed")
     }
     
-    *out = *deletedAt
+    out.DeletedAt = deletedAt
+    out.Success = deletedAt != nil
     return nil
 }
 

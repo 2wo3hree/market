@@ -3,14 +3,10 @@ package supplier
 import (
 	"time"
 
-<<<<<<< HEAD:httpapi/internal/dto/supplier/responses.go
-// SuppliersResponse структура ответа со списком
-=======
 	"github.com/market/tools/pkg/httptools"
 )
 
 // SupplierResponse структура ответа со списком
->>>>>>> a9df44e (UPDATE method solved):httpapi/internal/dto/supplier/supplierResponses.go
 type SuppliersResponse struct {
 	Data    []*Supplier       `json:"data"`
 	Details httptools.Details `json:"details"`
