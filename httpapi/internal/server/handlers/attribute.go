@@ -42,10 +42,11 @@ func NewAttributeHandlers(decoder godecoder.Decoder, attributeService catalog.At
 // Search возвращает список атрибутов по фильтру
 // @Summary Поиск атрибутов
 // @Description Возвращает список атрибутов по фильтру
+// @ID catalog-attribute-search
 // @Tags Attribute
 // @Accept json
 // @Produce json
-// @Param req body models.AttributeSearchIn true "Фильтр поиска"
+// @Param req body dto.AttributeSearchRequest true "Фильтр поиска"
 // @Success 200 {object} dto.Attributes
 // @Failure 400 {object} httptools.Response
 // @Failure 404 {object} httptools.Response
@@ -53,15 +54,15 @@ func NewAttributeHandlers(decoder godecoder.Decoder, attributeService catalog.At
 // @Router /v1/catalog/attribute/search/ [post]
 func (h *AttributeHandlers) Search(c *fiber.Ctx) (any, error) {
 	info := "attribute search"
-	var req models.AttributeSearchIn
+	var req dto.AttributeSearchRequest
 	if err := h.FiberDecode(c, &req); err != nil {
 		code, errFinal := errors.Require(info, err, req, h.logger)
 		return httptools.NewItemsResponse(dto.NewAttribute, nil, code), errFinal
 	}
-	req.Timeout = h.timeout
+
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
-	result, err := h.service.Search(ctx, &req)
+	result, err := h.service.Search(ctx, req.ToModel(h.timeout))
 	if err != nil {
 		code, errFinal := errors.Require(info, err, req, h.logger)
 		return httptools.NewItemsResponse(dto.NewAttribute, nil, code), errFinal
@@ -72,6 +73,7 @@ func (h *AttributeHandlers) Search(c *fiber.Ctx) (any, error) {
 // Item получение атрибута по идентификатору
 // @Summary Получить атрибут по id
 // @Description Возвращает атрибут по идентификатору
+// @ID catalog-attribute-item
 // @Tags Attribute
 // @Accept json
 // @Produce json
@@ -104,10 +106,11 @@ func (h *AttributeHandlers) Item(c *fiber.Ctx) (any, error) {
 // Create создает новый атрибут
 // @Summary Создать атрибут
 // @Description Создает новый атрибут
+// @ID catalog-attribute-create
 // @Tags Attribute
 // @Accept json
 // @Produce json
-// @Param req body models.AttributeCreateIn true "Данные атрибута"
+// @Param req body dto.AttributeRequest true "Данные атрибута"
 // @Success 200 {object} dto.AttributeResponse
 // @Failure 400 {object} httptools.Response
 // @Failure 404 {object} httptools.Response
@@ -115,15 +118,15 @@ func (h *AttributeHandlers) Item(c *fiber.Ctx) (any, error) {
 // @Router /v1/catalog/attribute [put]
 func (h *AttributeHandlers) Create(c *fiber.Ctx) (any, error) {
 	info := "attribute create"
-	var req models.AttributeCreateIn
+	var req dto.AttributeRequest
 	if err := h.FiberDecode(c, &req); err != nil {
 		code, errFinal := errors.Require(info, err, req, h.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
 	}
-	req.Timeout = h.timeout
+
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
-	item, err := h.service.Create(ctx, &req)
+	item, err := h.service.Create(ctx, req.ToModel(h.timeout))
 	if err != nil {
 		code, errFinal := errors.Require(info, err, req, h.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
@@ -134,11 +137,12 @@ func (h *AttributeHandlers) Create(c *fiber.Ctx) (any, error) {
 // Update обновляет атрибут
 // @Summary Обновить атрибут
 // @Description Обновляет атрибут по id
+// @ID catalog-attribute-update
 // @Tags Attribute
 // @Accept json
 // @Produce json
 // @Param id path int true "ID атрибута"
-// @Param req body models.AttributeUpdateIn true "Данные атрибута"
+// @Param req body dto.AttributeUpdateRequest true "Данные атрибута"
 // @Success 200 {object} dto.AttributeResponse
 // @Failure 400 {object} httptools.Response
 // @Failure 404 {object} httptools.Response
@@ -151,16 +155,15 @@ func (h *AttributeHandlers) Update(c *fiber.Ctx) (any, error) {
 		code, errFinal := errors.Require(info, err, id, h.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
 	}
-	var req models.AttributeUpdateIn
-	if err := h.FiberDecode(c, &req); err != nil {
+	var req dto.AttributeUpdateRequest
+	if err = h.FiberDecode(c, &req); err != nil {
 		code, errFinal := errors.Require(info, err, req, h.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
 	}
-	req.Id = int64(id)
-	req.Timeout = h.timeout
+
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
-	item, err := h.service.Update(ctx, &req)
+	item, err := h.service.Update(ctx, req.ToModel(int64(id), h.timeout))
 	if err != nil {
 		code, errFinal := errors.Require(info, err, req, h.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
@@ -171,11 +174,12 @@ func (h *AttributeHandlers) Update(c *fiber.Ctx) (any, error) {
 // Delete удаляет атрибут
 // @Summary Удалить атрибут
 // @Description Удаляет атрибут по id
+// @ID catalog-attribute-delete
 // @Tags Attribute
 // @Accept json
 // @Produce json
 // @Param id path int true "ID атрибута"
-// @Success 200 {object} models.AttributeDeleteOut
+// @Success 200 {object} httptools.SuccessResponse
 // @Failure 400 {object} httptools.Response
 // @Failure 404 {object} httptools.Response
 // @Failure 500 {object} httptools.Response

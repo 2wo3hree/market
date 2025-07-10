@@ -2,6 +2,7 @@ package dto
 
 import (
 	"errors"
+	"time"
 
 	"httpapi/internal/models"
 
@@ -355,13 +356,14 @@ type AttributeSearchRequest struct {
 	Offset  int64  `json:"offset"`
 }
 
-func (r *AttributeSearchRequest) ToModel() *models.AttributeSearchIn {
+func (r *AttributeSearchRequest) ToModel(timeout time.Duration) *models.AttributeSearchIn {
 	return &models.AttributeSearchIn{
 		Name:    r.Name,
 		Value:   r.Value,
 		OrderBy: r.OrderBy,
 		Limit:   r.Limit,
 		Offset:  r.Offset,
+		Timeout: timeout,
 	}
 }
 
@@ -371,10 +373,11 @@ type AttributeRequest struct {
 	Value string `json:"value"`
 }
 
-func (r *AttributeRequest) ToModel() *models.AttributeCreateIn {
+func (r *AttributeRequest) ToModel(timeout time.Duration) *models.AttributeCreateIn {
 	return &models.AttributeCreateIn{
-		Name:  r.Name,
-		Value: r.Value,
+		Name:    r.Name,
+		Value:   r.Value,
+		Timeout: timeout,
 	}
 }
 
@@ -384,11 +387,12 @@ type AttributeUpdateRequest struct {
 	Value string `json:"value"`
 }
 
-func (r *AttributeUpdateRequest) ToModel(id int64) *models.AttributeUpdateIn {
+func (r *AttributeUpdateRequest) ToModel(id int64, timeout time.Duration) *models.AttributeUpdateIn {
 	return &models.AttributeUpdateIn{
-		Id:    id,
-		Name:  r.Name,
-		Value: r.Value,
+		Id:      id,
+		Name:    r.Name,
+		Value:   r.Value,
+		Timeout: timeout,
 	}
 }
 

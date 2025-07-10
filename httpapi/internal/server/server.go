@@ -30,9 +30,9 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 	logger.Info("http server started", zap.String("host", cfg.HttpApiServerConfig.ServerHost),
 		zap.String("port", cfg.HttpApiServerConfig.ServerPort))
 
-	// Вынесем в конструктор, т.к. если инициализировать в каждом отдельном API сервиса
-	// то происходит повторение отображений записей в логах
+	// Вынесем в конструктор:
 	app.Use(middleware.Logging(logger))
+	//router := app.Use(recover.New())
 
 	return app
 }
@@ -41,10 +41,6 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogHandlers *handlers.CatalogHandlers,
 	healthHandlers *handlers.HealthHandlers, attributeHandlers *handlers.AttributeHandlers) {
 
-	// общий роутер для сервера
-	//router := app.Use(recover.New())
-	//router := app.Use(middleware.Logging(logger))
-
 	// версия Catalog API v1
 	catalogRouterV1 := app.Group("/v1/catalog/")
 	addCatalogRoutesV1(catalogRouterV1, *response, catalogHandlers, healthHandlers, attributeHandlers)
@@ -52,14 +48,10 @@ func AddCatalogApiRoutes(app *fiber.App, response *httptools.Responder, catalogH
 func AddOrderApiRoutes(app *fiber.App, response *httptools.Responder, orderHandlers *handlers.OrderHandlers,
 	logger *zap.Logger) {
 
-	// общий роутер для сервера
-	//router := app.Use(recover.New())
-	router := app.Use(middleware.Logging(logger))
-
-	// верси Catalog API v1
-	catalogRouterV1 := router.Group("/v1/order/")
+	// верси Order API v1
+	catalogRouterV1 := app.Group("/v1/order/")
 	addOrderRoutesV1(catalogRouterV1, *response, orderHandlers)
-	}
+}
 
 // AddAuthApiRoutes добавляет роуты к внутреннему серверу auth
 func AddAuthApiRoutes(app *fiber.App, response *httptools.Responder, authHandlers *handlers.AuthHandlers,
