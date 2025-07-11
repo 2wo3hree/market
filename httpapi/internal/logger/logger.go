@@ -34,7 +34,7 @@ func NewLogger(conf config.Config, sync zapcore.WriteSyncer) *zap.Logger {
 	zapConf.EncoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
 	zapConf.EncoderConfig.EncodeDuration = zapcore.SecondsDurationEncoder
 	atom := zap.NewAtomicLevelAt(levels[conf.LogLevel])
-	zapConf.Level = atom
+	// zapConf.Level = atom
 	core := zapcore.NewCore(
 		zapcore.NewJSONEncoder(zapConf.EncoderConfig),
 		sync,

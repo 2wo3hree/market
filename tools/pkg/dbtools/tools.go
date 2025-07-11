@@ -25,3 +25,19 @@ func ToSqlNullTime(value *time.Time) sql.NullTime {
 	}
 	return sql.NullTime{Valid: true, Time: *value}
 }
+
+// Need for supplier service, to convert back from SQL
+func FromSqlNullString(s sql.NullString) string {
+    if s.Valid {
+        return s.String
+    }
+    return ""
+}
+
+// Need for supplier service, to convert back from SQL
+func FromSqlNullInt64(i sql.NullInt64) int64 {
+    if i.Valid {
+        return i.Int64
+    }
+    return 0
+}

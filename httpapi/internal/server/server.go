@@ -9,6 +9,7 @@ import (
 
 	"httpapi/internal/config"
 	"httpapi/internal/server/handlers"
+	"httpapi/internal/server/handlers/supplier"
 	"httpapi/internal/server/middleware"
 	_ "httpapi/swagger"
 )
@@ -26,6 +27,12 @@ func NewHttpServer(cfg config.Config, logger *zap.Logger) *fiber.App {
 		AppName:           cfg.AppName,
 		StreamRequestBody: true,
 	})
+
+	// // Recovery FIRST
+	// app.Use(recover.New())
+
+	// // Then logger
+	// app.Use(logger.New())
 
 	logger.Info("http server started", zap.String("host", cfg.HttpApiServerConfig.ServerHost),
 		zap.String("port", cfg.HttpApiServerConfig.ServerPort))
@@ -63,13 +70,22 @@ func AddAuthApiRoutes(app *fiber.App, response *httptools.Responder, authHandler
 }
 
 func AddSwaggerRoute(app *fiber.App) {
-	app.Get("/swagger/*", fiberSwagger.WrapHandler)
+	app.Get("v1/swagger/*", fiberSwagger.WrapHandler)
 }
 
 // AddWarehouseApiRoutes добавляет роуты к внутреннему серверу warehouse
 func AddWarehouseApiRoutes(app *fiber.App, response *httptools.Responder, warehouseHandlers *handlers.WarehouseHandlers,
 	healthHandlers *handlers.HealthHandlers) {
 
-	warehouseRouterV1 := app.Group("/v1/warehouse")
+	warehouseRouterV1 := app.Group("/v1/warehouse/")
 	addWarehouseRoutesV1(warehouseRouterV1, *response, warehouseHandlers, healthHandlers)
+}
+
+// AddSupplierApiRoutes добавляет роуты к внутреннему серверу supplier
+func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplierHandlers *supplier.SupplierHandlers,
+	healthHandlers *supplier.SupplierHealthHandlers, logger *zap.Logger) {
+
+	// верси Supplier API v1
+	supplierRouterV1 := app.Group("/v1/supplier/")
+	addSupplierRoutesV1(supplierRouterV1, *response, supplierHandlers, healthHandlers)
 }

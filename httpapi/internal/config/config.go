@@ -4,6 +4,8 @@ import (
 	"time"
 
 	"github.com/market/tools/pkg/configcore"
+
+	supcon "httpapi/internal/config/supplierConfig"
 )
 
 // Config конфигурация сервиса каталога и аутентификации
@@ -17,8 +19,9 @@ type Config struct {
 
 	AuthServiceConfig     AuthServiceConfig
 	WarehouseServiceConfig WarehouseServiceConfig
-	LogLevel              string `envconfig:"LOG_LEVEL" default:"info"`
-	ObservabilitySettings configcore.Observer
+	SupplierServiceConfig  supcon.SupplierServiceConfig
+	LogLevel               string `envconfig:"LOG_LEVEL" default:"info"`
+	ObservabilitySettings  configcore.Observer
 }
 
 type CatalogServiceConfig struct {

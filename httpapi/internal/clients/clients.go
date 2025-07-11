@@ -7,6 +7,7 @@ import (
 	"httpapi/internal/clients/service/orders"
 
 	"httpapi/internal/clients/service/warehouse"
+	"httpapi/internal/clients/service/supplier"
 )
 
 // ServicesClients - клиенты сервисa
@@ -14,13 +15,13 @@ type ServicesClients struct {
 	catalogCategory catalog.CategoryServices
 	catalogHealth   catalog.HealthServices
 	orderClient     orders.OrderServiceGRPC
-
 	catalogAttribute catalog.AttributeServices
-
 	warehouse       warehouse.WarehouseServices
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
 	authHealth      auth.HealthServices
+	supplier		supplier.SupplierServices
+	supplierHealth	supplier.SupplierHealthServices
 }
 
 // NewServicesClients - создает экземпляр клиентов сервисов
@@ -37,6 +38,16 @@ func (g *ServicesClients) SetCatalogService(catalog catalog.CategoryServices) {
 func (g *ServicesClients) GetCatalogService() catalog.CategoryServices {
 	return g.catalogCategory
 }
+
+func (g *ServicesClients) SetAttributeService(attr catalog.AttributeServices) {
+	g.catalogAttribute = attr
+}
+
+func (g *ServicesClients) GetAttributeService() catalog.AttributeServices {
+	return g.catalogAttribute
+}
+
+// -------------------------------------------
 
 // SetAuthService - устанавливает клиент сервиса пользователей
 func (g *ServicesClients) SetAuthService(auth auth.UserServices) {
@@ -121,10 +132,26 @@ func (g *ServicesClients) GetHealthServiceW() warehouse.HealthServices {
 	return nil
 }
 
-func (g *ServicesClients) SetAttributeService(attr catalog.AttributeServices) {
-	g.catalogAttribute = attr
+// -------------------------------------------
+
+func (g *ServicesClients) SetSupplierService(supplier supplier.SupplierServices) {
+	g.supplier = supplier
+}
+func (g *ServicesClients) GetSupplierService() supplier.SupplierServices {
+	return g.supplier
 }
 
-func (g *ServicesClients) GetAttributeService() catalog.AttributeServices {
-	return g.catalogAttribute
+// -------------------------------------------
+
+func (g *ServicesClients) SetSupplierHealthService(health supplier.SupplierHealthServices) {
+	if health == nil {
+		return
+	}
+	g.supplierHealth = health
+}
+func (g *ServicesClients) GetSupplierHealthService() supplier.SupplierHealthServices {
+	if g.supplierHealth != nil {
+		return g.supplierHealth
+	}
+	return nil
 }

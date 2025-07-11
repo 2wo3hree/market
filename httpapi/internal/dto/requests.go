@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"httpapi/internal/models"
+	"httpapi/internal/models/warehouse"
 
 	"github.com/go-playground/validator/v10"
 )
@@ -260,8 +261,8 @@ type WarehouseRequest struct {
 }
 
 // ToModel преобразование структуры запроса в модель
-func (r *WarehouseRequest) ToModel() *models.WarehouseCreateIn {
-	return &models.WarehouseCreateIn{
+func (r *WarehouseRequest) ToModel() *warehouse.WarehouseCreateIn {
+	return &warehouse.WarehouseCreateIn{
 		Name:    r.Name,
 		Address: r.Address,
 		Phone1:  r.Phone1,
@@ -272,8 +273,8 @@ func (r *WarehouseRequest) ToModel() *models.WarehouseCreateIn {
 	}
 }
 
-func (r *WarehouseRequest) ConvertForUpdate(data *models.WarehouseOut, updatedBy int) *models.WarehouseUpdateIn {
-	item := &models.WarehouseUpdateIn{
+func (r *WarehouseRequest) ConvertForUpdate(data *warehouse.WarehouseOut, updatedBy int) *warehouse.WarehouseUpdateIn {
+	item := &warehouse.WarehouseUpdateIn{
 		Id:        data.Id,
 		Name:      data.Name,
 		Address:   data.Address,
@@ -332,8 +333,8 @@ type SearchWarehousesRequest struct {
 }
 
 // ToModel преобразование в модель сервиса для поиска списка категорий
-func (r *SearchWarehousesRequest) ToModel() *models.WarehouseSearchIn {
-	return &models.WarehouseSearchIn{
+func (r *SearchWarehousesRequest) ToModel() *warehouse.WarehouseSearchIn {
+	return &warehouse.WarehouseSearchIn{
 		Name:    r.Name,
 		Address: r.Address,
 		Phone1:  r.Phone1,

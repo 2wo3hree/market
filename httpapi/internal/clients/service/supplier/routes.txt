@@ -1,0 +1,7 @@
+To get all routes/endpoints, type in main:
+	
+    for _, route := range webServer.Stack() {
+		for _, r := range route {
+			logger.Info(fmt.Sprintf("%s %s\n", r.Method, r.Path))
+		}
+	}

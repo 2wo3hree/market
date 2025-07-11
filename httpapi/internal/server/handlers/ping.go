@@ -26,8 +26,13 @@ type HealthHandlers struct {
 }
 
 // NewHealthHandlers - конструктор для HealthHandlers
-func NewHealthHandlers(healthService catalog.HealthServices, authHealthService auth.HealthServices, healthWarehouse warehouse.HealthServices, timeout time.Duration,
-	logger *zap.Logger) *HealthHandlers {
+func NewHealthHandlers(
+	healthService catalog.HealthServices,
+	authHealthService auth.HealthServices,
+	healthWarehouse warehouse.HealthServices,
+	timeout time.Duration,
+	logger *zap.Logger,
+) *HealthHandlers {
 
 	ts := timeout
 	if ts.Seconds() == 0 {
@@ -48,10 +53,10 @@ func NewHealthHandlers(healthService catalog.HealthServices, authHealthService a
 //	@Summary		возвращает bool ответ catalog сервера о работоспособности
 //	@Description	запрос ping ответ catalog сервера о работоспособности
 //	@ID				health-catalog-ping
-//	@Tags			Health
+//	@Tags 			Health
 //	@Accept			json
 //	@Produce		json
-//	@Success		200					{object}	httptools.SuccessResponse	"Success"
+//	@Success		200		{object}	httptools.SuccessResponse				"Success"
 //	@Router			/v1/catalog/ping/	[get]
 func (h *HealthHandlers) PingCatalogServer(c *fiber.Ctx) (any, error) {
 	info := "ping catalog service"
