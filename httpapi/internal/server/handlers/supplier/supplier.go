@@ -54,7 +54,7 @@ func NewSupplierHandlers(
 //	@Accept			json
 //	@Produce		json
 //	@Param			req		body		dto.SearchSupplierRequest			true	"request filter"
-//	@Success		200		{object}	dto.Supplier						"Success"
+//	@Success		200		{object}	dto.SuppliersResponse						"Success"
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
@@ -151,6 +151,7 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 
 	data := req.ToModel()
 	// data.CreatedBy = int(user.Id)
+	//TODO remove hard code
 	data.CreatedBy = 1
 
 	item, err := h.service.Create(ctx, data)
@@ -179,43 +180,44 @@ func (h *SupplierHandlers) Create(c *fiber.Ctx) (any, error) {
 //	@Failure		500		{object}	httptools.Response					"Internal error"
 //	@Router			/v1/supplier/{id}	[put]
 func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
-    info := "supplier update"
-    
-    id, err := c.ParamsInt("id")
-    if err != nil {
-        code, errFinal := errors.Require(info, err, id, h.logger)
-        return httptools.NewItemResponse(nil, code), errFinal
-    }
+	info := "supplier update"
 
-    var req dto.SupplierUpdateRequest
-    if err = h.FiberDecode(c, &req); err != nil {
-        code, errFinal := errors.Require(info, err, req, h.logger)
-        return httptools.NewItemResponse(nil, code), errFinal
-    }
+	id, err := c.ParamsInt("id")
+	if err != nil {
+		code, errFinal := errors.Require(info, err, id, h.logger)
+		return httptools.NewItemResponse(nil, code), errFinal
+	}
 
-    ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
-    defer cancel()
+	var req dto.SupplierUpdateRequest
+	if err = h.FiberDecode(c, &req); err != nil {
+		code, errFinal := errors.Require(info, err, req, h.logger)
+		return httptools.NewItemResponse(nil, code), errFinal
+	}
 
-    updateIn := &models.SupplierUpdateIn{
-        Id:          int64(id),
-        Name:        req.Supplier.Name,
-        Address:     req.Supplier.Address,
-        Phone1:      req.Supplier.Phone1,
-        Phone2:      req.Supplier.Phone2,
-        Lat:         req.Supplier.Lat,
-        Lon:         req.Supplier.Lon,
-        Status:      int32(req.Supplier.Status),
-        Description: req.Supplier.Description,
-        UpdatedBy:   req.UpdatedBy,
-    }
+	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
+	defer cancel()
 
-    out, err := h.service.Update(ctx, updateIn)
-    if err != nil {
-        code, errFinal := errors.Require(info, err, updateIn, h.logger)
-        return httptools.NewItemResponse(nil, code), errFinal
-    }
+	updateIn := &models.SupplierUpdateIn{
+		Id:          int64(id),
+		Name:        req.Name,
+		Address:     req.Address,
+		Phone1:      req.Phone1,
+		Phone2:      req.Phone2,
+		Lat:         req.Lat,
+		Lon:         req.Lon,
+		Status:      int32(req.Status),
+		Description: req.Description,
+		//TODO remove hard code
+		UpdatedBy: 1,
+	}
 
-    return httptools.NewItemResponse(dto.NewSupplier(out), errors.NoError), nil
+	out, err := h.service.Update(ctx, updateIn)
+	if err != nil {
+		code, errFinal := errors.Require(info, err, updateIn, h.logger)
+		return httptools.NewItemResponse(nil, code), errFinal
+	}
+
+	return httptools.NewItemResponse(dto.NewSupplier(out), errors.NoError), nil
 }
 
 //	 Delete помечает удалённой info about supplier
@@ -233,39 +235,34 @@ func (h *SupplierHandlers) Update(c *fiber.Ctx) (any, error) {
 //		@Failure		500		{object}	httptools.Response					"Internal error"
 //		@Router			/v1/supplier/{id}	[delete]
 func (h *SupplierHandlers) Delete(c *fiber.Ctx) (any, error) {
-    info := "supplier delete"
+	info := "supplier delete"
 
-    id, err := c.ParamsInt("id")
-    if err != nil {
-        code, errFinal := errors.Require(info, err, id, h.logger)
-        return httptools.NewItemResponse(nil, code), errFinal
-    }
+	id, err := c.ParamsInt("id")
+	if err != nil {
+		code, errFinal := errors.Require(info, err, id, h.logger)
+		return httptools.NewItemResponse(nil, code), errFinal
+	}
 
-    var req struct {
-        DeletedBy int64 `json:"deleted_by"`
-    }
-    if err := h.FiberDecode(c, &req); err != nil {
-        code, errFinal := errors.Require(info, err, nil, h.logger)
-        return httptools.NewItemResponse(nil, code), errFinal
-    }
+	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
+	defer cancel()
 
-    ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
-    defer cancel()
+	//TODO remove hard code
+	deletedBy := 1
 
-    deleteOut, err := h.service.Delete(ctx, &models.SupplierDeleteIn{
-        Id:        int64(id),
-        DeletedBy: req.DeletedBy,
-    })
-    
-    if err != nil {
-        code, errFinal := errors.Require(info, err, id, h.logger)
-        h.logger.Error("supplier delete error", 
-            zap.Int("status code", code), 
-            zap.Error(errFinal),
-            zap.Int("id", id), 
-            zap.Int64("deleted by", req.DeletedBy))
-        return httptools.NewSuccessResponse(false), errFinal
-    }
+	deleteOut, err := h.service.Delete(ctx, &models.SupplierDeleteIn{
+		Id:        int64(id),
+		DeletedBy: int64(deletedBy),
+	})
 
-    return httptools.NewSuccessResponse(deleteOut.Success), nil
+	if err != nil {
+		code, errFinal := errors.Require(info, err, id, h.logger)
+		h.logger.Error("supplier delete error",
+			zap.Int("status code", code),
+			zap.Error(errFinal),
+			zap.Int("id", id),
+			zap.Int64("deleted by", int64(deletedBy)))
+		return httptools.NewSuccessResponse(false), errFinal
+	}
+
+	return httptools.NewSuccessResponse(deleteOut.Success), nil
 }

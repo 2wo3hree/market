@@ -863,12 +863,12 @@
                 "operationId": "order-order-create",
                 "parameters": [
                     {
-                        "description": "category info",
+                        "description": "order info",
                         "name": "req",
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.OrderCrtUpdRequest"
+                            "$ref": "#/definitions/order.OrderCrtUpdRequest"
                         }
                     }
                 ],
@@ -876,7 +876,7 @@
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.Order"
+                            "$ref": "#/definitions/order.OrderResponse"
                         }
                     },
                     "400": {
@@ -921,7 +921,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.OrderSearchRequest"
+                            "$ref": "#/definitions/order.OrderSearchRequest"
                         }
                     }
                 ],
@@ -929,7 +929,7 @@
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.Order"
+                            "$ref": "#/definitions/order.OrdersResponse"
                         }
                     },
                     "400": {
@@ -970,7 +970,7 @@
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "category id",
+                        "description": "order id",
                         "name": "id",
                         "in": "path",
                         "required": true
@@ -980,7 +980,402 @@
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.Order"
+                            "$ref": "#/definitions/order.OrderResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "запрос на обновление заказ",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "обновляет заказ",
+                "operationId": "order-order-update",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "order id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "order info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/order.OrderCrtUpdRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/order.OrderResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "запрос на удаление заказ",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "удаляет заказ",
+                "operationId": "order-order-delete",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "order id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.SuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/supplier": {
+            "put": {
+                "description": "запрос на создание new supplier",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Supplier"
+                ],
+                "summary": "создание new supplier",
+                "operationId": "supplier-create",
+                "parameters": [
+                    {
+                        "description": "suppliers info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SupplierRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SupplierResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/supplier/ping/": {
+            "get": {
+                "description": "запрос ping ответ supplier сервера о работоспособности",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Health"
+                ],
+                "summary": "возвращает bool ответ supplier сервера о работоспособности",
+                "operationId": "health-supplier-ping",
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.SuccessResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/supplier/search/": {
+            "post": {
+                "description": "запрос на поиск  suppliers",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Supplier"
+                ],
+                "summary": "возвращает список  suppliers",
+                "operationId": "supplier-search",
+                "parameters": [
+                    {
+                        "description": "request filter",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SearchSupplierRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SuppliersResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/supplier/{id}": {
+            "get": {
+                "description": "запрос на получение объекта suppliers по идентификатору",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Supplier"
+                ],
+                "summary": "возвращает suppliers по идентификатору",
+                "operationId": "supplier-item",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "suppliers id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SupplierResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "запрос на обновление supplier",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Supplier"
+                ],
+                "summary": "обновление supplier",
+                "operationId": "supplier-update",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "supplier id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "supplier info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SupplierRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/supplier.SupplierResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "запрос обновление информации об удалении supplier",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Supplier"
+                ],
+                "summary": "обновляет информацию об удалении supplier",
+                "operationId": "supplier-delete",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "suppliers id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.SuccessResponse"
                         }
                     },
                     "400": {
@@ -1432,191 +1827,6 @@
                 }
             }
         },
-        "dto.Order": {
-            "type": "object",
-            "properties": {
-                "created_at": {
-                    "type": "string"
-                },
-                "created_by": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "orderItem": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/dto.OrderItem"
-                    }
-                },
-                "parent_id": {
-                    "description": "в случае отмены заявки",
-                    "type": "integer"
-                },
-                "product_id": {
-                    "description": "ид конкретного товара",
-                    "type": "integer"
-                },
-                "quantity": {
-                    "description": "количество 1 товара",
-                    "type": "integer"
-                },
-                "request_number": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "store_id": {
-                    "type": "integer"
-                },
-                "suppliers_id": {
-                    "type": "integer"
-                },
-                "total_amount": {
-                    "type": "integer"
-                },
-                "updated_at": {
-                    "type": "string"
-                },
-                "updated_by": {
-                    "type": "integer"
-                },
-                "warehouse_id": {
-                    "type": "integer"
-                }
-            }
-        },
-        "dto.OrderCrtUpdRequest": {
-            "type": "object",
-            "properties": {
-                "createBy": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "parent_id": {
-                    "type": "integer"
-                },
-                "quantity": {
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "store_id": {
-                    "type": "integer"
-                },
-                "suppliers_id": {
-                    "type": "integer"
-                },
-                "total_amount": {
-                    "type": "integer"
-                },
-                "updateBy": {
-                    "type": "integer"
-                },
-                "warehouse_id": {
-                    "type": "integer"
-                }
-            }
-        },
-        "dto.OrderItem": {
-            "type": "object",
-            "properties": {
-                "Idempotency_key": {
-                    "type": "string"
-                },
-                "create_at": {
-                    "type": "string"
-                },
-                "create_by": {
-                    "type": "integer"
-                },
-                "delete_at": {
-                    "type": "string"
-                },
-                "delete_by": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "discount_ratio": {
-                    "type": "integer"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "old_uni_price": {
-                    "type": "integer"
-                },
-                "order_id": {
-                    "type": "integer"
-                },
-                "products_id": {
-                    "type": "integer"
-                },
-                "quantity": {
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "total_price": {
-                    "type": "integer"
-                },
-                "unit_price": {
-                    "type": "integer"
-                },
-                "update_at": {
-                    "type": "string"
-                },
-                "update_by": {
-                    "type": "integer"
-                }
-            }
-        },
-        "dto.OrderSearchRequest": {
-            "type": "object",
-            "properties": {
-                "createFrom": {
-                    "type": "string"
-                },
-                "createTo": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "limit": {
-                    "type": "integer"
-                },
-                "offset": {
-                    "type": "integer"
-                },
-                "order_by": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "totalFrom": {
-                    "type": "integer"
-                },
-                "totalTo": {
-                    "type": "integer"
-                }
-            }
-        },
         "dto.SearchCategoriesRequest": {
             "type": "object",
             "properties": {
@@ -1984,6 +2194,386 @@
             "properties": {
                 "success": {
                     "type": "boolean"
+                }
+            }
+        },
+        "order.Order": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "orderItem": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/order.OrderItem"
+                    }
+                },
+                "parent_id": {
+                    "description": "в случае отмены заявки",
+                    "type": "integer"
+                },
+                "product_id": {
+                    "description": "ид конкретного товара",
+                    "type": "integer"
+                },
+                "quantity": {
+                    "description": "количество 1 товара",
+                    "type": "integer"
+                },
+                "request_number": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "store_id": {
+                    "type": "integer"
+                },
+                "suppliers_id": {
+                    "type": "integer"
+                },
+                "total_amount": {
+                    "type": "integer"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "updated_by": {
+                    "type": "integer"
+                },
+                "warehouse_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "order.OrderCrtUpdRequest": {
+            "type": "object",
+            "properties": {
+                "createBy": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "parent_id": {
+                    "type": "integer"
+                },
+                "quantity": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "store_id": {
+                    "type": "integer"
+                },
+                "suppliers_id": {
+                    "type": "integer"
+                },
+                "total_amount": {
+                    "type": "integer"
+                },
+                "updateBy": {
+                    "type": "integer"
+                },
+                "warehouse_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "order.OrderItem": {
+            "type": "object",
+            "properties": {
+                "Idempotency_key": {
+                    "type": "string"
+                },
+                "create_at": {
+                    "type": "string"
+                },
+                "create_by": {
+                    "type": "integer"
+                },
+                "delete_at": {
+                    "type": "string"
+                },
+                "delete_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "discount_ratio": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "old_uni_price": {
+                    "type": "integer"
+                },
+                "order_id": {
+                    "type": "integer"
+                },
+                "products_id": {
+                    "type": "integer"
+                },
+                "quantity": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "total_price": {
+                    "type": "integer"
+                },
+                "unit_price": {
+                    "type": "integer"
+                },
+                "update_at": {
+                    "type": "string"
+                },
+                "update_by": {
+                    "type": "integer"
+                }
+            }
+        },
+        "order.OrderResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "$ref": "#/definitions/order.Order"
+                },
+                "deatils": {
+                    "$ref": "#/definitions/httptools.Details"
+                }
+            }
+        },
+        "order.OrderSearchRequest": {
+            "type": "object",
+            "properties": {
+                "createFrom": {
+                    "type": "string"
+                },
+                "createTo": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "order_by": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "totalFrom": {
+                    "type": "integer"
+                },
+                "totalTo": {
+                    "type": "integer"
+                }
+            }
+        },
+        "order.OrdersResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/order.Order"
+                    }
+                },
+                "details": {
+                    "$ref": "#/definitions/httptools.Details"
+                }
+            }
+        },
+        "supplier.SearchSupplierRequest": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "lat": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "lon": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "status": {
+                    "$ref": "#/definitions/supplier.SupplierStatus"
+                }
+            }
+        },
+        "supplier.Supplier": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "lat": {
+                    "type": "string"
+                },
+                "lon": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone1": {
+                    "type": "string"
+                },
+                "phone2": {
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/definitions/supplier.SupplierStatus"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "updated_by": {
+                    "type": "integer"
+                }
+            }
+        },
+        "supplier.SupplierRequest": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "lat": {
+                    "type": "string"
+                },
+                "lon": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone1": {
+                    "type": "string"
+                },
+                "phone2": {
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/definitions/supplier.SupplierStatus"
+                }
+            }
+        },
+        "supplier.SupplierResponse": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "lat": {
+                    "type": "string"
+                },
+                "lon": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "phone1": {
+                    "type": "string"
+                },
+                "phone2": {
+                    "type": "string"
+                },
+                "status": {
+                    "$ref": "#/definitions/supplier.SupplierStatus"
+                },
+                "updated_at": {
+                    "type": "string"
+                }
+            }
+        },
+        "supplier.SupplierStatus": {
+            "type": "integer",
+            "enum": [
+                1,
+                2,
+                3
+            ],
+            "x-enum-varnames": [
+                "StatusOneActive",
+                "StatusTwoBlocked",
+                "StatusThreePending"
+            ]
+        },
+        "supplier.SuppliersResponse": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/supplier.Supplier"
+                    }
+                },
+                "details": {
+                    "$ref": "#/definitions/httptools.Details"
                 }
             }
         }

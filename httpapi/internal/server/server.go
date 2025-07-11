@@ -70,7 +70,7 @@ func AddAuthApiRoutes(app *fiber.App, response *httptools.Responder, authHandler
 }
 
 func AddSwaggerRoute(app *fiber.App) {
-	app.Get("/swagger/*", fiberSwagger.WrapHandler)
+	app.Get("v1/swagger/*", fiberSwagger.WrapHandler)
 }
 
 // AddWarehouseApiRoutes добавляет роуты к внутреннему серверу warehouse

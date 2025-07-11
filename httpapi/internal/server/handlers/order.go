@@ -54,7 +54,7 @@ func NewOrderHandlers(decoder godecoder.Decoder, client orders.OrderServiceGRPC,
 //	@Accept			json
 //	@Produce		json
 //	@Param			req		body		dto.OrderSearchRequest			true	"request filter"
-//	@Success		200		{object}	dto.Order							"Success"
+//	@Success		200		{object}	dto.OrdersResponse						"Success"
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
@@ -87,8 +87,8 @@ func (o *OrderHandlers) Search(c *fiber.Ctx) (any, error) {
 //	@Tags 			Orders
 //	@Accept			json
 //	@Produce		json
-//	@Param			id		path		int						true	"category id"
-//	@Success		200		{object}	dto.Order						"Success"
+//	@Param			id		path		int						true	"order id"
+//	@Success		200		{object}	dto.OrderResponse				"Success"
 //	@Failure		400		{object}	httptools.Response				"Bad request"
 //	@Failure		404		{object}	httptools.Response				"Not found"
 //	@Failure		500		{object}	httptools.Response				"Internal error"
@@ -114,6 +114,21 @@ func (o *OrderHandlers) Item(c *fiber.Ctx) (any, error) {
 	return httptools.NewItemResponse(dto.NewOrder(item), 0), nil
 }
 
+// Update обновляет заказ
+//
+//	@Summary		обновляет заказ
+//	@Description	запрос на обновление заказ
+//	@ID				order-order-update
+//	@Tags 			Orders
+//	@Accept			json
+//	@Produce		json
+//	@Param			id		path		int						true	"order id"
+//	@Param			req		body		dto.OrderCrtUpdRequest				true	"order info"
+//	@Success		200		{object}	dto.OrderResponse					"Success"
+//	@Failure		400		{object}	httptools.Response					"Bad request"
+//	@Failure		404		{object}	httptools.Response					"Not found"
+//	@Failure		500		{object}	httptools.Response					"Internal error"
+//	@Router			/v1/order/order/{id}	[put]
 func (o *OrderHandlers) Update(c *fiber.Ctx) (any, error) {
 	info := "update order catalog "
 	var req *dto.OrderCrtUpdRequest
@@ -150,8 +165,8 @@ func (o *OrderHandlers) Update(c *fiber.Ctx) (any, error) {
 //	@Tags 			Orders
 //	@Accept			json
 //	@Produce		json
-//	@Param			req		body		dto.OrderCrtUpdRequest				true	"category info"
-//	@Success		200		{object}	dto.Order  							"Success"
+//	@Param			req		body		dto.OrderCrtUpdRequest				true	"order info"
+//	@Success		200		{object}	dto.OrderResponse					"Success"
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
@@ -178,6 +193,21 @@ func (o *OrderHandlers) Create(c *fiber.Ctx) (any, error) {
 	return httptools.NewItemResponse(dto.NewOrder(item), errors.NoError), nil
 
 }
+
+// Delete удаляет заказ
+//
+//	@Summary		удаляет заказ
+//	@Description	запрос на удаление заказ
+//	@ID				order-order-delete
+//	@Tags 			Orders
+//	@Accept			json
+//	@Produce		json
+//	@Param			id		path		int						true	"order id"
+//	@Success		200		{object}	httptools.SuccessResponse			"Success"
+//	@Failure		400		{object}	httptools.Response					"Bad request"
+//	@Failure		404		{object}	httptools.Response					"Not found"
+//	@Failure		500		{object}	httptools.Response					"Internal error"
+//	@Router			/v1/order/order/{id}	[delete]
 func (o *OrderHandlers) Delete(c *fiber.Ctx) (any, error) {
 	info := "delete order catalog"
 	reqNumber := c.Query("request_number")

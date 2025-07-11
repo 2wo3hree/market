@@ -3,7 +3,6 @@ package server
 import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
-	fiberSwagger "github.com/swaggo/fiber-swagger"
 	"httpapi/internal/server/handlers/supplier"
 
 	"httpapi/internal/server/handlers"
@@ -12,8 +11,6 @@ import (
 
 func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catalogHandlers *handlers.CatalogHandlers,
 	healthHandlers *handlers.HealthHandlers, attributeHandlers *handlers.AttributeHandlers) {
-
-	router.Get("/swagger/*", fiberSwagger.WrapHandler)
 
 	catalogGroup := router.Group("/category")
 	catalogGroup.Add("POST", "/search", response.OutputJSONWrapper(catalogHandlers.Search))
@@ -34,6 +31,7 @@ func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catal
 }
 
 func addOrderRoutesV1(router fiber.Router, response httptools.Responder, orderHandlers *handlers.OrderHandlers) {
+
 	orderGroup := router.Group("/order")
 	orderGroup.Add("POST", "/search", response.OutputJSONWrapper(orderHandlers.Search))
 	orderGroup.Add("GET", "/:id<string>", response.OutputJSONWrapper(orderHandlers.Item))
@@ -75,6 +73,7 @@ func addWarehouseRoutesV1(router fiber.Router, response httptools.Responder, war
 
 func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supplierHandlers *supplier.SupplierHandlers,
 	healthHandlers *supplier.SupplierHealthHandlers) {
+
 	supplierGroup := router.Group("")
 	supplierGroup.Add("POST", "/search", response.OutputJSONWrapper(supplierHandlers.Search))
 	supplierGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Item))

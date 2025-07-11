@@ -6,42 +6,40 @@ import (
 
 // SupplierRequest запрос на создание / редактирование supplier
 type SupplierRequest struct {
-    Name        string         `json:"name,omitempty"`
-    Address     string         `json:"address,omitempty"`
-    Phone1      string         `json:"phone1,omitempty"`
-    Phone2      string         `json:"phone2,omitempty"`
-    Lat         string         `json:"lat,omitempty"`
-    Lon         string         `json:"lon,omitempty"`
-    Status      SupplierStatus `json:"status,omitempty"`
-    Description string         `json:"description,omitempty"`
-    CreatedBy  	int64  		   `json:"created_by"`
+	Name        string         `json:"name,omitempty"`
+	Address     string         `json:"address,omitempty"`
+	Phone1      string         `json:"phone1,omitempty"`
+	Phone2      string         `json:"phone2,omitempty"`
+	Lat         string         `json:"lat,omitempty"`
+	Lon         string         `json:"lon,omitempty"`
+	Status      SupplierStatus `json:"status,omitempty"`
+	Description string         `json:"description,omitempty"`
+	CreatedBy   int64          `json:"created_by"`
 }
 
 type SupplierUpdateRequest struct {
-    Supplier struct {
-        Status 	 	int    `json:"status,omitempty"`
-		Name   	 	string `json:"name,omitempty"`
-		Address  	string `json:"address,omitempty"`
-		Phone1   	string `json:"phone1,omitempty"`
-		Phone2   	string `json:"phone2,omitempty"`
-		Lat      	string `json:"lat,omitempty"`
-		Lon      	string `json:"lon,omitempty"`
-        Description string `json:"description,omitempty"`
-    } `json:"supplier"`
-    UpdatedBy int64 `json:"updated_by"`
+	Status      int    `json:"status,omitempty"`
+	Name        string `json:"name,omitempty"`
+	Address     string `json:"address,omitempty"`
+	Phone1      string `json:"phone1,omitempty"`
+	Phone2      string `json:"phone2,omitempty"`
+	Lat         string `json:"lat,omitempty"`
+	Lon         string `json:"lon,omitempty"`
+	Description string `json:"description,omitempty"`
 }
-// ToModelSupplier преобразование структуры запроса в модель
+
+// ToModel преобразование структуры запроса в модель
 func (r *SupplierRequest) ToModel() *supplier.SupplierCreateIn {
-    return &supplier.SupplierCreateIn{
-        Name:        r.Name,
-        Address:     r.Address,
-        Phone1:      r.Phone1,
-        Phone2:      r.Phone2,
-        Lat:         r.Lat,
-        Lon:         r.Lon,
-        Status:      int32(r.Status),
-        Description: r.Description,
-    }
+	return &supplier.SupplierCreateIn{
+		Name:        r.Name,
+		Address:     r.Address,
+		Phone1:      r.Phone1,
+		Phone2:      r.Phone2,
+		Lat:         r.Lat,
+		Lon:         r.Lon,
+		Status:      int32(r.Status),
+		Description: r.Description,
+	}
 }
 
 func (r *SupplierRequest) ConvertForUpdate(data *supplier.SupplierOut, updatedBy int) *supplier.SupplierUpdateIn {

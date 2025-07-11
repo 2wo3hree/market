@@ -41,8 +41,4 @@ run:build
 	${BINARY_PATH}/api
 
 swagger-gw:
-<<<<<<< HEAD
-	swag init -o ./swagger -d internal/server,internal/dto,internal/server/handlers,internal,../tools/pkg/httptools -g server.go
-=======
-	swag init -o ./swagger -d internal/server,internal/dto,internal/server/handlers,../tools/pkg/httptools -g server.go
->>>>>>> 71c8b6f3aea8c3ee78e052d21fc6bc191e511b78
+	swag init -o ./swagger -d internal/server,internal/dto,internal/dto/order,internal/dto/supplier,internal/server/handlers,internal/server/handlers/supplier,../tools/pkg/httptools -g server.go
