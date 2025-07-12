@@ -21,7 +21,7 @@ helm install supplier ./supplier/deploy/supplier_chart
 # If any problem occurs:
 helm install supplier ./supplier/deploy/supplier_chart \
   --set server.image.repository=eastwesser/supplier-server \
-  --set server.image.tag=latest \
+  --set server.image.tag=rpc-fix \
   --set server.port=9542 \
   --set server.nodePort=30542 \
   --atomic --timeout 5m
@@ -101,4 +101,93 @@ minikube service list
 
 # Check deployment history
 helm history supplier
+```
+
+## 7. TEST SUPPLIER SERVER:
+```bash
+# Get URL:
+minikube service supplier-server-service --url
+# http://192.168.49.2:30542
+
+curl -v telnet://$(minikube ip):30542
+# *   Trying 192.168.49.2:30542...
+# * Connected to 192.168.49.2 (192.168.49.2) port 30542
+```
+
+```bash
+# Get postgres pod name - this part is always regenerates the new id (last was:"fbcdd86b5-w6t99")
+kubectl get pods -l app=postgres
+
+# Connect to PostgreSQL (fbcdd86b5-w6t99 -> your_pod_id)
+kubectl exec -it postgres-depl-fbcdd86b5-w6t99 -- psql -U postgres -d supplier
+```
+### Perform SQL commands
+```sql
+SELECT * FROM suppliers;
+  SELECT id, name, status 
+  FROM suppliers 
+  WHERE id = 1;
+```
+
+### Interactive:
+```bash
+# Get auto-generated pod id
+POSTGRES_POD=$(kubectl get pods -l app=postgres -o jsonpath='{.items[0].metadata.name}')
+
+# Connect interactively
+kubectl exec -it $POSTGRES_POD -- psql -U postgres -d supplier
+```
+
+## 8. CRUD TEST:
+```bash
+# Create supplier
+curl -X PUT $SUPPLIER_URL/v1/supplier \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Premium Supplier",
+    "address": "St. Petersburg",
+    "phone1": "+78125556677",
+    "lat": "59.9343",
+    "lon": "30.3351",
+    "status": 1,
+    "created_by": 1
+  }'
+
+# Get supplier (replace {id})
+curl -X GET $SUPPLIER_URL/v1/supplier/{id}
+
+# Update supplier
+curl -X PUT $SUPPLIER_URL/v1/supplier/{id} \
+  -H "Content-Type: application/json" \
+  -d '{
+    "supplier": {
+      "status": 2,
+      "description": "VIP client"
+    },
+    "updated_by": 1
+  }'
+
+# Search suppliers
+curl -X POST $SUPPLIER_URL/v1/supplier/search \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Premium",
+    "status": 2,
+    "limit": 10
+  }'
+
+# Delete supplier (soft delete)
+curl -X DELETE $SUPPLIER_URL/v1/supplier/{id} \
+  -H "Content-Type: application/json" \
+  -d '{"deleted_by": 1}'
+```
+
+### SQL testing:
+
+```sql
+[+] Check latest 10 suppliers
+SELECT id, name, status, created_at FROM suppliers ORDER BY created_at DESC LIMIT 10;
+
+[+] Check supplier status distribution
+SELECT status, COUNT(*) FROM suppliers GROUP BY status;
 ```

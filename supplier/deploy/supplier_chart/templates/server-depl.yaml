@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: {{.Values.server.name}}-depl
 spec:
+  hostNetwork: true
+  dnsPolicy: ClusterFirstWithHostNet
   replicas: 2
   selector:
     matchLabels:
@@ -46,3 +48,13 @@ spec:
                 secretKeyRef:
                   name: postgres-credentials
                   key: postgres-uri
+          livenessProbe:
+            tcpSocket:
+              port: 9542
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 9542
+            initialDelaySeconds: 5
+            periodSeconds: 5

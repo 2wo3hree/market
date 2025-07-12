@@ -3,10 +3,10 @@ server:
   version: v1
   app_debug: true
   log_level: info
+  type: NodePort 
   port: 9542
-  host: supplier
-  type: rpc
   nodePort: 30542
+  host: "0.0.0.0"
   image:
     repository: eastwesser/supplier-server
     tag: latest
