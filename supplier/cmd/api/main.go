@@ -3,10 +3,7 @@ package main
 import (
 	"context"
 	"log"
-	"net"
-	"net/http"
 	"os"
-	"sync"
 
 	"github.com/market/tools/pkg/configcore"
 	"github.com/market/tools/pkg/dbtools"
@@ -19,47 +16,35 @@ import (
 )
 
 func main() {
+	// инициализация конфига
 	var cfg config.Config
 	if err := configcore.Load(&cfg, ""); err != nil {
 		log.Panic("Can't load config file", err)
 	}
 
+	// Создаем логгер
 	logger := logs.NewLogger(cfg, os.Stdout)
+	
 
+	// инициализация БД
 	db, err := dbtools.NewClient(context.Background(), cfg.DatabaseURI)
 	if err != nil {
 		logger.Panic("supplier db connection error", zap.Error(err))
 	}
 
+	// инициализация репозиториев
 	repo := repository.NewSupplierRepository(db, logger)
 
+	// инициализация rpc/grpc сервера
 	serverRpc, err := server.SetServer(repo, cfg.SupplierServerConfig, logger)
 	if err != nil {
 		logger.Panic("set supplier rpc/grpc server error", zap.Error(err))
 	}
 
-	go func() {
-		http.HandleFunc("/debug", func(w http.ResponseWriter, r *http.Request) {
-			w.Write([]byte("OK"))
-		})
-		if err := http.ListenAndServe(":9543", nil); err != nil {
-			logger.Error("debug server failed", zap.Error(err))
-		}
-	}()
-
-	lis, err := net.Listen("tcp", "0.0.0.0:9542")
+	// запуск rpc/grpc сервера
+	err = server.Run(cfg.SupplierServerConfig, serverRpc, logger)
 	if err != nil {
-		logger.Panic("failed to listen", zap.Error(err))
+		logger.Panic("run supplier rpc/grpc server error", zap.Error(err))
 	}
-	logger.Info("Server started", zap.String("address", lis.Addr().String()))
 
-	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-		if err := server.Run(cfg.SupplierServerConfig, serverRpc, logger); err != nil {
-			logger.Panic("rpc server failed", zap.Error(err))
-		}
-	}()
-	wg.Wait()
 }
