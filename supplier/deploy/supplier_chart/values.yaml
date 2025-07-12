@@ -3,7 +3,7 @@ server:
   version: v1
   app_debug: true
   log_level: info
-  port: 3042
+  port: 9542
   host: supplier
   type: rpc
   nodePort: 30542

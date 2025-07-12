@@ -24,7 +24,7 @@ spec:
               memory: {{.Values.server.resources.requests.memory}}
           env:
             - name: APP_DEBUG
-              value: "true" 
+              value: "{{ .Values.server.app_debug }}"
             - name: SERVICE_NAME
               value: {{.Values.server.name}}
             - name: SERVICE_VERSION
@@ -34,9 +34,9 @@ spec:
             - name: METRICS_TIMEOUT
               value: {{.Values.server.observability.metrics_timeout}}
             - name: SERVER_HOST
-              value: {{.Values.server.host}}
+              value: "0.0.0.0"
             - name: SERVER_PORT
-              value: "3042"
+              value: "9542"
             - name: SERVER_TYPE
               value: {{.Values.server.type}}
             - name: LOG_LEVEL
@@ -46,4 +46,3 @@ spec:
                 secretKeyRef:
                   name: postgres-credentials
                   key: postgres-uri
-

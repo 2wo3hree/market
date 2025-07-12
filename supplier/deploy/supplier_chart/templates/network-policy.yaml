@@ -10,6 +10,9 @@ spec:
   - Ingress
   - Egress
   ingress:
+  - ports:
+    - port: 9542
+      protocol: TCP
   - from:
     - podSelector:
         matchLabels:
