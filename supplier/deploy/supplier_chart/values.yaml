@@ -23,6 +23,16 @@ server:
     metrics_timeout: "10s"
 
 postgres:
+  credentials:
+    name: "postgres-creds"
+    create: true
+    uri: "postgres://postgres:postgres@postgres-service:5432/supplier?sslmode=disable"
+    gooseString: "host=postgres-service port=5432 user=postgres password=postgres dbname=supplier"
+    password: "postgres"
+    user: "postgres"
+    host: "postgres-service"
+    port: "5432"
+    database: "supplier"
   name: postgres
   port: 5432
   cluster_ip_port: 5432

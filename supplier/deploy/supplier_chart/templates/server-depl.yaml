@@ -3,9 +3,9 @@ kind: Deployment
 metadata:
   name: {{.Values.server.name}}-depl
 spec:
-  hostNetwork: false
-  dnsPolicy: ClusterFirst
-  replicas: 2
+  # hostNetwork: false
+  # dnsPolicy: ClusterFirst
+  # replicas: 2
   selector:
     matchLabels:
       app: {{.Values.server.name}}
@@ -46,7 +46,7 @@ spec:
             - name: DATABASE_URI
               valueFrom:
                 secretKeyRef:
-                  name: postgres-credentials
+                  name: postgres-creds
                   key: postgres-uri
           livenessProbe:
             tcpSocket:
