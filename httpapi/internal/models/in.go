@@ -313,3 +313,45 @@ func ConvertToUserDeleteIn(deletedBy int64, id int) *UserDeleteIn {
 		DeletedBy: deletedBy,
 	}
 }
+
+// AttributeSearchIn запрос на получение списка атрибутов
+type AttributeSearchIn struct {
+	Name    string        `json:"name"`
+	Value   string        `json:"value"`
+	OrderBy string        `json:"order_by"`
+	Limit   int64         `json:"limit"`
+	Offset  int64         `json:"offset"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// AttributeItemIn запрос на получение одного атрибута
+type AttributeItemIn struct {
+	Id      int64         `json:"id"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// AttributeCreateIn запрос на создание атрибута
+type AttributeCreateIn struct {
+	Name    string        `json:"name"`
+	Value   string        `json:"value"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// AttributeUpdateIn запрос на обновление атрибута
+type AttributeUpdateIn struct {
+	Id      int64         `json:"id"`
+	Name    string        `json:"name"`
+	Value   string        `json:"value"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// AttributeDeleteIn запрос на удаление атрибута
+type AttributeDeleteIn struct {
+	Id      int64         `json:"id"`
+	Timeout time.Duration `json:"timeout"`
+}
+
+// AttributeDeleteOut ответ на удаление атрибута
+type AttributeDeleteOut struct {
+	Deleted bool `json:"deleted"`
+}

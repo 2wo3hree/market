@@ -1,4 +1,52 @@
 definitions:
+  dto.Attribute:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.AttributeRequest:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.AttributeResponse:
+    properties:
+      data:
+        $ref: '#/definitions/dto.Attribute'
+    type: object
+  dto.AttributeSearchRequest:
+    properties:
+      limit:
+        type: integer
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.AttributeUpdateRequest:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.Attributes:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.Attribute'
+        type: array
+    type: object
   dto.Category:
     properties:
       created_at:
@@ -285,6 +333,258 @@ definitions:
       success:
         type: boolean
     type: object
+  order.Order:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      orderItem:
+        items:
+          $ref: '#/definitions/order.OrderItem'
+        type: array
+      parent_id:
+        description: в случае отмены заявки
+        type: integer
+      product_id:
+        description: ид конкретного товара
+        type: integer
+      quantity:
+        description: количество 1 товара
+        type: integer
+      request_number:
+        type: string
+      status:
+        type: string
+      store_id:
+        type: integer
+      suppliers_id:
+        type: integer
+      total_amount:
+        type: integer
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  order.OrderCrtUpdRequest:
+    properties:
+      createBy:
+        type: integer
+      description:
+        type: string
+      id:
+        type: string
+      parent_id:
+        type: integer
+      quantity:
+        type: integer
+      status:
+        type: string
+      store_id:
+        type: integer
+      suppliers_id:
+        type: integer
+      total_amount:
+        type: integer
+      updateBy:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  order.OrderItem:
+    properties:
+      Idempotency_key:
+        type: string
+      create_at:
+        type: string
+      create_by:
+        type: integer
+      delete_at:
+        type: string
+      delete_by:
+        type: integer
+      description:
+        type: string
+      discount_ratio:
+        type: integer
+      id:
+        type: integer
+      old_uni_price:
+        type: integer
+      order_id:
+        type: integer
+      products_id:
+        type: integer
+      quantity:
+        type: integer
+      status:
+        type: string
+      total_price:
+        type: integer
+      unit_price:
+        type: integer
+      update_at:
+        type: string
+      update_by:
+        type: integer
+    type: object
+  order.OrderResponse:
+    properties:
+      data:
+        $ref: '#/definitions/order.Order'
+      deatils:
+        $ref: '#/definitions/httptools.Details'
+    type: object
+  order.OrderSearchRequest:
+    properties:
+      createFrom:
+        type: string
+      createTo:
+        type: string
+      description:
+        type: string
+      limit:
+        type: integer
+      offset:
+        type: integer
+      order_by:
+        type: string
+      status:
+        type: string
+      totalFrom:
+        type: integer
+      totalTo:
+        type: integer
+    type: object
+  order.OrdersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/order.Order'
+        type: array
+      details:
+        $ref: '#/definitions/httptools.Details'
+    type: object
+  supplier.SearchSupplierRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      limit:
+        type: integer
+      lon:
+        type: string
+      name:
+        type: string
+      offset:
+        type: integer
+      status:
+        $ref: '#/definitions/supplier.SupplierStatus'
+    type: object
+  supplier.Supplier:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: string
+      phone2:
+        type: string
+      status:
+        $ref: '#/definitions/supplier.SupplierStatus'
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  supplier.SupplierRequest:
+    properties:
+      address:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: string
+      phone2:
+        type: string
+      status:
+        $ref: '#/definitions/supplier.SupplierStatus'
+    type: object
+  supplier.SupplierResponse:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: string
+      phone2:
+        type: string
+      status:
+        $ref: '#/definitions/supplier.SupplierStatus'
+      updated_at:
+        type: string
+    type: object
+  supplier.SupplierStatus:
+    enum:
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - StatusOneActive
+    - StatusTwoBlocked
+    - StatusThreePending
+  supplier.SuppliersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/supplier.Supplier'
+        type: array
+      details:
+        $ref: '#/definitions/httptools.Details'
+    type: object
 info:
   contact: {}
 paths:
@@ -480,6 +780,182 @@ paths:
       summary: returns list of users
       tags:
       - User
+  /v1/catalog/attribute:
+    put:
+      consumes:
+      - application/json
+      description: Создает новый атрибут
+      operationId: catalog-attribute-create
+      parameters:
+      - description: Данные атрибута
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AttributeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Создать атрибут
+      tags:
+      - Attribute
+  /v1/catalog/attribute/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Удаляет атрибут по id
+      operationId: catalog-attribute-delete
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Удалить атрибут
+      tags:
+      - Attribute
+    get:
+      consumes:
+      - application/json
+      description: Возвращает атрибут по идентификатору
+      operationId: catalog-attribute-item
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Получить атрибут по id
+      tags:
+      - Attribute
+    put:
+      consumes:
+      - application/json
+      description: Обновляет атрибут по id
+      operationId: catalog-attribute-update
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные атрибута
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AttributeUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Обновить атрибут
+      tags:
+      - Attribute
+  /v1/catalog/attribute/search/:
+    post:
+      consumes:
+      - application/json
+      description: Возвращает список атрибутов по фильтру
+      operationId: catalog-attribute-search
+      parameters:
+      - description: Фильтр поиска
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AttributeSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Attributes'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Поиск атрибутов
+      tags:
+      - Attribute
   /v1/catalog/category:
     put:
       consumes:
@@ -676,6 +1152,374 @@ paths:
       summary: возвращает bool ответ catalog сервера о работоспособности
       tags:
       - Health
+  /v1/order/order:
+    post:
+      consumes:
+      - application/json
+      description: запрос на создание нового заказа
+      operationId: order-order-create
+      parameters:
+      - description: order info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/order.OrderCrtUpdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/order.OrderResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание заказа
+      tags:
+      - Orders
+  /v1/order/order/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос на удаление заказ
+      operationId: order-order-delete
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: удаляет заказ
+      tags:
+      - Orders
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта заказа
+      operationId: order-order-item
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/order.OrderResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает заказ по уникальному идентификатору
+      tags:
+      - Orders
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление заказ
+      operationId: order-order-update
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: order info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/order.OrderCrtUpdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/order.OrderResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет заказ
+      tags:
+      - Orders
+  /v1/order/order/search:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск  заказов
+      operationId: order-order-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/order.OrderSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/order.OrdersResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список  заказов
+      tags:
+      - Orders
+  /v1/supplier:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание new supplier
+      operationId: supplier-create
+      parameters:
+      - description: suppliers info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/supplier.SupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/supplier.SupplierResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание new supplier
+      tags:
+      - Supplier
+  /v1/supplier/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении supplier
+      operationId: supplier-delete
+      parameters:
+      - description: suppliers id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении supplier
+      tags:
+      - Supplier
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта suppliers по идентификатору
+      operationId: supplier-item
+      parameters:
+      - description: suppliers id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/supplier.SupplierResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает suppliers по идентификатору
+      tags:
+      - Supplier
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление supplier
+      operationId: supplier-update
+      parameters:
+      - description: supplier id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: supplier info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/supplier.SupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/supplier.SupplierResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновление supplier
+      tags:
+      - Supplier
+  /v1/supplier/ping/:
+    get:
+      consumes:
+      - application/json
+      description: запрос ping ответ supplier сервера о работоспособности
+      operationId: health-supplier-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: возвращает bool ответ supplier сервера о работоспособности
+      tags:
+      - Health
+  /v1/supplier/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск  suppliers
+      operationId: supplier-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/supplier.SearchSupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/supplier.SuppliersResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список  suppliers
+      tags:
+      - Supplier
   /v1/warehouse:
     put:
       consumes:

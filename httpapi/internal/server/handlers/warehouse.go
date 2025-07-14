@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"go.uber.org/zap"
+	models "httpapi/internal/models/warehouse"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/godecoder"
@@ -13,7 +14,6 @@ import (
 
 	"httpapi/internal/clients/service/warehouse"
 	"httpapi/internal/dto"
-	"httpapi/internal/models"
 	"httpapi/internal/tools"
 )
 

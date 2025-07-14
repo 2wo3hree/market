@@ -33,14 +33,15 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS users_external_id_type_uniq ON users USING btree (external_id, external_type)
-WHERE external_id NOT NULL AND deleted_at IS NULL;
+WHERE username IS NULL AND deleted_at IS NULL;
 
 CREATE UNIQUE INDEX IF NOT EXISTS users_phone1_email_username_uniq ON users USING btree (phone1, email, username)
-WHERE username NOT NULL AND deleted_at IS NULL;
+WHERE external_id IS NULL AND deleted_at IS NULL;
 
 -- +goose StatementEnd
 -- +goose Down
 -- +goose StatementBegin
+DROP INDEX IF EXISTS users_external_id_type_uniq;
+DROP INDEX IF EXISTS users_phone1_email_username_uniq;
 DROP TABLE IF EXISTS users;
-
 -- +goose StatementEnd

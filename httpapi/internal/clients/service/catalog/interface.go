@@ -23,3 +23,11 @@ type CategoryServices interface {
 type HealthServices interface {
 	Ping(ctx context.Context, in *models.PingIn) (*models.PingOut, error)
 }
+
+type AttributeServices interface {
+	Search(ctx context.Context, in *models.AttributeSearchIn) (*models.AttributeSearchOut, error)
+	Item(ctx context.Context, in *models.AttributeItemIn) (*models.AttributeOut, error)
+	Create(ctx context.Context, in *models.AttributeCreateIn) (*models.AttributeOut, error)
+	Update(ctx context.Context, in *models.AttributeUpdateIn) (*models.AttributeOut, error)
+	Delete(ctx context.Context, in *models.AttributeDeleteIn) (*models.AttributeDeleteOut, error)
+}

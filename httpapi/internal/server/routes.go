@@ -2,19 +2,15 @@ package server
 
 import (
 	"github.com/gofiber/fiber/v2"
-
-	// fiberSwagger "github.com/swaggo/fiber-swagger"
-
 	"github.com/market/tools/pkg/httptools"
+	"httpapi/internal/server/handlers/supplier"
 
 	"httpapi/internal/server/handlers"
+	_ "httpapi/swagger"
 )
 
-// addCatalogRoutesV1 добавляем роутинг для версии catalog API v1
 func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catalogHandlers *handlers.CatalogHandlers,
-	healthHandlers *handlers.HealthHandlers) {
-
-	//router.Get("/swagger/*", fiberSwagger.WrapHandler)
+	healthHandlers *handlers.HealthHandlers, attributeHandlers *handlers.AttributeHandlers) {
 
 	catalogGroup := router.Group("/category")
 	catalogGroup.Add("POST", "/search", response.OutputJSONWrapper(catalogHandlers.Search))
@@ -25,6 +21,25 @@ func addCatalogRoutesV1(router fiber.Router, response httptools.Responder, catal
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingCatalogServer))
+
+	attributeGroup := router.Group("/attribute")
+	attributeGroup.Add("POST", "/search", response.OutputJSONWrapper(attributeHandlers.Search))
+	attributeGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(attributeHandlers.Item))
+	attributeGroup.Add("PUT", "", response.OutputJSONWrapper(attributeHandlers.Create))
+	attributeGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(attributeHandlers.Update))
+	attributeGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(attributeHandlers.Delete))
+}
+
+func addOrderRoutesV1(router fiber.Router, response httptools.Responder, orderHandlers *handlers.OrderHandlers) {
+
+	orderGroup := router.Group("/order")
+	orderGroup.Add("POST", "/search", response.OutputJSONWrapper(orderHandlers.Search))
+	orderGroup.Add("GET", "/:id<string>", response.OutputJSONWrapper(orderHandlers.Item))
+	orderGroup.Add("POST", "", response.OutputJSONWrapper(orderHandlers.Create))
+	orderGroup.Add("PUT", "", response.OutputJSONWrapper(orderHandlers.Update))
+	orderGroup.Add("DELETE", "", response.OutputJSONWrapper(orderHandlers.Delete))
+	orderGroup.Add("POST", "/orderItem", response.OutputJSONWrapper(orderHandlers.AddOrderItem))
+	orderGroup.Add("GET", "/ping", response.OutputJSONWrapper(orderHandlers.HealthChecker))
 }
 
 // addAuthRoutesV1 добавляем роутинг для версии auth API v1
@@ -46,16 +61,26 @@ func addAuthRoutesV1(router fiber.Router, response httptools.Responder, authHand
 func addWarehouseRoutesV1(router fiber.Router, response httptools.Responder, warehouseHandlers *handlers.WarehouseHandlers,
 	healthHandlers *handlers.HealthHandlers) {
 
-	// Если мы добавляем эту строку, то получается некорректный путь для ручек, а именно следующего вида:
-	// "v1/warehouse/warehouse", т.к. в server.go уже есть group
-	//warehouseGroup := router.Group("/warehouse")
 	router.Add("POST", "/search", response.OutputJSONWrapper(warehouseHandlers.Search))
 	router.Add("GET", "/:id<int>", response.OutputJSONWrapper(warehouseHandlers.Item))
-	// TODO: POST сделать для создания объекта (?)
 	router.Add("PUT", "", response.OutputJSONWrapper(warehouseHandlers.Create))
 	router.Add("PUT", "/:id<int>", response.OutputJSONWrapper(warehouseHandlers.Update))
 	router.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(warehouseHandlers.Delete))
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingWarehouseServer))
+}
+
+func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supplierHandlers *supplier.SupplierHandlers,
+	healthHandlers *supplier.SupplierHealthHandlers) {
+
+	supplierGroup := router.Group("")
+	supplierGroup.Add("POST", "/search", response.OutputJSONWrapper(supplierHandlers.Search))
+	supplierGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Item))
+	supplierGroup.Add("PUT", "", response.OutputJSONWrapper(supplierHandlers.Create))
+	supplierGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Update))
+	supplierGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(supplierHandlers.Delete))
+
+	healthGroup := router.Group("/ping")
+	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingSupplierServer))
 }

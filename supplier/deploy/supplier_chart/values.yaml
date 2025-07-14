@@ -1,0 +1,56 @@
+server:
+  name: supplier-server
+  version: v1
+  app_debug: true
+  log_level: info
+  port: 3042
+  host: supplier
+  type: rpc
+  nodePort: 30542
+  image:
+    repository: eastwesser/supplier-server
+    tag: latest
+    pullPolicy: Always
+  resources:
+    limits:
+      cpu: "1"
+      memory: "512Mi"
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+  observability:
+    trace_timeout: "5s"
+    metrics_timeout: "10s"
+
+postgres:
+  name: postgres
+  port: 5432
+  cluster_ip_port: 5432
+  image:
+    repository: postgres
+    tag: 15-alpine
+    pullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: "0.5"
+      memory: "1Gi"
+    requests:
+      cpu: "0.5"
+      memory: "1Gi"
+  mountPath: /var/lib/postgresql/data
+  storageSize: "1Gi"
+  accessMode: ReadWriteOnce
+
+migrator:
+  dependsOn:
+    - postgres-depl
+  name: migrator
+  image:
+    name: ghcr.io/kukymbr/goose-docker
+    tag: 3.22.1
+  migrations_path: ./migrations
+  driver: postgres
+
+kafka:
+  enabled: false
+  bootstrap_servers: kafka:9092

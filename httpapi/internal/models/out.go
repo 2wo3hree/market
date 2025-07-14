@@ -256,3 +256,15 @@ type UserOut struct {
 type UserDeleteOut struct {
 	Time *time.Time
 }
+
+// AttributeOut ответ с атрибутом
+type AttributeOut struct {
+	Id    int64  `json:"id"`
+	Name  string `json:"name"`
+	Value string `json:"value"`
+}
+
+// AttributeSearchOut ответ со списком атрибутов
+type AttributeSearchOut struct {
+	Data []*AttributeOut `json:"data"`
+}

@@ -18,16 +18,21 @@ import (
 
 // HealthHandlers handler для ping проверки работоспособности сервисов
 type HealthHandlers struct {
-	health  catalog.HealthServices
-	auth    auth.HealthServices
-	healthWarehouse warehouse.HealthServices
-	timeout time.Duration
-	logger  *zap.Logger
+	catalog   catalog.HealthServices
+	auth      auth.HealthServices
+	warehouse warehouse.HealthServices
+	timeout   time.Duration
+	logger    *zap.Logger
 }
 
 // NewHealthHandlers - конструктор для HealthHandlers
-func NewHealthHandlers(healthService catalog.HealthServices, authHealthService auth.HealthServices, healthWarehouse warehouse.HealthServices, timeout time.Duration,
-	logger *zap.Logger) *HealthHandlers {
+func NewHealthHandlers(
+	healthService catalog.HealthServices,
+	authHealthService auth.HealthServices,
+	healthWarehouse warehouse.HealthServices,
+	timeout time.Duration,
+	logger *zap.Logger,
+) *HealthHandlers {
 
 	ts := timeout
 	if ts.Seconds() == 0 {
@@ -35,11 +40,11 @@ func NewHealthHandlers(healthService catalog.HealthServices, authHealthService a
 	}
 
 	return &HealthHandlers{
-		health:  healthService,
-		auth:    authHealthService,
-		healthWarehouse: healthWarehouse,
-		timeout: ts,
-		logger:  logger,
+		catalog:   healthService,
+		auth:      authHealthService,
+		warehouse: healthWarehouse,
+		timeout:   ts,
+		logger:    logger,
 	}
 }
 
@@ -48,10 +53,10 @@ func NewHealthHandlers(healthService catalog.HealthServices, authHealthService a
 //	@Summary		возвращает bool ответ catalog сервера о работоспособности
 //	@Description	запрос ping ответ catalog сервера о работоспособности
 //	@ID				health-catalog-ping
-//	@Tags			Health
+//	@Tags 			Health
 //	@Accept			json
 //	@Produce		json
-//	@Success		200					{object}	httptools.SuccessResponse	"Success"
+//	@Success		200		{object}	httptools.SuccessResponse				"Success"
 //	@Router			/v1/catalog/ping/	[get]
 func (h *HealthHandlers) PingCatalogServer(c *fiber.Ctx) (any, error) {
 	info := "ping catalog service"
@@ -59,7 +64,7 @@ func (h *HealthHandlers) PingCatalogServer(c *fiber.Ctx) (any, error) {
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
 
-	result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
+	result, err := h.catalog.Ping(ctx, &models.PingIn{Data: struct{}{}})
 	if err != nil {
 		h.logger.Error(info, zap.Error(err))
 		return false, err
@@ -111,7 +116,7 @@ func (h *HealthHandlers) PingWarehouseServer(c *fiber.Ctx) (any, error) {
 	ctx, cancel := context.WithTimeout(c.Context(), h.timeout)
 	defer cancel()
 
-	result, err := h.health.Ping(ctx, &models.PingIn{Data: struct{}{}})
+	result, err := h.warehouse.Ping(ctx, &models.PingIn{Data: struct{}{}})
 	if err != nil {
 		h.logger.Error(info, zap.Error(err))
 		return false, err
