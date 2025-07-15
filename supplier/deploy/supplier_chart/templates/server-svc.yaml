@@ -7,8 +7,8 @@ spec:
   selector:
     app: {{.Values.server.name}}
   ports:
-    - protocol: TCP
-      port: {{.Values.server.port}}
-      targetPort: {{.Values.server.port}}
-      nodePort: {{.Values.server.nodePort}}
-
+    - name: rpc
+      protocol: TCP
+      port: 9542
+      targetPort: 9542
+      nodePort: 30542
