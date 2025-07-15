@@ -28,28 +28,33 @@ spec:
           runAsGroup: 999
         image: "{{.Values.postgres.image.repository}}:{{.Values.postgres.image.tag}}"
         env:
+        - name: LANG
+          value: en_US.utf8
         - name: PGDATA
           value: /var/lib/postgresql/data/pgdata
+        - name: POSTGRES_INITDB_ARGS
+          value: "--locale=en_US.utf8" 
         - name: POSTGRES_USER
           valueFrom:
             secretKeyRef:
-              name: postgres-credentials
+              name: {{ .Values.postgres.credentials.name | default "postgres-creds" }}
               key: postgres_user
         - name: POSTGRES_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: postgres-credentials
+              name: {{ .Values.postgres.credentials.name | default "postgres-creds" }}
               key: postgres_password
         - name: POSTGRES_DB
           valueFrom:
             secretKeyRef:
-              name: postgres-credentials
+              name: {{ .Values.postgres.credentials.name | default "postgres-creds" }}
               key: postgres_database
         volumeMounts:
         - name: {{.Values.postgres.name}}-storage
           mountPath: /var/lib/postgresql/data
         ports:
-        - containerPort: {{.Values.postgres.port}}
+        - name: postgres
+          containerPort: {{.Values.postgres.port}}     
         livenessProbe:
           exec:
             command: ["pg_isready", "-U", "postgres"]

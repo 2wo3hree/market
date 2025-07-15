@@ -18,7 +18,7 @@ spec:
           - name: GOOSE_DBSTRING
             valueFrom:
               secretKeyRef:
-                name: postgres-credentials
+                name: postgres-creds
                 key: goose_db_string
         volumeMounts:
           - name: migrations

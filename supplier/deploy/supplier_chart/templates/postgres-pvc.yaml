@@ -1,19 +1,11 @@
 apiVersion: v1
-
 kind: PersistentVolumeClaim
-
 metadata:
-
   name: {{.Values.postgres.name}}-storage
-
 spec:
-
+  storageClassName: standard
   accessModes:
-
-    - {{.Values.postgres.accessMode}}
-
+    - ReadWriteOnce
   resources:
-
     requests:
-
       storage: {{.Values.postgres.storageSize}}
