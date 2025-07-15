@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{.Values.migrator.name}}-job
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: wait-for-postgres
+          image: busybox:1.28
+          command: [ 'sh', '-c', 'until nc -z postgres-service 5432 -w 2; do echo "Waiting for Postgres..."; sleep 2; done; echo "Postgres is ready!"' ]
+      containers:
+        - name: {{.Values.migrator.name}}-container
+          image: "{{.Values.migrator.image.name}}:{{.Values.migrator.image.tag}}"
+          env:
+            - name: GOOSE_DBSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: goose_db_string
+            - name: GOOSE_DRIVER
+              value: postgres
+          volumeMounts:
+            - name: goose-migrations
+              mountPath: /migrations
+      volumes:
+        - name: goose-migrations
+          configMap:
+            name: {{.Values.migrator.name}}-migrations
+      restartPolicy: Never
+  backoffLimit: 1
