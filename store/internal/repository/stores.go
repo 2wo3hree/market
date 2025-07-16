@@ -21,7 +21,7 @@ type storeRepository struct {
 	logger *zap.Logger
 }
 
-func NewStoreRepository(db *pgxpool.Pool, logger *zap.Logger) *storeRepository {
+func NewStoreRepository(db *pgxpool.Pool, logger *zap.Logger) StoreRepository {
 	return &storeRepository{
 		TxRepository: dbtools.NewTxRepository(db),
 		logger:       logger,
@@ -99,10 +99,12 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 		result = append(result, item)
 	}
 
+	s.logger.Info("search store Db:", zap.Any("item", result))
+
 	return result, nil
 }
 
-// Item - возвращает категорию по идентификатору
+// Item - возвращает информацию о магазине по идентификатору
 func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -127,7 +129,7 @@ func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, er
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
 	}
 
-	if err := s.GetDb(ctxDb).
+	if err = s.GetDb(ctxDb).
 		QueryRow(ctxDb, query, args...).
 		Scan(&item.Id, &item.Name, &item.Address, &item.Phone1,
 			&item.Phone2, &item.Lat, &item.Lng, &item.Status,
@@ -138,11 +140,12 @@ func (s *storeRepository) Item(ctx context.Context, id int64) (*models.Store, er
 		}
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
-	s.logger.Info("Db", zap.Any("item", item))
+	s.logger.Info("item store Db:", zap.Any("item", item))
 
 	return &item, nil
 }
 
+// Create - создаёт запись о магазине
 func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*models.Store, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -162,16 +165,17 @@ func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*mode
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
 	}
 
-	if err := s.GetDb(ctxDb).
+	if err = s.GetDb(ctxDb).
 		QueryRow(ctxDb, query, args...).
 		Scan(&item.Id, &item.CreatedAt); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
-	s.logger.Info("Db", zap.Any("item", item))
+	s.logger.Info("create store Db:", zap.Any("item", item))
 
 	return item, nil
 }
 
+// Update - обновляет информацию о магазине по идентификатору и фильтру
 func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateFilter) (*models.Store, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -215,14 +219,17 @@ func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateF
 
 	var result *models.Store
 
-	if err := s.GetDb(ctxDb).
+	if err = s.GetDb(ctxDb).
 		QueryRow(ctxDb, query, args...).Scan(&result.Id, &result.UpdatedAt, &result.CreatedAt, &result.CreatedBy); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
+	s.logger.Info("update store Db:", zap.Any("item", item))
+
 	return result, nil
 }
 
+// Delete - помечает магазин как удалённый
 func (s *storeRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
@@ -236,7 +243,7 @@ func (s *storeRepository) Delete(ctx context.Context, deletedBy, id int64) (*tim
 		Where(sq.Eq{"deleted_at": nil}).
 		Suffix("RETURNING \"id\",\"deleted_at\"")
 
-		// Преобразуем запрос в sql формат
+	// Преобразуем запрос в sql формат
 	query, args, err := deleteQuery.ToSql()
 	if err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
@@ -244,7 +251,7 @@ func (s *storeRepository) Delete(ctx context.Context, deletedBy, id int64) (*tim
 
 	var deletedAt time.Time
 
-	if err := s.GetDb(ctxDb).QueryRow(ctxDb, query, args...).Scan(&deletedAt); err != nil {
+	if err = s.GetDb(ctxDb).QueryRow(ctxDb, query, args...).Scan(&deletedAt); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 

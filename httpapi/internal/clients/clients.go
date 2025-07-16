@@ -3,25 +3,29 @@ package clients
 import (
 	"httpapi/internal/clients/service/auth"
 	"httpapi/internal/clients/service/catalog"
+	"httpapi/internal/models/store"
 
 	"httpapi/internal/clients/service/orders"
 
-	"httpapi/internal/clients/service/warehouse"
 	"httpapi/internal/clients/service/supplier"
+	"httpapi/internal/clients/service/warehouse"
 )
 
 // ServicesClients - клиенты сервисa
 type ServicesClients struct {
-	catalogCategory catalog.CategoryServices
-	catalogHealth   catalog.HealthServices
-	orderClient     orders.OrderServiceGRPC
 	catalogAttribute catalog.AttributeServices
+	catalogCategory  catalog.CategoryServices
+	catalogHealth    catalog.HealthServices
+	orderClient      orders.OrderServiceGRPC
+
 	warehouse       warehouse.WarehouseServices
 	warehouseHealth warehouse.HealthServices
 	authUser        auth.UserServices
 	authHealth      auth.HealthServices
-	supplier		supplier.SupplierServices
-	supplierHealth	supplier.SupplierHealthServices
+	supplier        supplier.SupplierServices
+	supplierHealth  supplier.SupplierHealthServices
+	store           store.StoreService
+	storeHealth     store.HealthService
 }
 
 // NewServicesClients - создает экземпляр клиентов сервисов
@@ -141,8 +145,6 @@ func (g *ServicesClients) GetSupplierService() supplier.SupplierServices {
 	return g.supplier
 }
 
-// -------------------------------------------
-
 func (g *ServicesClients) SetSupplierHealthService(health supplier.SupplierHealthServices) {
 	if health == nil {
 		return
@@ -152,6 +154,28 @@ func (g *ServicesClients) SetSupplierHealthService(health supplier.SupplierHealt
 func (g *ServicesClients) GetSupplierHealthService() supplier.SupplierHealthServices {
 	if g.supplierHealth != nil {
 		return g.supplierHealth
+	}
+	return nil
+}
+
+// ---------------------------------------------
+
+func (g *ServicesClients) SetStoreService(store store.SupplierServices) {
+	g.store = store
+}
+func (g *ServicesClients) GetStoreService() store.SupplierServices {
+	return g.store
+}
+
+func (g *ServicesClients) SetStoreHealthService(health store.SupplierHealthServices) {
+	if health == nil {
+		return
+	}
+	g.storeHealth = health
+}
+func (g *ServicesClients) GetStoreHealthService() store.SupplierHealthServices {
+	if g.storeHealth != nil {
+		return g.storeHealth
 	}
 	return nil
 }
