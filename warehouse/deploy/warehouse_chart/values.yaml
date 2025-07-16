@@ -1,0 +1,46 @@
+server:
+  name: warehouse-server
+  version: v1
+  app_debug: true
+  log_level: info
+  port: 9502
+  host: warehouse
+  type: rpc
+  nodePort: 30502
+  image:
+    name: warehouse-server
+    tag: latest
+  resources:
+    limits:
+      cpu: 500M
+      memory: 1000Mi
+    requests:
+      cpu: 500M
+      memory: 1000Mi
+  observability:
+    trace_timeout: 5s
+    metrics_timeout: 10s
+postgres:
+    name: postgres
+    port: 5432
+    cluster_ip_port: 15432
+    image:
+      name: postgres
+      tag: latest
+    resources:
+      limits:
+        cpu: 500M
+        memory: 1000Mi
+      requests:
+        cpu: 500M
+        memory: 1000Mi
+    mountPath: /var/lib/postgresql/data
+    storageSize: 1Gi
+    accessMode: ReadWriteOnce
+migrator:
+    name: migrator
+    image:
+      name: ghcr.io/kukymbr/goose-docker
+      tag: 3.22.1
+    migrations_path: ./migrations
+    driver: postgres
