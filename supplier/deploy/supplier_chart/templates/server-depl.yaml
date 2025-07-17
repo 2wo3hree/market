@@ -24,7 +24,6 @@ spec:
               memory: {{.Values.server.resources.requests.memory}}
           env:
             - name: APP_DEBUG
-              value: "true" 
             - name: SERVICE_NAME
               value: {{.Values.server.name}}
             - name: SERVICE_VERSION
