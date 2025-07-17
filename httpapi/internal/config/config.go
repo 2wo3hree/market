@@ -4,8 +4,6 @@ import (
 	"time"
 
 	"github.com/market/tools/pkg/configcore"
-
-	supcon "httpapi/internal/config/supplierConfig"
 )
 
 // Config конфигурация сервиса каталога и аутентификации
@@ -18,7 +16,7 @@ type Config struct {
 	OrderServiceConfig     OrderServiceConfig
 	AuthServiceConfig      AuthServiceConfig
 	WarehouseServiceConfig WarehouseServiceConfig
-	SupplierServiceConfig  supcon.SupplierServiceConfig
+	SupplierServiceConfig  SupplierServiceConfig
 	StoreServiceConfig     StoreServiceConfig
 
 	LogLevel              string `envconfig:"LOG_LEVEL" default:"info"`
@@ -61,6 +59,15 @@ type StoreServiceConfig struct {
 	ServerHost       string        `envconfig:"STORE_SERVER_HOST"`
 	ServerPort       string        `envconfig:"STORE_SERVER_PORT"`
 	ServerType       string        `envconfig:"STORE_SERVER_TYPE" default:"rpc"`
+	HttpReadTimeout  time.Duration `envconfig:"HTTP_READ_TIMEOUT" default:"5s"`
+	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
+	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`
+}
+
+type SupplierServiceConfig struct {
+	ServerHost       string        `envconfig:"SUPPLIER_SERVER_HOST" default:"supplier"`
+	ServerPort       string        `envconfig:"SUPPLIER_SERVER_PORT" default:"9542"`
+	ServerType       string        `envconfig:"SUPPLIER_SERVER_TYPE" default:"rpc"`
 	HttpReadTimeout  time.Duration `envconfig:"HTTP_READ_TIMEOUT" default:"5s"`
 	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
 	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`

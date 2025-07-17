@@ -5,7 +5,6 @@ import (
 	"log"
 	"os"
 	"sync"
-	"time"
 
 	"github.com/go-playground/validator/v10"
 	jsoniter "github.com/json-iterator/go"
@@ -37,7 +36,7 @@ func main() {
 	servicesClients := clients.NewServicesClients()
 	wg := &sync.WaitGroup{}
 
-	wg.Add(1)
+	wg.Add(5)
 	go func() {
 		defer wg.Done()
 
@@ -54,6 +53,10 @@ func main() {
 			attrClient := catalog.NewAttributeClient(rpcClient.Client)
 			servicesClients.SetAttributeService(attrClient)
 		}
+	}()
+
+	go func() {
+		defer wg.Done()
 
 		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
 		if err != nil {
@@ -62,6 +65,10 @@ func main() {
 
 		servicesClients.SetAuthService(authClient)
 		servicesClients.SetAuthHealthService(authHealthClient)
+	}()
+
+	go func() {
+		defer wg.Done()
 
 		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
 		if err != nil {
@@ -71,7 +78,12 @@ func main() {
 		servicesClients.SetWarehouseService(warehouseClient)
 		servicesClients.SetHealthServiceW(healthClientWarehouse)
 
-		logger.Info("Supplier connection config", 
+	}()
+
+	go func() {
+		defer wg.Done()
+
+		logger.Info("Supplier connection config",
 			zap.String("host", cfg.SupplierServiceConfig.ServerHost),
 			zap.String("port", cfg.SupplierServiceConfig.ServerPort),
 			zap.String("type", cfg.SupplierServiceConfig.ServerType))
@@ -84,10 +96,8 @@ func main() {
 
 		servicesClients.SetSupplierService(supplierClient)
 		servicesClients.SetSupplierHealthService(supplierHealthClient)
-
 	}()
-	wg.Wait()
-	wg.Add(1)
+
 	go func() {
 		defer wg.Done()
 
@@ -99,6 +109,7 @@ func main() {
 		servicesClients.SetOrderService(orderClient)
 	}()
 	wg.Wait()
+
 	// инициализация responder
 	decoder := godecoder.NewDecoder(jsoniter.Config{
 		EscapeHTML:             true,
@@ -113,15 +124,14 @@ func main() {
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
-
-	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(), servicesClients.GetHealthServiceW(), 5*time.Second, logger)
+	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(),
+		servicesClients.GetHealthServiceW(), timeoutWrite, logger)
 	orderHandler := handlers.NewOrderHandlers(decoder, servicesClients.GetOrderService(), timeoutWrite, logger)
 
-	// supplier handler
 	supplierHandler := handlersSupplier.NewSupplierHandlers(
-		decoder, 
-		servicesClients.GetSupplierService(), 
-		timeoutWrite, 
+		decoder,
+		servicesClients.GetSupplierService(),
+		timeoutWrite,
 		logger,
 	)
 
@@ -130,16 +140,6 @@ func main() {
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
 	attributeHandler := handlers.NewAttributeHandlers(decoder, servicesClients.GetAttributeService(), timeoutWrite, logger)
-
-	// инициализация http сервера
-	webServer := server.NewHttpServer(cfg, logger)
-
-	// добавляем роуты для экземпляра сервера
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, attributeHandler)
-	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
-
-	server.AddSwaggerRoute(webServer)
-	
 	// Create supplier health handler
 	supplierHealthHandler := handlersSupplier.NewSupplierHealthHandlers(
 		servicesClients.GetSupplierHealthService(),
@@ -147,17 +147,21 @@ func main() {
 		logger,
 	)
 
+	// инициализация http сервера
+	webServer := server.NewHttpServer(cfg, logger)
+
+	// добавляем роуты для экземпляра сервера
+	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, attributeHandler)
+	server.AddOrderApiRoutes(webServer, &responder, orderHandler, logger)
+	server.AddSwaggerRoute(webServer)
 	// supplier api routes
 	server.AddSupplierApiRoutes(
-		webServer, 
-		&responder, 
-		supplierHandler, 
+		webServer,
+		&responder,
+		supplierHandler,
 		supplierHealthHandler,
 		logger,
 	)
-
-	server.AddSwaggerRoute(webServer)
-	server.AddCatalogApiRoutes(webServer, &responder, catalogHandler, healthHandler, attributeHandler)
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 
