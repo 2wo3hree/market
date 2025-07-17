@@ -41,7 +41,7 @@ func SetServer(repo repository.StoreRepository, cfg configcore.ServerConfig, log
 		//встраивание зарегистрированного сервера в структуру приложения
 		serverGRPC := rpctools.NewServerGRPC(srvRPC, logger)
 
-		logger.Info("catalog grpc server started", zap.String("host", cfg.ServerHost),
+		logger.Info("store grpc server started", zap.String("host", cfg.ServerHost),
 			zap.String("port", cfg.ServerPort), zap.String("protocol", cfg.ServerType))
 
 		return serverGRPC, nil
@@ -78,14 +78,14 @@ func Run(cfg configcore.ServerConfig, server Server, logger *zap.Logger) error {
 	g.Go(func() error {
 		err := server.Serve(gCtx, cfg)
 		if err != nil && !errors.Is(err, http.ErrServerClosed) {
-			logger.Error("app: user server error", zap.Error(err))
+			logger.Error("app: store server error", zap.Error(err))
 			return err
 		}
 		return nil
 	})
 
 	if err := g.Wait(); err != nil {
-		logger.Error("wait group: user server error")
+		logger.Error("wait group: store server error")
 		return err
 	}
 

@@ -241,7 +241,7 @@ func (s *storeRepository) Delete(ctx context.Context, deletedBy, id int64) (*tim
 		Set("deleted_by", deletedBy).
 		Where(sq.Eq{"id": id}).
 		Where(sq.Eq{"deleted_at": nil}).
-		Suffix("RETURNING \"id\",\"deleted_at\"")
+		Suffix("RETURNING \"deleted_at\"")
 
 	// Преобразуем запрос в sql формат
 	query, args, err := deleteQuery.ToSql()
