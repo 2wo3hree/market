@@ -13,10 +13,10 @@ type StoreSearchIn struct {
 	Address string        `json:"address"`
 	Status  string        `json:"status"`
 	OrderBy string        `json:"order_by"`
-	Phone1  *int64        `json:"phone1"`
-	Phone2  *int64        `json:"phone2"`
-	Lat     *string       `json:"lat"`
-	Lng     *string       `json:"lng"`
+	Phone1  *int64        `json:"phone1,omitempty"`
+	Phone2  *int64        `json:"phone2,omitempty"`
+	Lat     *string       `json:"lat,omitempty"`
+	Lng     *string       `json:"lng,omitempty"`
 	Limit   int64         `json:"limit"`
 	Offset  int64         `json:"offset"`
 	Timeout time.Duration `json:"timeout"`
@@ -72,13 +72,13 @@ func (r *StoreCreateIn) ToPbModel() *pb.StoreCreateRequest {
 // StoreUpdateIn запрос на редактирование магазина
 type StoreUpdateIn struct {
 	Id        int64         `json:"id"`
-	Name      *string       `json:"name"`
-	Address   *string       `json:"address"`
-	Phone1    *int64        `json:"phone1"`
-	Phone2    *int64        `json:"phone2"`
-	Lat       *string       `json:"lat"`
-	Lng       *string       `json:"lng"`
-	Status    *string       `json:"status"`
+	Name      *string       `json:"name,omitempty"`
+	Address   *string       `json:"address,omitempty"`
+	Phone1    *int64        `json:"phone1,omitempty"`
+	Phone2    *int64        `json:"phone2,omitempty"`
+	Lat       *string       `json:"lat,omitempty"`
+	Lng       *string       `json:"lng,omitempty"`
+	Status    *string       `json:"status,omitempty"`
 	UpdatedBy int64         `json:"updated_by"`
 	Timeout   time.Duration `json:"timeout"`
 }

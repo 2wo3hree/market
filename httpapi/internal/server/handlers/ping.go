@@ -11,8 +11,10 @@ import (
 
 	"httpapi/internal/clients/service/auth"
 	"httpapi/internal/clients/service/catalog"
+	"httpapi/internal/clients/service/stores"
 	"httpapi/internal/clients/service/warehouse"
 	"httpapi/internal/models"
+	"httpapi/internal/models/store"
 	"httpapi/internal/tools"
 )
 
@@ -21,6 +23,7 @@ type HealthHandlers struct {
 	catalog   catalog.HealthServices
 	auth      auth.HealthServices
 	warehouse warehouse.HealthServices
+	store     stores.HealthServices
 	timeout   time.Duration
 	logger    *zap.Logger
 }
@@ -30,6 +33,7 @@ func NewHealthHandlers(
 	healthService catalog.HealthServices,
 	authHealthService auth.HealthServices,
 	healthWarehouse warehouse.HealthServices,
+	storeHealthService stores.HealthServices,
 	timeout time.Duration,
 	logger *zap.Logger,
 ) *HealthHandlers {
@@ -43,6 +47,7 @@ func NewHealthHandlers(
 		catalog:   healthService,
 		auth:      authHealthService,
 		warehouse: healthWarehouse,
+		store:     storeHealthService,
 		timeout:   ts,
 		logger:    logger,
 	}
@@ -123,5 +128,29 @@ func (h *HealthHandlers) PingWarehouseServer(c *fiber.Ctx) (any, error) {
 	}
 
 	//observability.GetCounter(git_api_service, branch, "search").Add(c.Context(), 1)
+	return httptools.NewSuccessResponse(result.Data), nil
+}
+
+// PingStoreServer возвращает bool ответ store сервера о работоспособности
+//
+//	@Summary		возвращает bool ответ store сервера о работоспособности
+//	@Description	запрос ping ответ store сервера о работоспособности
+//	@ID				health-store-ping
+//	@Tags			Health
+//	@Accept			json
+//	@Produce		json
+//	@Success		200					{object}	httptools.SuccessResponse	"Success"
+//	@Router			/v1/store/ping/	[get]
+func (s *HealthHandlers) PingStoreServer(c *fiber.Ctx) (any, error) {
+	info := "ping store service"
+
+	ctx, cancel := context.WithTimeout(c.Context(), s.timeout)
+	defer cancel()
+
+	result, err := s.store.Ping(ctx, &store.PingIn{Data: struct{}{}})
+	if err != nil {
+		s.logger.Error(info, zap.Error(err))
+		return false, err
+	}
 	return httptools.NewSuccessResponse(result.Data), nil
 }

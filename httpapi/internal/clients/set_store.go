@@ -4,10 +4,11 @@ import (
 	"context"
 	"net"
 
+	"httpapi/internal/tools"
+
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
-	"httpapi/internal/tools"
 
 	errors "github.com/market/tools/pkg/helpers"
 
@@ -21,33 +22,6 @@ func SetStoreClient(cfg config.StoreServiceConfig, logger *zap.Logger) (stores.S
 
 		return nil, nil, errors.New("store client port or host is nil")
 	}
-
-	//if cfg.ServerType == "rpc" {
-	//	clientConn, err := rpc.Dial("tcp", rpcStoreClientAddress(cfg))
-	//	if err != nil {
-	//		logger.Error("failed to create client to store service connect", zap.Error(err), zap.String("type", cfg.ServerType))
-	//		return nil, nil, err
-	//	}
-	//
-	//	logger.Info("store client started", zap.String("host", cfg.ServerHost),
-	//		zap.String("port", cfg.ServerPort), zap.String("protocol", cfg.ServerType))
-	//
-	//	return stores.NewStoreClient(clientConn, logger), stores.NewStoreHealthClient(clientConn, logger), nil
-	//}
-	//
-	//if cfg.ServerType == "json-rpc" {
-	//	clientConn, err := jsonrpc.Dial("tcp", rpcStoreClientAddress(cfg))
-	//	if err != nil {
-	//		logger.Error("failed to create client to store service connect", zap.Error(err), zap.String("type", cfg.ServerType))
-	//		return nil, nil, err
-	//	}
-	//
-	//	logger.Info("store client started", zap.String("host", cfg.ServerHost),
-	//		zap.String("port", cfg.ServerPort), zap.String("protocol", cfg.ServerType))
-	//
-	//	return stores.NewStoreClient(clientConn, logger), stores.NewStoreHealthClient(clientConn, logger), nil
-	//}
-
 	ctx, cancel := context.WithTimeout(context.Background(), tools.DefaultHandlersTimeout)
 	defer cancel()
 

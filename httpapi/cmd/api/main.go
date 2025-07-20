@@ -36,7 +36,7 @@ func main() {
 	servicesClients := clients.NewServicesClients()
 	wg := &sync.WaitGroup{}
 
-	wg.Add(5)
+	wg.Add(6)
 	go func() {
 		defer wg.Done()
 
@@ -108,6 +108,19 @@ func main() {
 		}
 		servicesClients.SetOrderService(orderClient)
 	}()
+
+	go func() {
+		defer wg.Done()
+
+		// set rpc/grpc client for store
+		storeClient, storeHealthClient, err := clients.SetStoreClient(cfg.StoreServiceConfig, logger)
+		if err != nil {
+			log.Panic("Can't start rpc/grpc clients for connect store server", err)
+		}
+
+		servicesClients.SetStoreService(storeClient)
+		servicesClients.SetStoreHealthService(storeHealthClient)
+	}()
 	wg.Wait()
 
 	// инициализация responder
@@ -126,7 +139,7 @@ func main() {
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
 	attributeHandler := handlers.NewAttributeHandlers(decoder, servicesClients.GetAttributeService(), timeoutWrite, logger)
 	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(),
-		servicesClients.GetHealthServiceW(), timeoutWrite, logger)
+		servicesClients.GetHealthServiceW(), servicesClients.GetStoreHealthService(), timeoutWrite, logger)
 	orderHandler := handlers.NewOrderHandlers(decoder, servicesClients.GetOrderService(), timeoutWrite, logger)
 
 	supplierHandler := handlersSupplier.NewSupplierHandlers(
@@ -139,6 +152,9 @@ func main() {
 	authHandler := handlers.NewAuthHandlers(decoder, servicesClients.GetAuthService(), timeoutWrite, logger, validator)
 	// инициализация warehouse handlers
 	warehouseHandler := handlers.NewWarehouseHandlers(decoder, servicesClients.GetWarehouseService(), timeoutWrite, logger)
+	// инициализация store handlers
+	storeHandler := handlers.NewStoreHandlers(decoder, servicesClients.GetStoreService(), timeoutWrite, logger)
+
 	// Create supplier health handler
 	supplierHealthHandler := handlersSupplier.NewSupplierHealthHandlers(
 		servicesClients.GetSupplierHealthService(),
@@ -163,6 +179,7 @@ func main() {
 	)
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
+	server.AddStoreApiRoutes(webServer, &responder, storeHandler, healthHandler)
 
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)

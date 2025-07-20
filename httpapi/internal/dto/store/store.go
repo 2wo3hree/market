@@ -17,9 +17,9 @@ type Store struct {
 	Lng       *string    `json:"lng"`
 	Status    string     `json:"status"`
 	CreatedAt time.Time  `json:"created_at"`
-	CreatedBy int        `json:"created_by"`
+	CreatedBy int64      `json:"created_by"`
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
-	UpdatedBy int        `json:"updated_by,omitempty"`
+	UpdatedBy int64      `json:"updated_by,omitempty"`
 }
 
 // NewStore конструктор сущности

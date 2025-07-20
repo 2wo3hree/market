@@ -3,10 +3,9 @@ package clients
 import (
 	"httpapi/internal/clients/service/auth"
 	"httpapi/internal/clients/service/catalog"
-	"httpapi/internal/models/store"
 
 	"httpapi/internal/clients/service/orders"
-
+	"httpapi/internal/clients/service/stores"
 	"httpapi/internal/clients/service/supplier"
 	"httpapi/internal/clients/service/warehouse"
 )
@@ -24,8 +23,8 @@ type ServicesClients struct {
 	authHealth      auth.HealthServices
 	supplier        supplier.SupplierServices
 	supplierHealth  supplier.SupplierHealthServices
-	store           store.StoreService
-	storeHealth     store.HealthService
+	store           stores.StoreServices
+	storeHealth     stores.HealthServices
 }
 
 // NewServicesClients - создает экземпляр клиентов сервисов
@@ -160,20 +159,20 @@ func (g *ServicesClients) GetSupplierHealthService() supplier.SupplierHealthServ
 
 // ---------------------------------------------
 
-func (g *ServicesClients) SetStoreService(store store.SupplierServices) {
+func (g *ServicesClients) SetStoreService(store stores.StoreServices) {
 	g.store = store
 }
-func (g *ServicesClients) GetStoreService() store.SupplierServices {
+func (g *ServicesClients) GetStoreService() stores.StoreServices {
 	return g.store
 }
 
-func (g *ServicesClients) SetStoreHealthService(health store.SupplierHealthServices) {
+func (g *ServicesClients) SetStoreHealthService(health stores.HealthServices) {
 	if health == nil {
 		return
 	}
 	g.storeHealth = health
 }
-func (g *ServicesClients) GetStoreHealthService() store.SupplierHealthServices {
+func (g *ServicesClients) GetStoreHealthService() stores.HealthServices {
 	if g.storeHealth != nil {
 		return g.storeHealth
 	}
