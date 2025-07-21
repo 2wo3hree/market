@@ -1,3 +1,6 @@
 orders/data/
 orders/data/postgres/
 catalog/data/
+store/data/
+auth/data/
+warehouse/data/

@@ -14,6 +14,7 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/sync/errgroup"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/reflection"
 
 	"store/internal/repository"
 	"store/internal/server/services"
@@ -33,7 +34,7 @@ func SetServer(repo repository.StoreRepository, cfg configcore.ServerConfig, log
 		//сервисы для gRPC-сервера
 		storeSrv := services.NewStoreServiceGrpc(repo, logger)
 		healthSrv := services.NewHealthServiceGrpc(logger)
-
+		reflection.Register(srvRPC)
 		//регистрация каждого сервиса в сервере в прото-файле
 		pb.RegisterStoreGrpcServer(srvRPC, storeSrv)
 		pb.RegisterStoreHealthGrpcServer(srvRPC, healthSrv)
