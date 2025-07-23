@@ -28,7 +28,7 @@ func (r *StoreSearchIn) ToPbModel() *pb.StoreSearchRequest {
 		Address: r.Address,
 		Status:  r.Status,
 		OrderBy: r.OrderBy,
-		Phone1:  wrapperspb.Int64(*r.Phone1),
+		Phone1:  &wrapperspb.Int64Value{Value: *r.Phone1},
 		Phone2:  wrapperspb.Int64(*r.Phone2),
 		Lat:     wrapperspb.String(*r.Lat),
 		Lng:     wrapperspb.String(*r.Lng),

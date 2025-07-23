@@ -2,7 +2,9 @@ package repository
 
 import (
 	"context"
+	"database/sql"
 	"errors"
+	"fmt"
 	"time"
 
 	"github.com/jackc/pgx"
@@ -150,6 +152,10 @@ func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*mode
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
+	if item.Status == "" {
+		return nil, errorm.Wrap(errorm.StatusInvalidArgumentError, fmt.Errorf("invalid status: %s", item.Status))
+	}
+
 	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
 
 	insertQuery := sqPsql.Insert("stores").
@@ -206,10 +212,10 @@ func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateF
 
 	sqPsql = sqPsql.
 		Set("updated_at", time.Now()).
-		Set("updated_by", item.UpdatedBy).
+		Set("updated_by", item.UpdatedBy.Int64).
 		Where(sq.Eq{"id": item.Id}).
 		Where(sq.Eq{"deleted_at": nil}).
-		Suffix("RETURNING \"id\",\"updated_at\",\"created_at\",\"created_by\"")
+		Suffix("RETURNING updated_at")
 
 	// Преобразуем запрос в sql формат
 	query, args, err := sqPsql.ToSql()
@@ -217,15 +223,16 @@ func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateF
 		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
 	}
 
-	var result *models.Store
+	var updatedAt time.Time
 
 	if err = s.GetDb(ctxDb).
-		QueryRow(ctxDb, query, args...).Scan(&result.Id, &result.UpdatedAt, &result.CreatedAt, &result.CreatedBy); err != nil {
+		QueryRow(ctxDb, query, args...).Scan(&updatedAt); err != nil {
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
 	s.logger.Info("update store Db:", zap.Any("item", item))
 
+	result := &models.Store{UpdatedAt: sql.NullTime{Time: updatedAt, Valid: true}}
 	return result, nil
 }
 
@@ -241,7 +248,7 @@ func (s *storeRepository) Delete(ctx context.Context, deletedBy, id int64) (*tim
 		Set("deleted_by", deletedBy).
 		Where(sq.Eq{"id": id}).
 		Where(sq.Eq{"deleted_at": nil}).
-		Suffix("RETURNING \"deleted_at\"")
+		Suffix("RETURNING deleted_at")
 
 	// Преобразуем запрос в sql формат
 	query, args, err := deleteQuery.ToSql()

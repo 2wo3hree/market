@@ -14,10 +14,18 @@ service StoreGrpc {
  rpc DeleteGrpc(StoreDeleteRequest) returns (StoreDeleteResponse) {}
 }
 
+enum StoreStatus {
+    UNKNOWN = 0;        // дефолтное значение
+    WORKING = 1;        // работает
+    CLOSED = 2;         // закрыт
+    NOT_ACCEPTING = 3;  // не_принимает
+    QUARANTINE = 4;     // карантин
+}
+
 message StoreSearchRequest {
     string name = 1;
     string address = 2;
-    string status = 3;
+    StoreStatus status = 3;
     string orderBy = 4;
     google.protobuf.Int64Value phone1 = 5;
     google.protobuf.Int64Value phone2 = 6;
@@ -39,7 +47,7 @@ message StoreResponse {
     google.protobuf.Int64Value phone2 = 5;
     google.protobuf.StringValue lat = 6;
     google.protobuf.StringValue lng = 7;
-    string status = 8;
+    StoreStatus status = 8;
     string createdAt = 9;
     int64 createdBy = 10;
     string updatedAt = 11;
@@ -57,7 +65,7 @@ message StoreCreateRequest {
     google.protobuf.Int64Value phone2 = 4;
     google.protobuf.StringValue  lat = 5;
     google.protobuf.StringValue  lng = 6;
-    string status = 7;
+    StoreStatus status = 7;
     int64 createdBy = 8;
 }
 
@@ -69,7 +77,7 @@ message StoreUpdateRequest {
     google.protobuf.Int64Value phone2 = 5;
     google.protobuf.StringValue  lat = 6;
     google.protobuf.StringValue  lng = 7;
-    google.protobuf.StringValue  status = 8;
+    google.protobuf.Int32Value status = 8;
     int64 updatedBy = 9;
 }
 

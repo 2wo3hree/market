@@ -1,6 +1,7 @@
 package services
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/gofiber/fiber/v2/log"
@@ -20,7 +21,7 @@ func toStoreSearchRequest(request *pb.StoreSearchRequest) *models.StoresFilter {
 		},
 		Name:    request.GetName(),
 		Address: request.GetAddress(),
-		Status:  request.GetStatus(),
+		Status:  mapEnumToStatus(request.GetStatus()),
 		OrderBy: request.GetOrderBy(),
 	}
 
@@ -44,7 +45,7 @@ func toStoreCreateIn(request *pb.StoreCreateRequest) *models.Store {
 	filter := &models.Store{
 		Name:      request.GetName(),
 		Address:   request.GetAddress(),
-		Status:    request.GetStatus(),
+		Status:    mapEnumToStatus(request.Status),
 		CreatedBy: request.GetCreatedBy(),
 	}
 
@@ -88,7 +89,7 @@ func toCategoryUpdateIn(request *pb.StoreUpdateRequest) *models.StoresUpdateFilt
 		filter.Lng = &request.Lng.Value
 	}
 	if request.Status != nil {
-		filter.Status = &request.GetStatus().Value
+		filter.Status = mapOptionalStatusToEnum(request.GetStatus())
 	}
 
 	return filter
@@ -109,7 +110,7 @@ func convertToSearchResponse(result *[]*models.Store) *pb.StoreSearchResponse {
 			Id:        val.Id,
 			Name:      val.Name,
 			Address:   val.Address,
-			Status:    val.Status,
+			Status:    mapStatusToEnum(val.Status),
 			CreatedAt: val.CreatedAt.String(),
 			CreatedBy: val.CreatedBy,
 		}
@@ -147,7 +148,7 @@ func convertToCategoryResponse(result *models.Store) *pb.StoreResponse {
 		Id:        result.Id,
 		Name:      result.Name,
 		Address:   result.Address,
-		Status:    result.Status,
+		Status:    mapStatusToEnum(result.Status),
 		CreatedAt: result.CreatedAt.String(),
 		CreatedBy: result.CreatedBy,
 		UpdatedAt: result.UpdatedAt.Time.String(),
@@ -177,4 +178,58 @@ func convertToStoreDeleteResponse(result *time.Time) *pb.StoreDeleteResponse {
 	return &pb.StoreDeleteResponse{
 		Time: result.String(),
 	}
+}
+
+func mapStatusToEnum(s string) pb.StoreStatus {
+	switch s {
+	case "работает":
+		return pb.StoreStatus_WORKING
+	case "закрыт":
+		return pb.StoreStatus_CLOSED
+	case "не_принимает":
+		return pb.StoreStatus_NOT_ACCEPTING
+	case "карантин":
+		return pb.StoreStatus_QUARANTINE
+	default:
+		return pb.StoreStatus_UNKNOWN
+	}
+}
+
+func mapEnumToStatus(s pb.StoreStatus) string {
+	fmt.Println("status", s)
+
+	switch s {
+	case pb.StoreStatus_WORKING:
+		return "работает"
+	case pb.StoreStatus_CLOSED:
+		return "закрыт"
+	case pb.StoreStatus_NOT_ACCEPTING:
+		return "не_принимает"
+	case pb.StoreStatus_QUARANTINE:
+		return "карантин"
+	default:
+		return "работает"
+	}
+}
+
+func mapOptionalStatusToEnum(s *wrapperspb.Int32Value) *string {
+	if s == nil {
+		return nil
+	}
+
+	var result string
+	switch pb.StoreStatus(s.Value) {
+	case pb.StoreStatus_WORKING:
+		result = "работает"
+	case pb.StoreStatus_CLOSED:
+		result = "закрыт"
+	case pb.StoreStatus_NOT_ACCEPTING:
+		result = "не_принимает"
+	case pb.StoreStatus_QUARANTINE:
+		result = "карантин"
+	default:
+		return nil
+	}
+
+	return &result
 }

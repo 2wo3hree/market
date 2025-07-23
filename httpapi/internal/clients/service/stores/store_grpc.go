@@ -101,7 +101,7 @@ func (s *storeClientGrpc) Create(ctx context.Context, in *models.StoreCreateIn) 
 		ch <- response
 	}()
 
-	info := "client grpc catalog service category create item"
+	info := "client grpc store service create item"
 	item, err := httptools.SelectChannels[pb.StoreResponse](ctx, ch, chErr, info, in, s.logger)
 
 	return models.ConvertToStoreOut(item), err
