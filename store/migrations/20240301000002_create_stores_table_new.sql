@@ -1,9 +1,6 @@
 -- +goose Up
 -- SQL in this section is executed when the migration is applied
 
--- Создаем тип ENUM для статуса
-CREATE TYPE store_status AS ENUM ('работает', 'закрыт', 'не_принимает', 'карантин');
-
 -- +goose StatementBegin
 CREATE TABLE IF NOT EXISTS stores(
     id bigserial PRIMARY KEY,
@@ -13,7 +10,7 @@ CREATE TABLE IF NOT EXISTS stores(
     phone2 BIGINT NOT NULL,
     lat CHARACTER VARYING(50) NOT NULL,
     lng CHARACTER VARYING(50) NOT NULL,
-    status store_status NOT NULL DEFAULT 'работает',
+    status CHARACTER VARYING(50) NOT NULL DEFAULT 'работает',
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     created_by INTEGER NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE,
@@ -26,5 +23,4 @@ CREATE TABLE IF NOT EXISTS stores(
 -- +goose Down
 -- +goose StatementBegin
 DROP TABLE IF EXISTS stores;
-DROP TYPE IF EXISTS store_status;
 -- +goose StatementEnd

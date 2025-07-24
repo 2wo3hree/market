@@ -17,10 +17,10 @@ type StoreOut struct {
 	Id        int64      `json:"id"`
 	Name      string     `json:"name"`
 	Address   string     `json:"address"`
-	Phone1    *int64     `json:"phone1,omitempty"`
-	Phone2    *int64     `json:"phone2,omitempty"`
-	Lat       *string    `json:"lat,omitempty"`
-	Lng       *string    `json:"lng,omitempty"`
+	Phone1    int64      `json:"phone1"`
+	Phone2    int64      `json:"phone2"`
+	Lat       string     `json:"lat"`
+	Lng       string     `json:"lng"`
 	Status    string     `json:"status"`
 	CreatedAt time.Time  `json:"created_at"`
 	CreatedBy int64      `json:"created_by"`
@@ -50,10 +50,10 @@ func ConvertToStoreSearchOut(res *pb.StoreSearchResponse) *StoreSearchOut {
 			Id:        data.GetId(),
 			Name:      data.GetName(),
 			Address:   data.GetAddress(),
-			Phone1:    &data.GetPhone1().Value,
-			Phone2:    &data.GetPhone2().Value,
-			Lat:       &data.GetLat().Value,
-			Lng:       &data.GetLng().Value,
+			Phone1:    data.GetPhone1(),
+			Phone2:    data.GetPhone2(),
+			Lat:       data.GetLat(),
+			Lng:       data.GetLng(),
 			Status:    data.GetStatus(),
 			CreatedAt: ts,
 			CreatedBy: data.GetCreatedBy(),
@@ -91,10 +91,10 @@ func ConvertToStoreOut(data *pb.StoreResponse) *StoreOut {
 		Id:        data.GetId(),
 		Name:      data.GetName(),
 		Address:   data.GetAddress(),
-		Phone1:    &data.GetPhone1().Value,
-		Phone2:    &data.GetPhone2().Value,
-		Lat:       &data.GetLat().Value,
-		Lng:       &data.GetLng().Value,
+		Phone1:    data.GetPhone1(),
+		Phone2:    data.GetPhone2(),
+		Lat:       data.GetLat(),
+		Lng:       data.GetLng(),
 		Status:    data.GetStatus(),
 		CreatedAt: ts,
 		CreatedBy: data.GetCreatedBy(),

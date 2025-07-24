@@ -135,7 +135,7 @@ func (s *StoreHandlers) Create(c *fiber.Ctx) (any, error) {
 		return httptools.NewItemResponse(nil, code), errFinal
 	}
 
-	if req.Name == nil {
+	if req.Name == "" {
 		code, errFinal := errors.Require(info, errors.New(errors.StatusInvalidArgumentError), req, s.logger)
 		return httptools.NewItemResponse(nil, code), errFinal
 	}

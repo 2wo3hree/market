@@ -52,18 +52,18 @@ func (s *storeRepository) Search(ctx context.Context, filter *models.StoresFilte
 	}
 
 	// устанавливаем не обязательные параметры для фильтрации запроса
-	if filter.Phone1 != nil {
+	if filter.Phone1 != 0 {
 		sqEq["phone1"] = filter.Phone1
 	}
-	if filter.Phone2 != nil {
+	if filter.Phone2 != 0 {
 		sqEq["phone2"] = filter.Phone2
 	}
 
-	if filter.Lat != nil && *filter.Lat != "" {
-		sqLike["lat"] = "%" + *filter.Lat + "%"
+	if filter.Lat != "" {
+		sqLike["lat"] = "%" + filter.Lat + "%"
 	}
-	if filter.Lng != nil && *filter.Lng != "" {
-		sqLike["lng"] = "%" + *filter.Lng + "%"
+	if filter.Lng != "" {
+		sqLike["lng"] = "%" + filter.Lng + "%"
 	}
 
 	// строим запрос
@@ -152,67 +152,99 @@ func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*mode
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
-	if item.Status == "" {
-		return nil, errorm.Wrap(errorm.StatusInvalidArgumentError, fmt.Errorf("invalid status: %s", item.Status))
-	}
+	// sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
 
-	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+	// insertQuery := sqPsql.Insert("stores").
+	// 	Columns("name", "address", "phone1",
+	// 		"phone2", "lat", "lng", "status", "created_by").
+	// 	Values(item.Name, item.Address, item.Phone1,
+	// 		item.Phone2, item.Lat, item.Lng, item.Status, item.CreatedBy).
+	// 	Suffix("RETURNING \"id\",\"created_at\"")
 
-	insertQuery := sqPsql.Insert("stores").
-		Columns("name", "address", "phone1",
-			"phone2", "lat", "lng", "status", "created_by").
-		Values(item.Name, item.Address, item.Phone1,
-			item.Phone2, item.Lat, item.Lng, item.Status, item.CreatedBy).
-		Suffix("RETURNING \"id\",\"created_at\"")
+	// // Преобразуем запрос в sql формат
+	// query, args, err := insertQuery.ToSql()
+	// if err != nil {
+	// 	return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	// }
 
-	// Преобразуем запрос в sql формат
-	query, args, err := insertQuery.ToSql()
+	// if err = s.GetDb(ctxDb).
+	// 	QueryRow(ctxDb, query, args...).
+	// 	Scan(&item.Id, &item.CreatedAt); err != nil {
+	// 	return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	// }
+	// s.logger.Info("create store Db:", zap.Any("item", item))
+
+	// return item, nil
+
+	// Insert supplier
+
+	var result *models.Store
+
+	insertQuery := `
+            INSERT INTO stores(
+                name, address, phone1, phone2, lat, lng,
+                status, created_by
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            RETURNING id, created_at
+        `
+
+	err := s.GetDb(ctxDb).QueryRow(
+		ctxDb,
+		insertQuery,
+		item.Name,
+		item.Address,
+		item.Phone1,
+		item.Phone2,
+		item.Lat,
+		item.Lng,
+		item.Status,
+		item.CreatedBy,
+	).Scan(
+		&item.Id,
+		&item.CreatedAt,
+	)
+
 	if err != nil {
-		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+		return nil, fmt.Errorf("insert supplier: %w", err)
 	}
 
-	if err = s.GetDb(ctxDb).
-		QueryRow(ctxDb, query, args...).
-		Scan(&item.Id, &item.CreatedAt); err != nil {
-		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
-	}
-	s.logger.Info("create store Db:", zap.Any("item", item))
+	result = item
 
-	return item, nil
+	return result, err
 }
 
 // Update - обновляет информацию о магазине по идентификатору и фильтру
-func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateFilter) (*models.Store, error) {
+func (s *storeRepository) Update(ctx context.Context, item *models.Store) (*models.Store, error) {
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
 	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar).Update("stores")
 
-	if item.Name != nil {
+	if item.Name != "" {
 		sqPsql = sqPsql.Set("name", item.Name)
 	}
-	if item.Address != nil {
+	if item.Address != "" {
 		sqPsql = sqPsql.Set("address", item.Address)
 	}
-	if item.Phone1 != nil {
+	if item.Phone1 != 0 {
 		sqPsql = sqPsql.Set("phone1", item.Phone1)
 	}
-	if item.Phone2 != nil {
+	if item.Phone2 != 0 {
 		sqPsql = sqPsql.Set("phone2", item.Phone2)
 	}
-	if item.Lat != nil {
+	if item.Lat != "" {
 		sqPsql = sqPsql.Set("lat", item.Lat)
 	}
-	if item.Lng != nil {
+	if item.Lng != "" {
 		sqPsql = sqPsql.Set("lng", item.Lng)
 	}
-	if item.Status != nil {
+	if item.Status != "" {
 		sqPsql = sqPsql.Set("status", item.Status)
 	}
 
 	sqPsql = sqPsql.
 		Set("updated_at", time.Now()).
-		Set("updated_by", item.UpdatedBy.Int64).
+		Set("updated_by", item.UpdatedBy).
 		Where(sq.Eq{"id": item.Id}).
 		Where(sq.Eq{"deleted_at": nil}).
 		Suffix("RETURNING updated_at")
@@ -227,6 +259,9 @@ func (s *storeRepository) Update(ctx context.Context, item *models.StoresUpdateF
 
 	if err = s.GetDb(ctxDb).
 		QueryRow(ctxDb, query, args...).Scan(&updatedAt); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
+		}
 		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 

@@ -1,7 +1,7 @@
 FROM ubuntu:22.04
 
 # Копируем бинарник
-COPY store-api /main
+COPY api /main
 
 # Копируем .env файл
 COPY .env /.env

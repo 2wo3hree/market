@@ -9,7 +9,6 @@ package store
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	wrapperspb "google.golang.org/protobuf/types/known/wrapperspb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -22,73 +21,18 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type StoreStatus int32
-
-const (
-	StoreStatus_UNKNOWN       StoreStatus = 0 // дефолтное значение
-	StoreStatus_WORKING       StoreStatus = 1 // работает
-	StoreStatus_CLOSED        StoreStatus = 2 // закрыт
-	StoreStatus_NOT_ACCEPTING StoreStatus = 3 // не_принимает
-	StoreStatus_QUARANTINE    StoreStatus = 4 // карантин
-)
-
-// Enum value maps for StoreStatus.
-var (
-	StoreStatus_name = map[int32]string{
-		0: "UNKNOWN",
-		1: "WORKING",
-		2: "CLOSED",
-		3: "NOT_ACCEPTING",
-		4: "QUARANTINE",
-	}
-	StoreStatus_value = map[string]int32{
-		"UNKNOWN":       0,
-		"WORKING":       1,
-		"CLOSED":        2,
-		"NOT_ACCEPTING": 3,
-		"QUARANTINE":    4,
-	}
-)
-
-func (x StoreStatus) Enum() *StoreStatus {
-	p := new(StoreStatus)
-	*p = x
-	return p
-}
-
-func (x StoreStatus) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (StoreStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_store_store_proto_enumTypes[0].Descriptor()
-}
-
-func (StoreStatus) Type() protoreflect.EnumType {
-	return &file_store_store_proto_enumTypes[0]
-}
-
-func (x StoreStatus) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use StoreStatus.Descriptor instead.
-func (StoreStatus) EnumDescriptor() ([]byte, []int) {
-	return file_store_store_proto_rawDescGZIP(), []int{0}
-}
-
 type StoreSearchRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Name          string                  `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Address       string                  `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
-	Status        StoreStatus             `protobuf:"varint,3,opt,name=status,proto3,enum=store.StoreStatus" json:"status,omitempty"`
-	OrderBy       string                  `protobuf:"bytes,4,opt,name=orderBy,proto3" json:"orderBy,omitempty"`
-	Phone1        *wrapperspb.Int64Value  `protobuf:"bytes,5,opt,name=phone1,proto3" json:"phone1,omitempty"`
-	Phone2        *wrapperspb.Int64Value  `protobuf:"bytes,6,opt,name=phone2,proto3" json:"phone2,omitempty"`
-	Lat           *wrapperspb.StringValue `protobuf:"bytes,7,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           *wrapperspb.StringValue `protobuf:"bytes,8,opt,name=lng,proto3" json:"lng,omitempty"`
-	Limit         int64                   `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
-	Offset        int64                   `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	OrderBy       string                 `protobuf:"bytes,4,opt,name=orderBy,proto3" json:"orderBy,omitempty"`
+	Phone1        int64                  `protobuf:"varint,5,opt,name=phone1,proto3" json:"phone1,omitempty"`
+	Phone2        int64                  `protobuf:"varint,6,opt,name=phone2,proto3" json:"phone2,omitempty"`
+	Lat           string                 `protobuf:"bytes,7,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           string                 `protobuf:"bytes,8,opt,name=lng,proto3" json:"lng,omitempty"`
+	Limit         int64                  `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
+	Offset        int64                  `protobuf:"varint,10,opt,name=offset,proto3" json:"offset,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -137,11 +81,11 @@ func (x *StoreSearchRequest) GetAddress() string {
 	return ""
 }
 
-func (x *StoreSearchRequest) GetStatus() StoreStatus {
+func (x *StoreSearchRequest) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return StoreStatus_UNKNOWN
+	return ""
 }
 
 func (x *StoreSearchRequest) GetOrderBy() string {
@@ -151,32 +95,32 @@ func (x *StoreSearchRequest) GetOrderBy() string {
 	return ""
 }
 
-func (x *StoreSearchRequest) GetPhone1() *wrapperspb.Int64Value {
+func (x *StoreSearchRequest) GetPhone1() int64 {
 	if x != nil {
 		return x.Phone1
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreSearchRequest) GetPhone2() *wrapperspb.Int64Value {
+func (x *StoreSearchRequest) GetPhone2() int64 {
 	if x != nil {
 		return x.Phone2
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreSearchRequest) GetLat() *wrapperspb.StringValue {
+func (x *StoreSearchRequest) GetLat() string {
 	if x != nil {
 		return x.Lat
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreSearchRequest) GetLng() *wrapperspb.StringValue {
+func (x *StoreSearchRequest) GetLng() string {
 	if x != nil {
 		return x.Lng
 	}
-	return nil
+	return ""
 }
 
 func (x *StoreSearchRequest) GetLimit() int64 {
@@ -238,19 +182,19 @@ func (x *StoreSearchResponse) GetData() []*StoreResponse {
 }
 
 type StoreResponse struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Id            int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                  `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Address       string                  `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
-	Phone1        *wrapperspb.Int64Value  `protobuf:"bytes,4,opt,name=phone1,proto3" json:"phone1,omitempty"`
-	Phone2        *wrapperspb.Int64Value  `protobuf:"bytes,5,opt,name=phone2,proto3" json:"phone2,omitempty"`
-	Lat           *wrapperspb.StringValue `protobuf:"bytes,6,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           *wrapperspb.StringValue `protobuf:"bytes,7,opt,name=lng,proto3" json:"lng,omitempty"`
-	Status        StoreStatus             `protobuf:"varint,8,opt,name=status,proto3,enum=store.StoreStatus" json:"status,omitempty"`
-	CreatedAt     string                  `protobuf:"bytes,9,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
-	CreatedBy     int64                   `protobuf:"varint,10,opt,name=createdBy,proto3" json:"createdBy,omitempty"`
-	UpdatedAt     string                  `protobuf:"bytes,11,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
-	UpdatedBy     int64                   `protobuf:"varint,12,opt,name=updatedBy,proto3" json:"updatedBy,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
+	Phone1        int64                  `protobuf:"varint,4,opt,name=phone1,proto3" json:"phone1,omitempty"`
+	Phone2        int64                  `protobuf:"varint,5,opt,name=phone2,proto3" json:"phone2,omitempty"`
+	Lat           string                 `protobuf:"bytes,6,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           string                 `protobuf:"bytes,7,opt,name=lng,proto3" json:"lng,omitempty"`
+	Status        string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
+	CreatedAt     string                 `protobuf:"bytes,9,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	CreatedBy     int64                  `protobuf:"varint,10,opt,name=createdBy,proto3" json:"createdBy,omitempty"`
+	UpdatedAt     string                 `protobuf:"bytes,11,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	UpdatedBy     int64                  `protobuf:"varint,12,opt,name=updatedBy,proto3" json:"updatedBy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -306,39 +250,39 @@ func (x *StoreResponse) GetAddress() string {
 	return ""
 }
 
-func (x *StoreResponse) GetPhone1() *wrapperspb.Int64Value {
+func (x *StoreResponse) GetPhone1() int64 {
 	if x != nil {
 		return x.Phone1
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreResponse) GetPhone2() *wrapperspb.Int64Value {
+func (x *StoreResponse) GetPhone2() int64 {
 	if x != nil {
 		return x.Phone2
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreResponse) GetLat() *wrapperspb.StringValue {
+func (x *StoreResponse) GetLat() string {
 	if x != nil {
 		return x.Lat
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreResponse) GetLng() *wrapperspb.StringValue {
+func (x *StoreResponse) GetLng() string {
 	if x != nil {
 		return x.Lng
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreResponse) GetStatus() StoreStatus {
+func (x *StoreResponse) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return StoreStatus_UNKNOWN
+	return ""
 }
 
 func (x *StoreResponse) GetCreatedAt() string {
@@ -414,15 +358,15 @@ func (x *StoreItemRequest) GetId() int64 {
 }
 
 type StoreCreateRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Name          string                  `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Address       string                  `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
-	Phone1        *wrapperspb.Int64Value  `protobuf:"bytes,3,opt,name=phone1,proto3" json:"phone1,omitempty"`
-	Phone2        *wrapperspb.Int64Value  `protobuf:"bytes,4,opt,name=phone2,proto3" json:"phone2,omitempty"`
-	Lat           *wrapperspb.StringValue `protobuf:"bytes,5,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           *wrapperspb.StringValue `protobuf:"bytes,6,opt,name=lng,proto3" json:"lng,omitempty"`
-	Status        StoreStatus             `protobuf:"varint,7,opt,name=status,proto3,enum=store.StoreStatus" json:"status,omitempty"`
-	CreatedBy     int64                   `protobuf:"varint,8,opt,name=createdBy,proto3" json:"createdBy,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,2,opt,name=address,proto3" json:"address,omitempty"`
+	Phone1        int64                  `protobuf:"varint,3,opt,name=phone1,proto3" json:"phone1,omitempty"`
+	Phone2        int64                  `protobuf:"varint,4,opt,name=phone2,proto3" json:"phone2,omitempty"`
+	Lat           string                 `protobuf:"bytes,5,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           string                 `protobuf:"bytes,6,opt,name=lng,proto3" json:"lng,omitempty"`
+	Status        string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
+	CreatedBy     int64                  `protobuf:"varint,8,opt,name=createdBy,proto3" json:"createdBy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -471,39 +415,39 @@ func (x *StoreCreateRequest) GetAddress() string {
 	return ""
 }
 
-func (x *StoreCreateRequest) GetPhone1() *wrapperspb.Int64Value {
+func (x *StoreCreateRequest) GetPhone1() int64 {
 	if x != nil {
 		return x.Phone1
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreCreateRequest) GetPhone2() *wrapperspb.Int64Value {
+func (x *StoreCreateRequest) GetPhone2() int64 {
 	if x != nil {
 		return x.Phone2
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreCreateRequest) GetLat() *wrapperspb.StringValue {
+func (x *StoreCreateRequest) GetLat() string {
 	if x != nil {
 		return x.Lat
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreCreateRequest) GetLng() *wrapperspb.StringValue {
+func (x *StoreCreateRequest) GetLng() string {
 	if x != nil {
 		return x.Lng
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreCreateRequest) GetStatus() StoreStatus {
+func (x *StoreCreateRequest) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return StoreStatus_UNKNOWN
+	return ""
 }
 
 func (x *StoreCreateRequest) GetCreatedBy() int64 {
@@ -514,16 +458,16 @@ func (x *StoreCreateRequest) GetCreatedBy() int64 {
 }
 
 type StoreUpdateRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Id            int64                   `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          *wrapperspb.StringValue `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Address       *wrapperspb.StringValue `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
-	Phone1        *wrapperspb.Int64Value  `protobuf:"bytes,4,opt,name=phone1,proto3" json:"phone1,omitempty"`
-	Phone2        *wrapperspb.Int64Value  `protobuf:"bytes,5,opt,name=phone2,proto3" json:"phone2,omitempty"`
-	Lat           *wrapperspb.StringValue `protobuf:"bytes,6,opt,name=lat,proto3" json:"lat,omitempty"`
-	Lng           *wrapperspb.StringValue `protobuf:"bytes,7,opt,name=lng,proto3" json:"lng,omitempty"`
-	Status        *wrapperspb.Int32Value  `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
-	UpdatedBy     int64                   `protobuf:"varint,9,opt,name=updatedBy,proto3" json:"updatedBy,omitempty"`
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Address       string                 `protobuf:"bytes,3,opt,name=address,proto3" json:"address,omitempty"`
+	Phone1        int64                  `protobuf:"varint,4,opt,name=phone1,proto3" json:"phone1,omitempty"`
+	Phone2        int64                  `protobuf:"varint,5,opt,name=phone2,proto3" json:"phone2,omitempty"`
+	Lat           string                 `protobuf:"bytes,6,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           string                 `protobuf:"bytes,7,opt,name=lng,proto3" json:"lng,omitempty"`
+	Status        string                 `protobuf:"bytes,8,opt,name=status,proto3" json:"status,omitempty"`
+	UpdatedBy     int64                  `protobuf:"varint,9,opt,name=updatedBy,proto3" json:"updatedBy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -565,53 +509,53 @@ func (x *StoreUpdateRequest) GetId() int64 {
 	return 0
 }
 
-func (x *StoreUpdateRequest) GetName() *wrapperspb.StringValue {
+func (x *StoreUpdateRequest) GetName() string {
 	if x != nil {
 		return x.Name
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreUpdateRequest) GetAddress() *wrapperspb.StringValue {
+func (x *StoreUpdateRequest) GetAddress() string {
 	if x != nil {
 		return x.Address
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreUpdateRequest) GetPhone1() *wrapperspb.Int64Value {
+func (x *StoreUpdateRequest) GetPhone1() int64 {
 	if x != nil {
 		return x.Phone1
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreUpdateRequest) GetPhone2() *wrapperspb.Int64Value {
+func (x *StoreUpdateRequest) GetPhone2() int64 {
 	if x != nil {
 		return x.Phone2
 	}
-	return nil
+	return 0
 }
 
-func (x *StoreUpdateRequest) GetLat() *wrapperspb.StringValue {
+func (x *StoreUpdateRequest) GetLat() string {
 	if x != nil {
 		return x.Lat
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreUpdateRequest) GetLng() *wrapperspb.StringValue {
+func (x *StoreUpdateRequest) GetLng() string {
 	if x != nil {
 		return x.Lng
 	}
-	return nil
+	return ""
 }
 
-func (x *StoreUpdateRequest) GetStatus() *wrapperspb.Int32Value {
+func (x *StoreUpdateRequest) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
-	return nil
+	return ""
 }
 
 func (x *StoreUpdateRequest) GetUpdatedBy() int64 {
@@ -801,55 +745,55 @@ var File_store_store_proto protoreflect.FileDescriptor
 
 const file_store_store_proto_rawDesc = "" +
 	"\n" +
-	"\x11store/store.proto\x12\x05store\x1a\x1egoogle/protobuf/wrappers.proto\"\x80\x03\n" +
+	"\x11store/store.proto\x12\x05store\"\xf6\x01\n" +
 	"\x12StoreSearchRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
-	"\aaddress\x18\x02 \x01(\tR\aaddress\x12*\n" +
-	"\x06status\x18\x03 \x01(\x0e2\x12.store.StoreStatusR\x06status\x12\x18\n" +
-	"\aorderBy\x18\x04 \x01(\tR\aorderBy\x123\n" +
-	"\x06phone1\x18\x05 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone1\x123\n" +
-	"\x06phone2\x18\x06 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone2\x12.\n" +
-	"\x03lat\x18\a \x01(\v2\x1c.google.protobuf.StringValueR\x03lat\x12.\n" +
-	"\x03lng\x18\b \x01(\v2\x1c.google.protobuf.StringValueR\x03lng\x12\x14\n" +
+	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x18\n" +
+	"\aorderBy\x18\x04 \x01(\tR\aorderBy\x12\x16\n" +
+	"\x06phone1\x18\x05 \x01(\x03R\x06phone1\x12\x16\n" +
+	"\x06phone2\x18\x06 \x01(\x03R\x06phone2\x12\x10\n" +
+	"\x03lat\x18\a \x01(\tR\x03lat\x12\x10\n" +
+	"\x03lng\x18\b \x01(\tR\x03lng\x12\x14\n" +
 	"\x05limit\x18\t \x01(\x03R\x05limit\x12\x16\n" +
 	"\x06offset\x18\n" +
 	" \x01(\x03R\x06offset\"?\n" +
 	"\x13StoreSearchResponse\x12(\n" +
-	"\x04data\x18\x01 \x03(\v2\x14.store.StoreResponseR\x04data\"\xbb\x03\n" +
+	"\x04data\x18\x01 \x03(\v2\x14.store.StoreResponseR\x04data\"\xb1\x02\n" +
 	"\rStoreResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
-	"\aaddress\x18\x03 \x01(\tR\aaddress\x123\n" +
-	"\x06phone1\x18\x04 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone1\x123\n" +
-	"\x06phone2\x18\x05 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone2\x12.\n" +
-	"\x03lat\x18\x06 \x01(\v2\x1c.google.protobuf.StringValueR\x03lat\x12.\n" +
-	"\x03lng\x18\a \x01(\v2\x1c.google.protobuf.StringValueR\x03lng\x12*\n" +
-	"\x06status\x18\b \x01(\x0e2\x12.store.StoreStatusR\x06status\x12\x1c\n" +
+	"\aaddress\x18\x03 \x01(\tR\aaddress\x12\x16\n" +
+	"\x06phone1\x18\x04 \x01(\x03R\x06phone1\x12\x16\n" +
+	"\x06phone2\x18\x05 \x01(\x03R\x06phone2\x12\x10\n" +
+	"\x03lat\x18\x06 \x01(\tR\x03lat\x12\x10\n" +
+	"\x03lng\x18\a \x01(\tR\x03lng\x12\x16\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12\x1c\n" +
 	"\tcreatedAt\x18\t \x01(\tR\tcreatedAt\x12\x1c\n" +
 	"\tcreatedBy\x18\n" +
 	" \x01(\x03R\tcreatedBy\x12\x1c\n" +
 	"\tupdatedAt\x18\v \x01(\tR\tupdatedAt\x12\x1c\n" +
 	"\tupdatedBy\x18\f \x01(\x03R\tupdatedBy\"\"\n" +
 	"\x10StoreItemRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\"\xd6\x02\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\"\xcc\x01\n" +
 	"\x12StoreCreateRequest\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
-	"\aaddress\x18\x02 \x01(\tR\aaddress\x123\n" +
-	"\x06phone1\x18\x03 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone1\x123\n" +
-	"\x06phone2\x18\x04 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone2\x12.\n" +
-	"\x03lat\x18\x05 \x01(\v2\x1c.google.protobuf.StringValueR\x03lat\x12.\n" +
-	"\x03lng\x18\x06 \x01(\v2\x1c.google.protobuf.StringValueR\x03lng\x12*\n" +
-	"\x06status\x18\a \x01(\x0e2\x12.store.StoreStatusR\x06status\x12\x1c\n" +
-	"\tcreatedBy\x18\b \x01(\x03R\tcreatedBy\"\xab\x03\n" +
+	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x16\n" +
+	"\x06phone1\x18\x03 \x01(\x03R\x06phone1\x12\x16\n" +
+	"\x06phone2\x18\x04 \x01(\x03R\x06phone2\x12\x10\n" +
+	"\x03lat\x18\x05 \x01(\tR\x03lat\x12\x10\n" +
+	"\x03lng\x18\x06 \x01(\tR\x03lng\x12\x16\n" +
+	"\x06status\x18\a \x01(\tR\x06status\x12\x1c\n" +
+	"\tcreatedBy\x18\b \x01(\x03R\tcreatedBy\"\xdc\x01\n" +
 	"\x12StoreUpdateRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x03R\x02id\x120\n" +
-	"\x04name\x18\x02 \x01(\v2\x1c.google.protobuf.StringValueR\x04name\x126\n" +
-	"\aaddress\x18\x03 \x01(\v2\x1c.google.protobuf.StringValueR\aaddress\x123\n" +
-	"\x06phone1\x18\x04 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone1\x123\n" +
-	"\x06phone2\x18\x05 \x01(\v2\x1b.google.protobuf.Int64ValueR\x06phone2\x12.\n" +
-	"\x03lat\x18\x06 \x01(\v2\x1c.google.protobuf.StringValueR\x03lat\x12.\n" +
-	"\x03lng\x18\a \x01(\v2\x1c.google.protobuf.StringValueR\x03lng\x123\n" +
-	"\x06status\x18\b \x01(\v2\x1b.google.protobuf.Int32ValueR\x06status\x12\x1c\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\aaddress\x18\x03 \x01(\tR\aaddress\x12\x16\n" +
+	"\x06phone1\x18\x04 \x01(\x03R\x06phone1\x12\x16\n" +
+	"\x06phone2\x18\x05 \x01(\x03R\x06phone2\x12\x10\n" +
+	"\x03lat\x18\x06 \x01(\tR\x03lat\x12\x10\n" +
+	"\x03lng\x18\a \x01(\tR\x03lng\x12\x16\n" +
+	"\x06status\x18\b \x01(\tR\x06status\x12\x1c\n" +
 	"\tupdatedBy\x18\t \x01(\x03R\tupdatedBy\"B\n" +
 	"\x12StoreDeleteRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1c\n" +
@@ -858,15 +802,7 @@ const file_store_store_proto_rawDesc = "" +
 	"\x04time\x18\x01 \x01(\tR\x04time\"\r\n" +
 	"\vPingRequest\"\"\n" +
 	"\fPingResponse\x12\x12\n" +
-	"\x04data\x18\x01 \x01(\bR\x04data*V\n" +
-	"\vStoreStatus\x12\v\n" +
-	"\aUNKNOWN\x10\x00\x12\v\n" +
-	"\aWORKING\x10\x01\x12\n" +
-	"\n" +
-	"\x06CLOSED\x10\x02\x12\x11\n" +
-	"\rNOT_ACCEPTING\x10\x03\x12\x0e\n" +
-	"\n" +
-	"QUARANTINE\x10\x042\xd8\x02\n" +
+	"\x04data\x18\x01 \x01(\bR\x04data2\xd8\x02\n" +
 	"\tStoreGrpc\x12E\n" +
 	"\n" +
 	"SearchGrpc\x12\x19.store.StoreSearchRequest\x1a\x1a.store.StoreSearchResponse\"\x00\x12;\n" +
@@ -892,65 +828,38 @@ func file_store_store_proto_rawDescGZIP() []byte {
 	return file_store_store_proto_rawDescData
 }
 
-var file_store_store_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_store_store_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_store_store_proto_goTypes = []any{
-	(StoreStatus)(0),               // 0: store.StoreStatus
-	(*StoreSearchRequest)(nil),     // 1: store.StoreSearchRequest
-	(*StoreSearchResponse)(nil),    // 2: store.StoreSearchResponse
-	(*StoreResponse)(nil),          // 3: store.StoreResponse
-	(*StoreItemRequest)(nil),       // 4: store.StoreItemRequest
-	(*StoreCreateRequest)(nil),     // 5: store.StoreCreateRequest
-	(*StoreUpdateRequest)(nil),     // 6: store.StoreUpdateRequest
-	(*StoreDeleteRequest)(nil),     // 7: store.StoreDeleteRequest
-	(*StoreDeleteResponse)(nil),    // 8: store.StoreDeleteResponse
-	(*PingRequest)(nil),            // 9: store.PingRequest
-	(*PingResponse)(nil),           // 10: store.PingResponse
-	(*wrapperspb.Int64Value)(nil),  // 11: google.protobuf.Int64Value
-	(*wrapperspb.StringValue)(nil), // 12: google.protobuf.StringValue
-	(*wrapperspb.Int32Value)(nil),  // 13: google.protobuf.Int32Value
+	(*StoreSearchRequest)(nil),  // 0: store.StoreSearchRequest
+	(*StoreSearchResponse)(nil), // 1: store.StoreSearchResponse
+	(*StoreResponse)(nil),       // 2: store.StoreResponse
+	(*StoreItemRequest)(nil),    // 3: store.StoreItemRequest
+	(*StoreCreateRequest)(nil),  // 4: store.StoreCreateRequest
+	(*StoreUpdateRequest)(nil),  // 5: store.StoreUpdateRequest
+	(*StoreDeleteRequest)(nil),  // 6: store.StoreDeleteRequest
+	(*StoreDeleteResponse)(nil), // 7: store.StoreDeleteResponse
+	(*PingRequest)(nil),         // 8: store.PingRequest
+	(*PingResponse)(nil),        // 9: store.PingResponse
 }
 var file_store_store_proto_depIdxs = []int32{
-	0,  // 0: store.StoreSearchRequest.status:type_name -> store.StoreStatus
-	11, // 1: store.StoreSearchRequest.phone1:type_name -> google.protobuf.Int64Value
-	11, // 2: store.StoreSearchRequest.phone2:type_name -> google.protobuf.Int64Value
-	12, // 3: store.StoreSearchRequest.lat:type_name -> google.protobuf.StringValue
-	12, // 4: store.StoreSearchRequest.lng:type_name -> google.protobuf.StringValue
-	3,  // 5: store.StoreSearchResponse.data:type_name -> store.StoreResponse
-	11, // 6: store.StoreResponse.phone1:type_name -> google.protobuf.Int64Value
-	11, // 7: store.StoreResponse.phone2:type_name -> google.protobuf.Int64Value
-	12, // 8: store.StoreResponse.lat:type_name -> google.protobuf.StringValue
-	12, // 9: store.StoreResponse.lng:type_name -> google.protobuf.StringValue
-	0,  // 10: store.StoreResponse.status:type_name -> store.StoreStatus
-	11, // 11: store.StoreCreateRequest.phone1:type_name -> google.protobuf.Int64Value
-	11, // 12: store.StoreCreateRequest.phone2:type_name -> google.protobuf.Int64Value
-	12, // 13: store.StoreCreateRequest.lat:type_name -> google.protobuf.StringValue
-	12, // 14: store.StoreCreateRequest.lng:type_name -> google.protobuf.StringValue
-	0,  // 15: store.StoreCreateRequest.status:type_name -> store.StoreStatus
-	12, // 16: store.StoreUpdateRequest.name:type_name -> google.protobuf.StringValue
-	12, // 17: store.StoreUpdateRequest.address:type_name -> google.protobuf.StringValue
-	11, // 18: store.StoreUpdateRequest.phone1:type_name -> google.protobuf.Int64Value
-	11, // 19: store.StoreUpdateRequest.phone2:type_name -> google.protobuf.Int64Value
-	12, // 20: store.StoreUpdateRequest.lat:type_name -> google.protobuf.StringValue
-	12, // 21: store.StoreUpdateRequest.lng:type_name -> google.protobuf.StringValue
-	13, // 22: store.StoreUpdateRequest.status:type_name -> google.protobuf.Int32Value
-	1,  // 23: store.StoreGrpc.SearchGrpc:input_type -> store.StoreSearchRequest
-	4,  // 24: store.StoreGrpc.ItemGrpc:input_type -> store.StoreItemRequest
-	5,  // 25: store.StoreGrpc.CreateGrpc:input_type -> store.StoreCreateRequest
-	6,  // 26: store.StoreGrpc.UpdateGrpc:input_type -> store.StoreUpdateRequest
-	7,  // 27: store.StoreGrpc.DeleteGrpc:input_type -> store.StoreDeleteRequest
-	9,  // 28: store.StoreHealthGrpc.PingGrpc:input_type -> store.PingRequest
-	2,  // 29: store.StoreGrpc.SearchGrpc:output_type -> store.StoreSearchResponse
-	3,  // 30: store.StoreGrpc.ItemGrpc:output_type -> store.StoreResponse
-	3,  // 31: store.StoreGrpc.CreateGrpc:output_type -> store.StoreResponse
-	3,  // 32: store.StoreGrpc.UpdateGrpc:output_type -> store.StoreResponse
-	8,  // 33: store.StoreGrpc.DeleteGrpc:output_type -> store.StoreDeleteResponse
-	10, // 34: store.StoreHealthGrpc.PingGrpc:output_type -> store.PingResponse
-	29, // [29:35] is the sub-list for method output_type
-	23, // [23:29] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	2, // 0: store.StoreSearchResponse.data:type_name -> store.StoreResponse
+	0, // 1: store.StoreGrpc.SearchGrpc:input_type -> store.StoreSearchRequest
+	3, // 2: store.StoreGrpc.ItemGrpc:input_type -> store.StoreItemRequest
+	4, // 3: store.StoreGrpc.CreateGrpc:input_type -> store.StoreCreateRequest
+	5, // 4: store.StoreGrpc.UpdateGrpc:input_type -> store.StoreUpdateRequest
+	6, // 5: store.StoreGrpc.DeleteGrpc:input_type -> store.StoreDeleteRequest
+	8, // 6: store.StoreHealthGrpc.PingGrpc:input_type -> store.PingRequest
+	1, // 7: store.StoreGrpc.SearchGrpc:output_type -> store.StoreSearchResponse
+	2, // 8: store.StoreGrpc.ItemGrpc:output_type -> store.StoreResponse
+	2, // 9: store.StoreGrpc.CreateGrpc:output_type -> store.StoreResponse
+	2, // 10: store.StoreGrpc.UpdateGrpc:output_type -> store.StoreResponse
+	7, // 11: store.StoreGrpc.DeleteGrpc:output_type -> store.StoreDeleteResponse
+	9, // 12: store.StoreHealthGrpc.PingGrpc:output_type -> store.PingResponse
+	7, // [7:13] is the sub-list for method output_type
+	1, // [1:7] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_store_store_proto_init() }
@@ -963,14 +872,13 @@ func file_store_store_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_store_proto_rawDesc), len(file_store_store_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      0,
 			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   2,
 		},
 		GoTypes:           file_store_store_proto_goTypes,
 		DependencyIndexes: file_store_store_proto_depIdxs,
-		EnumInfos:         file_store_store_proto_enumTypes,
 		MessageInfos:      file_store_store_proto_msgTypes,
 	}.Build()
 	File_store_store_proto = out.File

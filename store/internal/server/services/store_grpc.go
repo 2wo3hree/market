@@ -98,7 +98,7 @@ func (s *StoreServiceGrpc) ItemGrpc(ctx context.Context, request *pb.StoreItemRe
 
 	item, err := httptools.SelectChannels[models.Store](ctx, ch, chErr, info, request, s.logger)
 
-	return convertToCategoryResponse(item), err
+	return convertToStoreResponse(item), err
 }
 
 func (s *StoreServiceGrpc) CreateGrpc(ctx context.Context, request *pb.StoreCreateRequest) (*pb.StoreResponse, error) {
@@ -129,7 +129,7 @@ func (s *StoreServiceGrpc) CreateGrpc(ctx context.Context, request *pb.StoreCrea
 	}()
 
 	item, err := httptools.SelectChannels[models.Store](ctx, ch, chErr, info, request, s.logger)
-	return convertToCategoryResponse(item), err
+	return convertToStoreResponse(item), err
 }
 
 func (s *StoreServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.StoreUpdateRequest) (*pb.StoreResponse, error) {
@@ -159,7 +159,7 @@ func (s *StoreServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.StoreUpda
 	}()
 	item, err := httptools.SelectChannels[models.Store](ctx, ch, chErr, info, request, s.logger)
 
-	return convertToCategoryResponse(item), err
+	return convertToStoreResponse(item), err
 }
 
 func (s *StoreServiceGrpc) DeleteGrpc(ctx context.Context, request *pb.StoreDeleteRequest) (*pb.StoreDeleteResponse, error) {
