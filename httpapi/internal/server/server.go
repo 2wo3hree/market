@@ -94,7 +94,7 @@ func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplie
 func AddStoreApiRoutes(app *fiber.App, response *httptools.Responder, storeHandlers *handlers.StoreHandlers,
 	healthHandlers *handlers.HealthHandlers) {
 
-	// версия Catalog API v1
-	catalogRouterV1 := app.Group("/v1/store/")
-	addStoreRoutesV1(catalogRouterV1, *response, storeHandlers, healthHandlers)
+	// версия Store API v1
+	storeRouterV1 := app.Group("/v1/store/")
+	addStoreRoutesV1(storeRouterV1, *response, storeHandlers, healthHandlers)
 }

@@ -2,13 +2,14 @@
 FROM golang:1.24-alpine as builder
 
 # Устанавливаем рабочую директорию внутри контейнера
-WORKDIR /app/catalog
+WORKDIR /app
 
 # Копируем исходники приложения в рабочую директорию
-COPY . .
+COPY ./catalog ./catalog
+COPY ./tools ./tools
 
 # Скачиваем все зависимости
-RUN cd ./catalog && go mod tidy
+RUN cd ./catalog && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go mod tidy
 
 # Собираем приложение
 RUN cd ./catalog/cmd/api && go build -o /app/main

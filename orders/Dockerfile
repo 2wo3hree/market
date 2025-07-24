@@ -1,14 +1,10 @@
 FROM golang:1.24.2-alpine AS builder
 
-WORKDIR /app/orders
-COPY ./orders .
-COPY  ../tools ../tools
+WORKDIR /app
+COPY ./orders ./orders
+COPY  ./tools ./tools
 
-RUN sh -c "go mod tidy && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o api ./cmd/api"
-
-
-
-
+RUN sh -c "cd ./orders && go mod tidy && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o api ./cmd/api"
 
 FROM alpine:latest
 

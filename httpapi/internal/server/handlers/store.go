@@ -50,7 +50,7 @@ func NewStoreHandlers(decoder godecoder.Decoder, storeService stores.StoreServic
 //	@Accept			json
 //	@Produce		json
 //	@Param			req		body		dto.SearchStoreRequest			true	"request filter"
-//	@Success		200		{object}	dto.Store							"Success"
+//	@Success		200		{object}	dto.StoresResponse					"Success"
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"
@@ -121,7 +121,7 @@ func (s *StoreHandlers) Item(c *fiber.Ctx) (any, error) {
 //	@Accept			json
 //	@Produce		json
 //	@Param			req		body		dto.StoreRequest				true	"store info"
-//	@Success		200		{object}	dto.StoreRequest					"Success"
+//	@Success		200		{object}	dto.StoreResponse					"Success"
 //	@Failure		400		{object}	httptools.Response					"Bad request"
 //	@Failure		404		{object}	httptools.Response					"Not found"
 //	@Failure		500		{object}	httptools.Response					"Internal error"

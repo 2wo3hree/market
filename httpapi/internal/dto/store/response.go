@@ -7,8 +7,8 @@ type StoresResponse struct {
 	Data []*Store `json:"data"`
 }
 
-// StoreResponce структура ответа
-type StoreResponce struct {
+// StoreResponse структура ответа
+type StoreResponse struct {
 	Id        int64      `json:"id"`
 	Name      string     `json:"name"`
 	Address   string     `json:"address"`

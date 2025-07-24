@@ -2,7 +2,6 @@ package stores
 
 import (
 	"context"
-	models "httpapi/internal/models/store"
 	"time"
 
 	"go.uber.org/zap"
@@ -10,6 +9,8 @@ import (
 
 	"github.com/market/tools/pkg/httptools"
 	pb "github.com/market/tools/pkg/store/grpc/gen/store"
+
+	models "httpapi/internal/models/store"
 )
 
 // storeClientGrpc структура GRPC-клиента (третья конкретная фабрика)

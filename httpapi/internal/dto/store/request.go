@@ -1,22 +1,19 @@
 package store
 
 import (
-	"time"
-
 	models "httpapi/internal/models/store"
 )
 
 // StoreRequest запрос на поиск по фильтру
 type StoreRequest struct {
-	Id      int64         `json:"id,omitempty"`
-	Name    string        `json:"name,omitempty"`
-	Address string        `json:"address,omitempty"`
-	Phone1  int64         `json:"phone1,omitempty"`
-	Phone2  int64         `json:"phone2,omitempty"`
-	Lat     string        `json:"lat,omitempty"`
-	Lng     string        `json:"lng,omitempty"`
-	Status  string        `json:"status,omitempty"`
-	Timeout time.Duration `json:"timeout,omitempty"`
+	Id      int64  `json:"id,omitempty"`
+	Name    string `json:"name,omitempty"`
+	Address string `json:"address,omitempty"`
+	Phone1  int64  `json:"phone1,omitempty"`
+	Phone2  int64  `json:"phone2,omitempty"`
+	Lat     string `json:"lat,omitempty"`
+	Lng     string `json:"lng,omitempty"`
+	Status  string `json:"status,omitempty"`
 }
 
 // ToModel преобразование структуры запроса в модель
@@ -73,17 +70,16 @@ func (r *StoreRequest) ConvertForUpdate(data *models.StoreOut, updatedBy int64) 
 
 // SearchStoreRequest запрос на получение списка
 type SearchStoreRequest struct {
-	Name    string        `json:"name"`
-	Address string        `json:"address"`
-	Status  string        `json:"status"`
-	OrderBy string        `json:"order_by"`
-	Phone1  int64         `json:"phone1,omitempty"`
-	Phone2  int64         `json:"phone2,omitempty"`
-	Lat     string        `json:"lat,omitempty"`
-	Lng     string        `json:"lng,omitempty"`
-	Limit   int64         `json:"limit"`
-	Offset  int64         `json:"offset"`
-	Timeout time.Duration `json:"timeout"`
+	Name    string `json:"name"`
+	Address string `json:"address"`
+	Status  string `json:"status"`
+	OrderBy string `json:"order_by"`
+	Phone1  int64  `json:"phone1,omitempty"`
+	Phone2  int64  `json:"phone2,omitempty"`
+	Lat     string `json:"lat,omitempty"`
+	Lng     string `json:"lng,omitempty"`
+	Limit   int64  `json:"limit"`
+	Offset  int64  `json:"offset"`
 }
 
 // ToModel преобразование в модель сервиса для поиска списка категорий

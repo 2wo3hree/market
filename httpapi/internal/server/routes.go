@@ -1,12 +1,11 @@
 package server
 
 import (
-	"httpapi/internal/server/handlers/supplier"
-
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
 
 	"httpapi/internal/server/handlers"
+	"httpapi/internal/server/handlers/supplier"
 	_ "httpapi/swagger"
 )
 

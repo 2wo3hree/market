@@ -41,8 +41,8 @@ services:
   store:
     container_name: store
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ../
+      dockerfile: ./store/Dockerfile
     volumes:
       - ../tools:/app/tools
     env_file:

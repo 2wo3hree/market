@@ -1,6 +1,6 @@
 services:
 
-  db:
+  db_order:
     container_name: db_order
     restart: always
     image: postgres:15-alpine
@@ -22,7 +22,7 @@ services:
     networks:
       - market_network
 
-  migrator:
+  migrator-order:
     container_name: migrator-order
     image: ghcr.io/kukymbr/goose-docker:3.22.1
     environment:
@@ -34,7 +34,7 @@ services:
     env_file:
       - .env
     depends_on:
-      - db
+      - db_order
     networks:
       - market_network
     command: ["up"]
@@ -51,8 +51,8 @@ services:
     ports:
       - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
     depends_on:
-      - db
-      - migrator
+      - db_order
+      - migrator-order
     networks:
       - market_network
 
