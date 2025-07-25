@@ -89,12 +89,11 @@ func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supp
 func addStoreRoutesV1(router fiber.Router, response httptools.Responder, storeHandlers *handlers.StoreHandlers,
 	healthHandlers *handlers.HealthHandlers) {
 
-	catalogGroup := router.Group("/user")
-	catalogGroup.Add("POST", "/search", response.OutputJSONWrapper(storeHandlers.Search))
-	catalogGroup.Add("GET", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Item))
-	catalogGroup.Add("PUT", "", response.OutputJSONWrapper(storeHandlers.Create))
-	catalogGroup.Add("PUT", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Update))
-	catalogGroup.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Delete))
+	router.Add("POST", "/search", response.OutputJSONWrapper(storeHandlers.Search))
+	router.Add("GET", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Item))
+	router.Add("PUT", "", response.OutputJSONWrapper(storeHandlers.Create))
+	router.Add("PUT", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Update))
+	router.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Delete))
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingUserServer))

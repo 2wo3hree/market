@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"time"
 
 	"github.com/jackc/pgx"
@@ -152,65 +151,29 @@ func (s *storeRepository) Create(ctx context.Context, item *models.Store) (*mode
 	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
 	defer cancel()
 
-	// sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
 
-	// insertQuery := sqPsql.Insert("stores").
-	// 	Columns("name", "address", "phone1",
-	// 		"phone2", "lat", "lng", "status", "created_by").
-	// 	Values(item.Name, item.Address, item.Phone1,
-	// 		item.Phone2, item.Lat, item.Lng, item.Status, item.CreatedBy).
-	// 	Suffix("RETURNING \"id\",\"created_at\"")
+	insertQuery := sqPsql.Insert("stores").
+		Columns("name", "address", "phone1",
+			"phone2", "lat", "lng", "status", "created_by").
+		Values(item.Name, item.Address, item.Phone1,
+			item.Phone2, item.Lat, item.Lng, item.Status, item.CreatedBy).
+		Suffix("RETURNING \"id\",\"created_at\"")
 
-	// // Преобразуем запрос в sql формат
-	// query, args, err := insertQuery.ToSql()
-	// if err != nil {
-	// 	return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
-	// }
-
-	// if err = s.GetDb(ctxDb).
-	// 	QueryRow(ctxDb, query, args...).
-	// 	Scan(&item.Id, &item.CreatedAt); err != nil {
-	// 	return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
-	// }
-	// s.logger.Info("create store Db:", zap.Any("item", item))
-
-	// return item, nil
-
-	// Insert supplier
-
-	var result *models.Store
-
-	insertQuery := `
-            INSERT INTO stores(
-                name, address, phone1, phone2, lat, lng,
-                status, created_by
-            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-            RETURNING id, created_at
-        `
-
-	err := s.GetDb(ctxDb).QueryRow(
-		ctxDb,
-		insertQuery,
-		item.Name,
-		item.Address,
-		item.Phone1,
-		item.Phone2,
-		item.Lat,
-		item.Lng,
-		item.Status,
-		item.CreatedBy,
-	).Scan(
-		&item.Id,
-		&item.CreatedAt,
-	)
-
+	// Преобразуем запрос в sql формат
+	query, args, err := insertQuery.ToSql()
 	if err != nil {
-		return nil, fmt.Errorf("insert supplier: %w", err)
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
 	}
 
-	result = item
+	if err = s.GetDb(ctxDb).
+		QueryRow(ctxDb, query, args...).
+		Scan(&item.Id, &item.CreatedAt); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	}
+	s.logger.Info("create store Db:", zap.Any("item", item))
 
-	return result, err
+	return item, nil
 }
 
 // Update - обновляет информацию о магазине по идентификатору и фильтру

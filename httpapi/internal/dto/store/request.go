@@ -1,36 +1,46 @@
 package store
 
 import (
+	"database/sql"
 	models "httpapi/internal/models/store"
+	"time"
 )
 
 // StoreRequest запрос на поиск по фильтру
 type StoreRequest struct {
-	Id      int64  `json:"id,omitempty"`
-	Name    string `json:"name,omitempty"`
-	Address string `json:"address,omitempty"`
-	Phone1  int64  `json:"phone1,omitempty"`
-	Phone2  int64  `json:"phone2,omitempty"`
-	Lat     string `json:"lat,omitempty"`
-	Lng     string `json:"lng,omitempty"`
-	Status  string `json:"status,omitempty"`
+	Id        int64         `json:"id,omitempty"`
+	Name      string        `json:"name,omitempty"`
+	Address   string        `json:"address,omitempty"`
+	Phone1    int64         `json:"phone1,omitempty"`
+	Phone2    int64         `json:"phone2,omitempty"`
+	Lat       string        `json:"lat,omitempty"`
+	Lng       string        `json:"lng,omitempty"`
+	Status    string        `json:"status,omitempty"`
+	CreatedAt time.Time     `json:"created_at,omitempty"`
+	CreatedBy int64         `json:"created_by,omitempty"`
+	UpdatedAt sql.NullTime  `json:"updated_at,omitempty"`
+	UpdatedBy sql.NullInt64 `json:"updated_by,omitempty"`
+	DeletedAt sql.NullTime  `json:"deleted_at,omitempty"`
+	DeletedBy sql.NullInt64 `json:"deleted_by,omitempty"`
 }
 
 // ToModel преобразование структуры запроса в модель
 func (r *StoreRequest) ToModel() *models.StoreCreateIn {
 	return &models.StoreCreateIn{
-		Name:    r.Name,
-		Address: r.Address,
-		Phone1:  r.Phone1,
-		Phone2:  r.Phone2,
-		Lat:     r.Lat,
-		Lng:     r.Lng,
-		Status:  r.Status,
+		Name:      r.Name,
+		Address:   r.Address,
+		Phone1:    r.Phone1,
+		Phone2:    r.Phone2,
+		Lat:       r.Lat,
+		Lng:       r.Lng,
+		Status:    r.Status,
+		CreatedBy: r.CreatedBy,
 	}
 }
 
 func (r *StoreRequest) ConvertForUpdate(data *models.StoreOut, updatedBy int64) *models.StoreUpdateIn {
 	item := &models.StoreUpdateIn{
+		Id:        data.Id,
 		Name:      data.Name,
 		Address:   data.Address,
 		Phone1:    data.Phone1,

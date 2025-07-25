@@ -1,3 +1,5 @@
+version: '3.8'
+
 services:
 
   supplier_db:
@@ -21,7 +23,7 @@ services:
     networks:
       - market_network
 
-  supplier_migrator:
+  migrator:
     container_name: supplier_migrator
     image: ghcr.io/kukymbr/goose-docker:3.22.1
     environment:
@@ -37,6 +39,9 @@ services:
 
   supplier:
     container_name: supplier
+    environment:
+      - SERVER_HOST=0.0.0.0
+
     build:
       context: ../
       dockerfile: ./supplier/Dockerfile
@@ -46,7 +51,7 @@ services:
       - "9542:9542" 
     depends_on:
       - supplier_db
-      - supplier_migrator
+      - migrator
     networks:
       - market_network
     expose:
