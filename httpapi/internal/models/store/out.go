@@ -78,7 +78,7 @@ func ConvertToStoreSearchOut(res *pb.StoreSearchResponse) *StoreSearchOut {
 
 func ConvertToStoreOut(data *pb.StoreResponse) *StoreOut {
 	if data == nil {
-		log.Warn("ConvertToStoreOut: got nil input")
+		log.Warn("ConvertToStoreOut: got nil input", data)
 		return nil
 	}
 	ts, err := time.Parse("2006-01-02 15:04:05.999999 -0700 MST", data.GetCreatedAt())

@@ -12,12 +12,6 @@ services:
        - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
     networks:
       - market_network
-    environment:
-      - SUPPLIER_HOST=supplier
-      - SUPPLIER_PORT=9542
-    dns:
-      - 8.8.8.8  # Google DNS
-      - 1.1.1.1  # Cloudflare DNS
 
       
 networks:

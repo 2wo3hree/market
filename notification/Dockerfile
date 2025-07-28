@@ -11,7 +11,7 @@ COPY . .
 RUN go mod tidy
 
 # Собираем приложение
-RUN cd ./cmd/api_notify && go build -o /app/main
+RUN cd ./cmd/api_notify && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /app/main
 
 RUN cp ./.env /app/.env
 
