@@ -1,0 +1,110 @@
+[+] For both containers:
+docker-compose down && docker-compose up --build
+
+
+[+] CONNECTION CHECK ============================================================
+docker exec -it http-api ping store
+
+
+[+] CREATE CHECK ================================================================
+grpcurl -plaintext \
+  -d '{
+    "address": "velit",
+    "createdBy": "826483643",
+    "lat": "Excepteur",
+    "lng": "dolor",
+    "name": "incididunt et ut",
+    "phone1": "808",
+    "phone2": "597641",
+    "status": "veniam culpa et ut"
+}' \
+  localhost:9555 store.StoreGrpc/CreateGrpc
+
+# Result 
+{
+  "id": "3",
+  "name": "incididunt et ut",
+  "address": "velit",
+  "phone1": "808",
+  "phone2": "597641",
+  "lat": "Excepteur",
+  "lng": "dolor",
+  "status": "veniam culpa et ut",
+  "createdAt": "2025-07-24 00:03:32.197047 +0000 UTC",
+  "createdBy": "826483643"
+}
+
+[+] SEARCH CHECK ================================================================
+{                            
+    "address": "velit",
+    "status": "veniam culpa et ut"
+}'   localhost:9555 store.StoreGrpc/SearchGrpc
+
+# Result 
+{
+  "data": [
+    {
+      "id": "3",
+      "name": "incididunt et ut",
+      "address": "velit",
+      "phone1": "808",
+      "phone2": "597641",
+      "lat": "Excepteur",
+      "lng": "dolor",
+      "status": "veniam culpa et ut",
+      "createdAt": "2025-07-24 00:03:32.197047 +0000 UTC",
+      "createdBy": "826483643"
+    }
+  ]
+}
+
+[+] ITEM CHECK ============================================================
+{
+    "id": "3"     
+}'   localhost:9555 store.StoreGrpc/ItemGrpc
+
+# Result   
+{
+  "id": "3",
+  "name": "incididunt et ut",
+  "address": "velit",
+  "phone1": "808",
+  "phone2": "597641",
+  "lat": "Excepteur",
+  "lng": "dolor",
+  "status": "veniam culpa et ut",
+  "createdAt": "2025-07-24 00:03:32.197047 +0000 UTC",
+  "createdBy": "826483643"
+}
+
+
+[+] UPDATE CHECK ============================================================
+{
+    "address": "velit laborum",
+    "id": "3",                              
+    "lat": "adipisicing deserunt ad consequat",
+    "lng": "pariatur enim dolor est cupidatat",
+    "name": "in",
+    "phone1": "811570",
+    "phone2": "87668984584",
+    "status": "non adipisicing in commodo esse",
+    "updatedBy": "585488"
+}'   localhost:9555 store.StoreGrpc/UpdateGrpc
+
+# Result   
+{
+  "createdAt": "0001-01-01 00:00:00 +0000 UTC",
+  "updatedAt": "2025-07-24 00:08:04.075391 +0000 UTC"
+}
+
+
+[+] DELETE CHECK ============================================================
+{
+    "deletedBy": "115323",
+    "id": "3"
+}'   localhost:9555 store.StoreGrpc/DeleteGrpc
+
+# Result   
+{
+  "time": "2025-07-24 00:09:12.506351 +0000 UTC"
+}

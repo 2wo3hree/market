@@ -3,9 +3,9 @@ package server
 import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/market/tools/pkg/httptools"
-	"httpapi/internal/server/handlers/supplier"
 
 	"httpapi/internal/server/handlers"
+	"httpapi/internal/server/handlers/supplier"
 	_ "httpapi/swagger"
 )
 
@@ -83,4 +83,18 @@ func addSupplierRoutesV1(router fiber.Router, response httptools.Responder, supp
 
 	healthGroup := router.Group("/ping")
 	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingSupplierServer))
+}
+
+// addStoreRoutesV1 добавляем роутинг для версии store API v1
+func addStoreRoutesV1(router fiber.Router, response httptools.Responder, storeHandlers *handlers.StoreHandlers,
+	healthHandlers *handlers.HealthHandlers) {
+
+	router.Add("POST", "/search", response.OutputJSONWrapper(storeHandlers.Search))
+	router.Add("GET", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Item))
+	router.Add("PUT", "", response.OutputJSONWrapper(storeHandlers.Create))
+	router.Add("PUT", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Update))
+	router.Add("DELETE", "/:id<int>", response.OutputJSONWrapper(storeHandlers.Delete))
+
+	healthGroup := router.Group("/ping")
+	healthGroup.Add("GET", "", response.OutputJSONWrapper(healthHandlers.PingUserServer))
 }

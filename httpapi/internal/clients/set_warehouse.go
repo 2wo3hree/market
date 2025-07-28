@@ -1,13 +1,15 @@
 package clients
 
 import (
-	errors "github.com/market/tools/pkg/helpers"
-	"go.uber.org/zap"
-	"httpapi/internal/clients/service/warehouse"
-	"httpapi/internal/config"
 	"net"
 	"net/rpc"
 	"net/rpc/jsonrpc"
+
+	errors "github.com/market/tools/pkg/helpers"
+	"go.uber.org/zap"
+
+	"httpapi/internal/clients/service/warehouse"
+	"httpapi/internal/config"
 )
 
 func SetWarehouseClient(cfg config.WarehouseServiceConfig, logger *zap.Logger) (warehouse.WarehouseServices, warehouse.HealthServices, error) {

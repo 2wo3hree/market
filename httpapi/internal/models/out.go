@@ -110,10 +110,6 @@ func ConvertToCategoryDeleteOut(res *pb.CategoryDeleteResponse) *CategoryDeleteO
 	}
 }
 
-type PingOut struct {
-	Data bool `json:"data"`
-}
-
 // ================================================
 
 // UserSearchOut - response with a list of users
@@ -160,4 +156,8 @@ type AttributeOut struct {
 // AttributeSearchOut ответ со списком атрибутов
 type AttributeSearchOut struct {
 	Data []*AttributeOut `json:"data"`
+}
+
+type PingOut struct {
+	Data bool `json:"data"`
 }

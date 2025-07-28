@@ -13,7 +13,7 @@ import (
 	"github.com/market/tools/pkg/httptools"
 )
 
-// catalogCategoryClient структура RPC-клиента (первая конкретная фабрика)
+// CatalogCategoryClient структура RPC-клиента (первая конкретная фабрика)
 type CatalogCategoryClient struct {
 	Client *rpc.Client
 	logger *zap.Logger

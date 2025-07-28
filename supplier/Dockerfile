@@ -1,24 +1,20 @@
 # Используем официальный образ Go как базовый
 FROM golang:1.24-alpine AS builder
 
+# Устанавливаем рабочую директорию внутри контейнера
 WORKDIR /app
 
-# First copy go.mod and go.sum to download dependencies
-COPY supplier/go.mod supplier/go.sum ./supplier/
-COPY tools/go.mod tools/go.sum ./tools/
+# Копируем исходники приложения в рабочую директорию
+COPY ./supplier ./supplier
+COPY ./tools ./tools
 
-WORKDIR /app/supplier
-
-# Download dependencies
-RUN go mod download
-
-# Now copy the rest of the source code
-COPY supplier/ ./
-COPY tools/ ../tools/
+# Скачиваем все зависимости
+RUN cd ./supplier && go mod tidy
 
 # Собираем приложение
-RUN cd cmd/api && go build -o /app/main
-RUN cp .env /app/.env
+RUN cd ./supplier/cmd/api && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /app/main
+
+RUN cp ./supplier/.env /app/.env
 
 # Начинаем новую стадию сборки на основе минимального образа
 FROM alpine:latest

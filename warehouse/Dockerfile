@@ -2,16 +2,17 @@
 FROM golang:1.24-alpine as builder
 
 # Устанавливаем рабочую директорию внутри контейнера
-WORKDIR /app/warehouse
+WORKDIR /app
 
 # Копируем исходники приложения в рабочую директорию
-COPY . .
+COPY ./warehouse ./warehouse
+COPY ./tools ./tools
 
 # Скачиваем все зависимости
 RUN cd ./warehouse && go mod tidy
 
 # Собираем приложение
-RUN cd ./warehouse/cmd/api && go build -o /app/main
+RUN cd ./warehouse/cmd/api && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /app/main
 
 RUN cp ./warehouse/.env /app/.env
 

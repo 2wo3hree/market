@@ -3,9 +3,7 @@ kind: Deployment
 metadata:
   name: {{.Values.server.name}}-depl
 spec:
-  # hostNetwork: false
-  # dnsPolicy: ClusterFirst
-  # replicas: 2
+  replicas: 2
   selector:
     matchLabels:
       app: {{.Values.server.name}}
@@ -26,7 +24,6 @@ spec:
               memory: {{.Values.server.resources.requests.memory}}
           env:
             - name: APP_DEBUG
-              value: "{{ .Values.server.app_debug }}"
             - name: SERVICE_NAME
               value: {{.Values.server.name}}
             - name: SERVICE_VERSION
@@ -36,9 +33,9 @@ spec:
             - name: METRICS_TIMEOUT
               value: {{.Values.server.observability.metrics_timeout}}
             - name: SERVER_HOST
-              value: "0.0.0.0"
+              value: {{.Values.server.host}}
             - name: SERVER_PORT
-              value: "9542"
+              value: "3042"
             - name: SERVER_TYPE
               value: {{.Values.server.type}}
             - name: LOG_LEVEL
@@ -46,25 +43,6 @@ spec:
             - name: DATABASE_URI
               valueFrom:
                 secretKeyRef:
-                  name: postgres-creds
+                  name: postgres-credentials
                   key: postgres-uri
-          livenessProbe:
-            tcpSocket:
-              port: 9542
-            initialDelaySeconds: 30
-            periodSeconds: 10
-            # httpGet:
-            #   path: /healthcheck
-            #   port: 9542
-            # initialDelaySeconds: 30
-            # periodSeconds: 10
-          readinessProbe:
-            tcpSocket:
-              port: 9542
-            initialDelaySeconds: 5
-            periodSeconds: 5
-            # httpGet:
-            #   path: /healthcheck
-            #   port: 9542
-            # initialDelaySeconds: 5
-            # periodSeconds: 5  
+

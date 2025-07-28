@@ -1,7 +1,7 @@
 services:
 
-  db:
-    container_name: db
+  catalog_db:
+    container_name: catalog_db
     restart: always
     image: postgres:15-alpine
     environment:
@@ -22,8 +22,8 @@ services:
     networks:
       - market_network
 
-  migrator:
-    container_name: migrator
+  catalog_migrator:
+    container_name: catalog_migrator
     image: ghcr.io/kukymbr/goose-docker:3.22.1
     environment:
       - GOOSE_DRIVER=postgres
@@ -34,7 +34,7 @@ services:
     env_file:
       - .env
     depends_on:
-      - db
+      - catalog_db
     networks:
       - market_network
 
@@ -44,14 +44,14 @@ services:
       context: ../
       dockerfile: ./catalog/Dockerfile
     volumes:
-      - ./tools:/app/tools
+      - ../tools:/app/tools
     env_file:
       - .env
     ports:
       - "127.0.0.1:${SERVER_PORT}:${SERVER_PORT}"
     depends_on:
-      - db
-      - migrator
+      - catalog_db
+      - catalog_migrator
     networks:
       - market_network
 

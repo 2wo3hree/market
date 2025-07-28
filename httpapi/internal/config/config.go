@@ -4,8 +4,6 @@ import (
 	"time"
 
 	"github.com/market/tools/pkg/configcore"
-
-	supcon "httpapi/internal/config/supplierConfig"
 )
 
 // Config конфигурация сервиса каталога и аутентификации
@@ -14,14 +12,15 @@ type Config struct {
 	AppDebug            bool   `envconfig:"APP_DEBUG"`
 	HttpApiServerConfig configcore.ServerConfig
 
-	CatalogServiceConfig  CatalogServiceConfig
-	OrderServiceConfig    OrderServiceConfig
-
-	AuthServiceConfig     AuthServiceConfig
+	CatalogServiceConfig   CatalogServiceConfig
+	OrderServiceConfig     OrderServiceConfig
+	AuthServiceConfig      AuthServiceConfig
 	WarehouseServiceConfig WarehouseServiceConfig
-	SupplierServiceConfig  supcon.SupplierServiceConfig
-	LogLevel               string `envconfig:"LOG_LEVEL" default:"info"`
-	ObservabilitySettings  configcore.Observer
+	SupplierServiceConfig  SupplierServiceConfig
+	StoreServiceConfig     StoreServiceConfig
+
+	LogLevel              string `envconfig:"LOG_LEVEL" default:"info"`
+	ObservabilitySettings configcore.Observer
 }
 
 type CatalogServiceConfig struct {
@@ -33,9 +32,9 @@ type CatalogServiceConfig struct {
 	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`
 }
 type OrderServiceConfig struct {
-	ServerHost       string        `envconfig:"ORDER_SERVER_HOST"`
-	ServerPort       string        `envconfig:"ORDER_SERVER_PORT"`
-	ServerType       string        `envconfig:"ORDER_SERVER_TYPE" default:"grpc"`
+	ServerHost string `envconfig:"ORDER_SERVER_HOST"`
+	ServerPort string `envconfig:"ORDER_SERVER_PORT"`
+	ServerType string `envconfig:"ORDER_SERVER_TYPE" default:"grpc"`
 }
 
 type AuthServiceConfig struct {
@@ -51,6 +50,24 @@ type WarehouseServiceConfig struct {
 	ServerHost       string        `envconfig:"WAREHOUSE_SERVER_HOST"`
 	ServerPort       string        `envconfig:"WAREHOUSE_SERVER_PORT"`
 	ServerType       string        `envconfig:"WAREHOUSE_SERVER_TYPE" default:"rpc"`
+	HttpReadTimeout  time.Duration `envconfig:"HTTP_READ_TIMEOUT" default:"5s"`
+	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
+	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`
+}
+
+type StoreServiceConfig struct {
+	ServerHost       string        `envconfig:"STORE_SERVER_HOST"`
+	ServerPort       string        `envconfig:"STORE_SERVER_PORT"`
+	ServerType       string        `envconfig:"STORE_SERVER_TYPE" default:"grpc"`
+	HttpReadTimeout  time.Duration `envconfig:"HTTP_READ_TIMEOUT" default:"5s"`
+	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
+	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`
+}
+
+type SupplierServiceConfig struct {
+	ServerHost       string        `envconfig:"SUPPLIER_SERVER_HOST" default:"supplier"`
+	ServerPort       string        `envconfig:"SUPPLIER_SERVER_PORT" default:"9542"`
+	ServerType       string        `envconfig:"SUPPLIER_SERVER_TYPE" default:"rpc"`
 	HttpReadTimeout  time.Duration `envconfig:"HTTP_READ_TIMEOUT" default:"5s"`
 	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
 	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`

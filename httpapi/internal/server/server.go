@@ -56,8 +56,8 @@ func AddOrderApiRoutes(app *fiber.App, response *httptools.Responder, orderHandl
 	logger *zap.Logger) {
 
 	// верси Order API v1
-	catalogRouterV1 := app.Group("/v1/order/")
-	addOrderRoutesV1(catalogRouterV1, *response, orderHandlers)
+	orserRouterV1 := app.Group("/v1/order/")
+	addOrderRoutesV1(orserRouterV1, *response, orderHandlers)
 }
 
 // AddAuthApiRoutes добавляет роуты к внутреннему серверу auth
@@ -88,4 +88,13 @@ func AddSupplierApiRoutes(app *fiber.App, response *httptools.Responder, supplie
 	// верси Supplier API v1
 	supplierRouterV1 := app.Group("/v1/supplier/")
 	addSupplierRoutesV1(supplierRouterV1, *response, supplierHandlers, healthHandlers)
+}
+
+// AddStoreApiRoutes добавляет роуты к внутреннему серверу store
+func AddStoreApiRoutes(app *fiber.App, response *httptools.Responder, storeHandlers *handlers.StoreHandlers,
+	healthHandlers *handlers.HealthHandlers) {
+
+	// версия Store API v1
+	storeRouterV1 := app.Group("/v1/store/")
+	addStoreRoutesV1(storeRouterV1, *response, storeHandlers, healthHandlers)
 }
