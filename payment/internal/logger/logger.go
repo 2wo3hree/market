@@ -1,27 +1,46 @@
 package logger
 
 import (
-	"io"
-
-	"payment/internal/config"
-
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
+
+	"payment/internal/config"
 )
 
-// NewLogger создает новый логгер
-func NewLogger(cfg config.Config, writer io.Writer) *zap.Logger {
-	config := zap.NewProductionEncoderConfig()
-	config.EncodeTime = zapcore.ISO8601TimeEncoder
-	fileEncoder := zapcore.NewJSONEncoder(config)
+const (
+	Debug  = "debug"
+	Info   = "info"
+	Empty  = ""
+	Warn   = "warn"
+	Error  = "error"
+	Dpanic = "dpanic"
+	Panic  = "panic"
+	Fatal  = "fatal"
+)
 
-	core := zapcore.NewTee(
-		zapcore.NewCore(fileEncoder, zapcore.AddSync(writer), zapcore.DebugLevel),
+func NewLogger(conf config.Config, sync zapcore.WriteSyncer) *zap.Logger {
+	levels := map[string]zapcore.Level{
+		Debug:  zapcore.DebugLevel,
+		Info:   zapcore.InfoLevel,
+		Empty:  zapcore.InfoLevel,
+		Warn:   zapcore.WarnLevel,
+		Error:  zapcore.ErrorLevel,
+		Dpanic: zapcore.DPanicLevel,
+		Panic:  zapcore.PanicLevel,
+		Fatal:  zapcore.FatalLevel,
+	}
+
+	zapConf := zap.NewProductionConfig()
+	zapConf.EncoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
+	zapConf.EncoderConfig.EncodeDuration = zapcore.SecondsDurationEncoder
+	atom := zap.NewAtomicLevelAt(levels[conf.LogLevel])
+	zapConf.Level = atom
+	core := zapcore.NewCore(
+		zapcore.NewJSONEncoder(zapConf.EncoderConfig),
+		sync,
+		atom,
 	)
+	logger := zap.New(core)
 
-	logger := zap.New(core, zap.AddCaller(), zap.AddStacktrace(zapcore.ErrorLevel))
-
-	logger.Info("Payment service logger initialized", zap.String("app_name", cfg.AppName))
-
-	return logger
+	return logger.Named(conf.AppName)
 }

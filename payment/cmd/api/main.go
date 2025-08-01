@@ -2,17 +2,19 @@ package main
 
 import (
 	"context"
-	"database/sql"
 	"log"
 	"os"
 
-	_ "github.com/lib/pq"
-	"github.com/market/tools/pkg/configcore"
+	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
 
 	"payment/internal/config"
 	logs "payment/internal/logger"
 	"payment/internal/repository"
 	"payment/internal/server"
+
+	"github.com/market/tools/pkg/configcore"
+	"github.com/market/tools/pkg/dbtools"
 )
 
 func main() {
@@ -23,37 +25,25 @@ func main() {
 	}
 
 	// Создаем логгер
-	logger := logs.NewLogger(cfg, os.Stdout)
+	logger := logs.NewLogger(cfg, zapcore.AddSync(os.Stdout))
 
-	// подключение к БД
-	db, err := sql.Open("postgres", cfg.DatabaseConfig.GetDSN())
+	// инициализация БД
+	db, err := dbtools.NewClient(context.Background(), cfg.DatabaseURI)
 	if err != nil {
-		log.Panic("Failed to connect to database:", err)
-	}
-	defer db.Close()
-
-	// проверка подключения
-	if err := db.Ping(); err != nil {
-		log.Panic("Failed to ping database:", err)
+		logger.Panic("payment db connection error", zap.Error(err))
 	}
 
 	// инициализация репозитория
-	repo := repository.NewPaymentMethodRepository(db)
+	repo := repository.NewPaymentMethodRepository(db, logger)
 
 	// инициализация и запуск gRPC сервера
-	serverConfig := configcore.ServerConfig{
-		ServerType: "grpc",
-		ServerHost: cfg.PaymentServiceConfig.GRPCHost,
-		ServerPort: cfg.PaymentServiceConfig.GRPCPort,
-	}
-
-	grpcServer, err := server.SetServer(repo, serverConfig, logger)
+	serverGrpc, err := server.SetServer(repo, cfg.PaymentServerConfig, logger)
 	if err != nil {
-		log.Panic("Failed to create gRPC server:", err)
+		logger.Panic("set payment grpc server error", zap.Error(err))
 	}
 
-	ctx := context.Background()
-	if err := grpcServer.Serve(ctx, serverConfig); err != nil {
-		log.Panic("Failed to start gRPC server:", err)
+	err = server.Run(cfg.PaymentServerConfig, serverGrpc, logger)
+	if err != nil {
+		logger.Panic("run payment grpc server error", zap.Error(err))
 	}
 }

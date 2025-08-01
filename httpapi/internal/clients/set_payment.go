@@ -24,7 +24,7 @@ func SetPaymentClient(cfg config.PaymentServiceConfig, logger *zap.Logger) (paym
 	defer cancel()
 
 	if cfg.ServerType == "grpc" {
-		_, err := grpc.DialContext(
+		clientConn, err := grpc.DialContext(
 			ctx,
 			rpcPaymentClientAddress(cfg),
 			grpc.WithTransportCredentials(insecure.NewCredentials()),
@@ -37,7 +37,7 @@ func SetPaymentClient(cfg config.PaymentServiceConfig, logger *zap.Logger) (paym
 		logger.Info("payment client started", zap.String("host", cfg.ServerHost),
 			zap.String("port", cfg.ServerPort), zap.String("protocol", cfg.ServerType))
 
-		return payment.NewPaymentMethodService(logger, cfg.HttpReadTimeout, rpcPaymentClientAddress(cfg))
+		return payment.NewPaymentMethodClientGrpc(clientConn, logger), nil
 	}
 
 	return nil, errors.New("unknown client type protocol")

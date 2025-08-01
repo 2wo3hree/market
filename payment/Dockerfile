@@ -25,8 +25,8 @@ FROM alpine:latest
 COPY --from=builder /build/payment/main /main
 COPY --from=builder /build/payment/.env /.env
 
-# Открываем порт 50051
-EXPOSE 50051
+# Открываем порт 50052
+EXPOSE 50052
 
 # Запускаем приложение
 CMD ["/main"] 

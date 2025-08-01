@@ -2,8 +2,10 @@ package rabbitmq
 
 import (
 	"fmt"
+
 	"github.com/streadway/amqp"
-	"go_rpc/task4.3.1.1/api_pubsub/queue"
+
+	"pubsub/queue"
 )
 
 type RabbitMQ struct {

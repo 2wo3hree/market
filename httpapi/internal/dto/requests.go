@@ -83,6 +83,7 @@ type PaymentMethodRequest struct {
 	Type        string `json:"type"`
 	Description string `json:"description"`
 	IsActive    string `json:"is_active"`
+	CreatedBy   int    `json:"created_by"`
 }
 
 // ToModel преобразование структуры запроса в модель

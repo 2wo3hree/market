@@ -11,7 +11,7 @@ type PaymentMethodSearchIn struct {
 	Name        string        `json:"name"`
 	Type        string        `json:"type"`
 	Description string        `json:"description"`
-	IsActive    bool          `json:"is_active"`
+	IsActive    string        `json:"is_active"`
 	OrderBy     string        `json:"order_by"`
 	Limit       int64         `json:"limit"`
 	Offset      int64         `json:"offset"`
@@ -19,12 +19,16 @@ type PaymentMethodSearchIn struct {
 }
 
 func (r *PaymentMethodSearchIn) ToFilter() *PaymentMethodsFilter {
+	isActive := false
+	if r.IsActive == "true" {
+		isActive = true
+	}
 	return &PaymentMethodsFilter{
 		Pagination:  *convert(r.Limit, r.Offset),
 		Name:        r.Name,
 		Type:        r.Type,
 		Description: r.Description,
-		IsActive:    r.IsActive,
+		IsActive:    isActive,
 		OrderBy:     r.OrderBy,
 	}
 }
@@ -49,7 +53,6 @@ func (r *PaymentMethodCreateIn) ToModel() *PaymentMethod {
 		Name:        r.Name,
 		Type:        r.Type,
 		Description: r.Description,
-		IsActive:    true,
 		CreatedBy:   r.CreatedBy,
 	}
 }

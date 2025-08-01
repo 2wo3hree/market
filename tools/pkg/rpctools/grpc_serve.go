@@ -23,37 +23,24 @@ func NewServerGRPC(srv *grpc.Server, logger *zap.Logger) *ServerGRPC {
 }
 
 func (s *ServerGRPC) Serve(ctx context.Context, cfg configcore.ServerConfig) error {
-	chErr := make(chan error, 1)
+	l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
+	if err != nil {
+		s.logger.Error("grpc server register error", zap.Error(err))
+		return err
+	}
 
+	// Запускаем сервер в отдельной горутине, чтобы можно было слушать ctx.Done()
+	srvErr := make(chan error, 1)
 	go func() {
-		l, err := net.Listen("tcp", fmt.Sprintf(":%s", cfg.ServerPort))
-		if err != nil {
-			s.logger.Error("grpc server register error", zap.Error(err))
-			chErr <- err
-			return
-		}
-		defer l.Close()
-
-		// Запускаем gRPC сервер в горутине
-		go func() {
-			err = s.srv.Serve(l)
-			if err != nil {
-				s.logger.Error("grpc server: serve error", zap.Error(err))
-				chErr <- err
-			}
-		}()
-
-		// Ждем отмены контекста
-		<-ctx.Done()
-		s.logger.Info("grpc server: shutting down gracefully")
-		s.srv.GracefulStop()
+		srvErr <- s.srv.Serve(l)
 	}()
 
 	select {
-	case err := <-chErr:
-		return err
 	case <-ctx.Done():
-		s.logger.Info("grpc server: context canceled")
+		s.logger.Warn("grpc server: context canceled")
+		s.srv.GracefulStop()
 		return ctx.Err()
+	case err := <-srvErr:
+		return err
 	}
 }

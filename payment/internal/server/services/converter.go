@@ -5,10 +5,52 @@ import (
 
 	"payment/internal/model"
 
+	"github.com/market/tools/pkg/helpers"
 	pb "github.com/market/tools/pkg/payment/grpc/gen"
 )
 
+func toPaymentMethodFilter(request *pb.PaymentMethodSearchRequest) *model.PaymentMethodsFilter {
+	return &model.PaymentMethodsFilter{
+		Pagination: helpers.Pagination{
+			Limit:  request.GetLimit(),
+			Offset: request.GetOffset(),
+		},
+		Name:        request.GetName(),
+		Type:        request.GetType(),
+		Description: request.GetDescription(),
+		IsActive:    request.GetIsActive(),
+		OrderBy:     request.GetOrderBy(),
+	}
+}
+
+func toPaymentMethodCreateIn(request *pb.PaymentMethodCreateRequest) *model.PaymentMethod {
+	return &model.PaymentMethod{
+		Name:        request.GetName(),
+		Type:        request.GetType(),
+		Description: request.GetDescription(),
+		IsActive:    true,
+		CreatedBy:   request.GetCreatedBy(),
+	}
+}
+
+func toPaymentMethodUpdateIn(request *pb.PaymentMethodUpdateRequest) *model.PaymentMethod {
+	updatedBy := request.GetUpdatedBy()
+	return &model.PaymentMethod{
+		ID:          request.GetId(),
+		Name:        request.GetName(),
+		Type:        request.GetType(),
+		Description: request.GetDescription(),
+		IsActive:    request.GetIsActive(),
+		UpdatedBy:   &updatedBy,
+	}
+}
+
+// ====================================================================================================================
+
 func convertToSearchResponse(result *[]*model.PaymentMethod) *pb.PaymentMethodSearchResponse {
+	if result == nil {
+		return &pb.PaymentMethodSearchResponse{Data: []*pb.PaymentMethodResponse{}}
+	}
 	data := make([]*pb.PaymentMethodResponse, len(*result))
 	for i, val := range *result {
 		data[i] = &pb.PaymentMethodResponse{

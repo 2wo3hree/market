@@ -30,7 +30,7 @@ func NewPaymentHandlers(decoder godecoder.Decoder, paymentMethodService payment.
 	logger *zap.Logger) *PaymentHandlers {
 	ts := timeout
 	if ts.Seconds() == 0 {
-		ts = DefaultHandlersTimeout
+		ts = tools.DefaultHandlersTimeout
 	}
 	return &PaymentHandlers{
 		Decoder:              decoder,

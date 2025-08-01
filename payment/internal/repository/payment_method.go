@@ -2,174 +2,151 @@ package repository
 
 import (
 	"context"
-	"database/sql"
-	"fmt"
+	"errors"
 	"time"
+
+	"go.uber.org/zap"
+
+	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/market/tools/pkg/dbtools"
+	errorm "github.com/market/tools/pkg/helpers"
+	sq "github.com/n-r-w/squirrel"
 
 	"payment/internal/model"
 )
 
-// PaymentMethodRepositoryImpl реализация репозитория для работы с платежными методами
-type PaymentMethodRepositoryImpl struct {
-	db *sql.DB
+// paymentMethodRepository структура для сущности платежного метода
+type paymentMethodRepository struct {
+	dbtools.TxRepository
+	logger *zap.Logger
 }
 
-// NewPaymentMethodRepository создает новый репозиторий
-func NewPaymentMethodRepository(db *sql.DB) *PaymentMethodRepositoryImpl {
-	return &PaymentMethodRepositoryImpl{db: db}
+// NewPaymentMethodRepository конструктор репозитория сущности
+func NewPaymentMethodRepository(db *pgxpool.Pool, logger *zap.Logger) PaymentMethodRepository {
+	return &paymentMethodRepository{
+		TxRepository: dbtools.NewTxRepository(db),
+		logger:       logger,
+	}
 }
 
-// Search возвращает список платежных методов по фильтру
-func (r *PaymentMethodRepositoryImpl) Search(ctx context.Context) ([]*model.PaymentMethod, error) {
-	query := `
-		SELECT id, name, type, description, is_active, created_at, created_by, 
-		       updated_at, updated_by, deleted_at, deleted_by
-		FROM payment_methods
-		WHERE deleted_at IS NULL
-		ORDER BY id DESC
-	`
+// Search возвращает список найденных по фильтру платежных методов
+func (r *paymentMethodRepository) Search(ctx context.Context, filter *model.PaymentMethodsFilter) ([]*model.PaymentMethod, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
 
-	rows, err := r.db.QueryContext(ctx, query)
+	sqPsql := sq.StatementBuilder.PlaceholderFormat(sq.Dollar)
+
+	selectQuery := sqPsql.Select("id", "name", "type", "description", "is_active", "created_at",
+		"created_by", "updated_at", "updated_by").From("payment_methods").Where(sq.Eq{"deleted_at": nil})
+
+	if filter.Name != "" {
+		selectQuery = selectQuery.Where(sq.Like{"name": "%" + filter.Name + "%"})
+	}
+	if filter.Description != "" {
+		selectQuery = selectQuery.Where(sq.Like{"description": "%" + filter.Description + "%"})
+	}
+	if filter.Type != "" {
+		selectQuery = selectQuery.Where(sq.Like{"type": "%" + filter.Type + "%"})
+	}
+	// фильтруем по is_active только если явно задано (true или false)
+	if filter.IsActive {
+		selectQuery = selectQuery.Where(sq.Eq{"is_active": true})
+	}
+
+	if filter.OrderBy != "" {
+		selectQuery = selectQuery.OrderBy(filter.OrderBy)
+	}
+
+	// добавляем пагинацию в запрос и преобразуем его в sql формат
+	query, args, err := selectQuery.Limit(filter.GetLimit()).Offset(filter.GetOffset()).ToSql()
 	if err != nil {
-		return nil, fmt.Errorf("failed to query payment methods: %w", err)
+		return nil, errorm.Wrap(errorm.StatusDatabaseBuildQueryError, err)
+	}
+
+	rows, err := r.GetDb(ctxDb).Query(ctxDb, query, args...)
+	if err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseMakeQueryError, err)
 	}
 	defer rows.Close()
 
-	var methods []*model.PaymentMethod
+	result := make([]*model.PaymentMethod, 0)
 	for rows.Next() {
-		method := &model.PaymentMethod{}
-		err := rows.Scan(
-			&method.ID,
-			&method.Name,
-			&method.Type,
-			&method.Description,
-			&method.IsActive,
-			&method.CreatedAt,
-			&method.CreatedBy,
-			&method.UpdatedAt,
-			&method.UpdatedBy,
-			&method.DeletedAt,
-			&method.DeletedBy,
-		)
-		if err != nil {
-			return nil, fmt.Errorf("failed to scan payment method: %w", err)
+		item := &model.PaymentMethod{}
+		if err = rows.Scan(&item.ID, &item.Name, &item.Type, &item.Description, &item.IsActive,
+			&item.CreatedAt, &item.CreatedBy, &item.UpdatedAt, &item.UpdatedBy); err != nil {
+			return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 		}
-		methods = append(methods, method)
+		result = append(result, item)
 	}
 
-	return methods, nil
+	return result, nil
 }
 
-// GetByID возвращает платежный метод по ID
-func (r *PaymentMethodRepositoryImpl) GetByID(ctx context.Context, id int64) (*model.PaymentMethod, error) {
-	query := `
-		SELECT id, name, type, description, is_active, created_at, created_by, 
-		       updated_at, updated_by, deleted_at, deleted_by
-		FROM payment_methods
-		WHERE id = $1 AND deleted_at IS NULL
-	`
+// GetByID возвращает платежный метод по идентификатору
+func (r *paymentMethodRepository) GetByID(ctx context.Context, id int64) (*model.PaymentMethod, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
 
-	method := &model.PaymentMethod{}
-	err := r.db.QueryRowContext(ctx, query, id).Scan(
-		&method.ID,
-		&method.Name,
-		&method.Type,
-		&method.Description,
-		&method.IsActive,
-		&method.CreatedAt,
-		&method.CreatedBy,
-		&method.UpdatedAt,
-		&method.UpdatedBy,
-		&method.DeletedAt,
-		&method.DeletedBy,
-	)
-	if err == sql.ErrNoRows {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, fmt.Errorf("failed to get payment method: %w", err)
-	}
+	var item model.PaymentMethod
 
-	return method, nil
+	query := `SELECT id, name, type, description, is_active, created_at, created_by, updated_at, updated_by 
+			FROM payment_methods WHERE id=$1 AND deleted_at IS NULL`
+	if err := r.GetDb(ctxDb).QueryRow(ctxDb, query, id).Scan(&item.ID, &item.Name, &item.Type, &item.Description,
+		&item.IsActive, &item.CreatedAt, &item.CreatedBy, &item.UpdatedAt, &item.UpdatedBy); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, errorm.Wrap(errorm.StatusItemNotFound, err)
+		}
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
+	}
+	r.logger.Info("Db", zap.Any("item", item))
+
+	return &item, nil
 }
 
 // Create создает новый платежный метод
-func (r *PaymentMethodRepositoryImpl) Create(ctx context.Context, method *model.PaymentMethod) error {
-	query := `
-		INSERT INTO payment_methods (name, type, description, is_active, created_at, created_by)
-		VALUES ($1, $2, $3, $4, $5, $6)
-		RETURNING id
-	`
+func (r *paymentMethodRepository) Create(ctx context.Context, item *model.PaymentMethod) (*model.PaymentMethod, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
 
-	err := r.db.QueryRowContext(ctx, query,
-		method.Name,
-		method.Type,
-		method.Description,
-		method.IsActive,
-		time.Now(),
-		method.CreatedBy,
-	).Scan(&method.ID)
-
-	if err != nil {
-		return fmt.Errorf("failed to create payment method: %w", err)
+	query := `INSERT INTO payment_methods(name, type, description, is_active, created_by) 
+		VALUES($1, $2, $3, $4, $5) RETURNING id, created_at`
+	if err := r.GetDb(ctxDb).QueryRow(ctxDb, query, item.Name, item.Type, item.Description, item.IsActive, item.CreatedBy).
+		Scan(&item.ID, &item.CreatedAt); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
-	return nil
+	return item, nil
 }
 
-// Update обновляет платежный метод
-func (r *PaymentMethodRepositoryImpl) Update(ctx context.Context, method *model.PaymentMethod) error {
-	query := `
-		UPDATE payment_methods
-		SET name = $1, type = $2, description = $3, is_active = $4,
-		    updated_at = $5, updated_by = $6
-		WHERE id = $7 AND deleted_at IS NULL
-	`
+// Update редактирует платежный метод
+func (r *paymentMethodRepository) Update(ctx context.Context, item *model.PaymentMethod) (*model.PaymentMethod, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
 
-	result, err := r.db.ExecContext(ctx, query,
-		method.Name,
-		method.Type,
-		method.Description,
-		method.IsActive,
-		time.Now(),
-		method.UpdatedBy,
-		method.ID,
-	)
-	if err != nil {
-		return fmt.Errorf("failed to update payment method: %w", err)
+	query := `UPDATE payment_methods SET name=$1, type=$2, description=$3, is_active=$4,
+		updated_by=$5, updated_at=CURRENT_TIMESTAMP WHERE id=$6 AND deleted_at IS NULL 
+		RETURNING updated_at, created_at, created_by`
+	if err := r.GetDb(ctxDb).QueryRow(ctxDb, query, item.Name, item.Type, item.Description, item.IsActive,
+		item.UpdatedBy, item.ID).Scan(&item.UpdatedAt, &item.CreatedAt, &item.CreatedBy); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
-	rows, err := result.RowsAffected()
-	if err != nil {
-		return fmt.Errorf("failed to get rows affected: %w", err)
-	}
-	if rows == 0 {
-		return fmt.Errorf("payment method not found")
-	}
-
-	return nil
+	return item, nil
 }
 
-// Delete мягко удаляет платежный метод
-func (r *PaymentMethodRepositoryImpl) Delete(ctx context.Context, id int64, deletedBy int64) error {
-	query := `
-		UPDATE payment_methods
-		SET deleted_at = $1, deleted_by = $2
-		WHERE id = $3 AND deleted_at IS NULL
-	`
+// Delete soft удаляет платежный метод
+func (r *paymentMethodRepository) Delete(ctx context.Context, deletedBy, id int64) (*time.Time, error) {
+	ctxDb, cancel := context.WithTimeout(ctx, DefaultRepositoryTimeout)
+	defer cancel()
 
-	result, err := r.db.ExecContext(ctx, query, time.Now(), deletedBy, id)
-	if err != nil {
-		return fmt.Errorf("failed to delete payment method: %w", err)
+	var deletedAt time.Time
+
+	query := `UPDATE payment_methods SET deleted_at=CURRENT_TIMESTAMP, deleted_by=$1 
+		WHERE id=$2 AND deleted_at IS NULL RETURNING deleted_at`
+	if err := r.GetDb(ctxDb).QueryRow(ctxDb, query, deletedBy, id).Scan(&deletedAt); err != nil {
+		return nil, errorm.Wrap(errorm.StatusDatabaseScanRecordError, err)
 	}
 
-	rows, err := result.RowsAffected()
-	if err != nil {
-		return fmt.Errorf("failed to get rows affected: %w", err)
-	}
-	if rows == 0 {
-		return fmt.Errorf("payment method not found")
-	}
-
-	return nil
+	return &deletedAt, nil
 }

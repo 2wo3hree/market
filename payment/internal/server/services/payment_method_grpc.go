@@ -48,7 +48,7 @@ func (g *PaymentMethodServiceGrpc) SearchGrpc(ctx context.Context, request *pb.P
 		defer close(ch)
 		defer close(chErr)
 
-		result, err := g.repo.Search(ctxRepo)
+		result, err := g.repo.Search(ctxRepo, toPaymentMethodFilter(request))
 		if err != nil {
 			chErr <- err
 			return
@@ -112,21 +112,13 @@ func (g *PaymentMethodServiceGrpc) CreateGrpc(ctx context.Context, request *pb.P
 		defer close(ch)
 		defer close(chErr)
 
-		method := &model.PaymentMethod{
-			Name:        request.GetName(),
-			Type:        request.GetType(),
-			Description: request.GetDescription(),
-			IsActive:    true,
-			CreatedBy:   request.GetCreatedBy(),
-		}
-
-		err := g.repo.Create(ctxRepo, method)
+		result, err := g.repo.Create(ctxRepo, toPaymentMethodCreateIn(request))
 		if err != nil {
 			chErr <- err
 			return
 		}
 
-		ch <- method
+		ch <- result
 		return
 	}()
 
@@ -152,22 +144,13 @@ func (g *PaymentMethodServiceGrpc) UpdateGrpc(ctx context.Context, request *pb.P
 		defer close(ch)
 		defer close(chErr)
 
-		method := &model.PaymentMethod{
-			ID:          request.GetId(),
-			Name:        request.GetName(),
-			Type:        request.GetType(),
-			Description: request.GetDescription(),
-			IsActive:    request.GetIsActive(),
-			UpdatedBy:   &request.UpdatedBy,
-		}
-
-		err := g.repo.Update(ctxRepo, method)
+		result, err := g.repo.Update(ctxRepo, toPaymentMethodUpdateIn(request))
 		if err != nil {
 			chErr <- err
 			return
 		}
 
-		ch <- method
+		ch <- result
 		return
 	}()
 
@@ -193,14 +176,13 @@ func (g *PaymentMethodServiceGrpc) DeleteGrpc(ctx context.Context, request *pb.P
 		defer close(ch)
 		defer close(chErr)
 
-		err := g.repo.Delete(ctxRepo, request.GetId(), request.GetDeletedBy())
+		result, err := g.repo.Delete(ctxRepo, request.GetDeletedBy(), request.GetId())
 		if err != nil {
 			chErr <- err
 			return
 		}
 
-		now := time.Now()
-		ch <- &now
+		ch <- result
 		return
 	}()
 
