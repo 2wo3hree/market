@@ -4,7 +4,30 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="03299a52-36ba-4268-9b35-d7e6a75206dd" name="Changes" comment="" />
+    <list default="true" id="03299a52-36ba-4268-9b35-d7e6a75206dd" name="Changes" comment="change README.md">
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/httpRequests/http-client.cookies" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/httpRequests/http-client.cookies" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/httpRequests/http-requests-log.http" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/httpRequests/http-requests-log.http" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/auth/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/auth/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/httpapi/internal/server/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/httpapi/internal/server/server.go" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/orders/.env" beforeDir="false" afterPath="$PROJECT_DIR$/orders/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/orders/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/orders/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/orders/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/orders/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/payment/.env" beforeDir="false" afterPath="$PROJECT_DIR$/payment/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/payment/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/payment/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/store/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/store/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/store/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/store/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/supplier/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/supplier/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/supplier/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/supplier/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/warehouse/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/warehouse/go.mod" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/warehouse/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/warehouse/go.sum" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -27,6 +50,11 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="HttpClientSelectedEnvironments">
+    <file url="file://$PROJECT_DIR$/requests/supplier.http" environment="local" />
+    <file url="file://$PROJECT_DIR$/requests/store.http" environment="local" />
+    <file url="file://$PROJECT_DIR$/requests/payment.http" environment="local" />
+  </component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
   &quot;isMigrated&quot;: true
@@ -39,49 +67,67 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "HTTP Request.All in catalog.executor": "Run",
-    "HTTP Request.catalog | Create category.executor": "Run",
-    "HTTP Request.catalog | Item category.executor": "Run",
-    "HTTP Request.catalog | Update is_archive category#2.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.go.formatter.settings.were.checked": "true",
-    "RunOnceActivity.go.migrated.go.modules.settings": "true",
-    "RunOnceActivity.go.modules.go.list.on.any.changes.was.set": "true",
-    "go.import.settings.migrated": "true",
-    "go.sdk.automatically.set": "true",
-    "last_opened_file_path": "/Users/konstantingoncarov/Desktop/market2/market_system_2",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;HTTP Request.All in catalog.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.catalog | Create category.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.catalog | Item category.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.catalog | Update is_archive category#2.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.payment | Create ppayment.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.payment | Delete item payment.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.payment | Item payment.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.payment | Search payment castom filter.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.payment | Update item payment.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.payment | Update type payment.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.formatter.settings.were.checked&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.migrated.go.modules.settings&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.go.modules.go.list.on.any.changes.was.set&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;MAR2-7&quot;,
+    &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
+    &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;//wsl.localhost/Ubuntu/home/olga/dop/market_system_2/catalog&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;rest.client.default.execution.environment&quot;: &quot;local&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "postgresql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
     ]
   }
-}]]></component>
-  <component name="RunManager" selected="HTTP Request.catalog | Create category">
-    <configuration name="All in catalog" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" path="$PROJECT_DIR$/requests/catalog.http">
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="\\wsl.localhost\Ubuntu\home\olga\dop\market_system_2\catalog" />
+      <recent name="\\wsl.localhost\Ubuntu\home\olga\dop\market_system_2\requests" />
+    </key>
+  </component>
+  <component name="RunManager" selected="HTTP Request.payment | Item payment">
+    <configuration name="payment | Delete item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Delete item payment" index="8" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="catalog | Create category" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/catalog.http" index="5" requestIdentifier="Create category" runType="Run single request">
+    <configuration name="payment | Item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Item payment" index="2" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="catalog | Item category" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/catalog.http" requestIdentifier="Item category" runType="Run single request">
+    <configuration name="payment | Search payment castom filter" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Search payment castom filter" index="3" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="catalog | Update is_archive category#2" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/catalog.http" index="11" requestIdentifier="Update is_archive category#2" runType="Run single request">
+    <configuration name="payment | Update item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Update item payment" index="7" runType="Run single request">
+      <method v="2" />
+    </configuration>
+    <configuration name="payment | Update type payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Update type payment" index="5" runType="Run single request">
       <method v="2" />
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="HTTP Request.catalog | Create category" />
-        <item itemvalue="HTTP Request.catalog | Update is_archive category#2" />
-        <item itemvalue="HTTP Request.All in catalog" />
-        <item itemvalue="HTTP Request.catalog | Item category" />
+        <item itemvalue="HTTP Request.payment | Item payment" />
+        <item itemvalue="HTTP Request.payment | Delete item payment" />
+        <item itemvalue="HTTP Request.payment | Update item payment" />
+        <item itemvalue="HTTP Request.payment | Update type payment" />
+        <item itemvalue="HTTP Request.payment | Search payment castom filter" />
       </list>
     </recent_temporary>
   </component>
@@ -119,6 +165,10 @@
         </entry>
       </map>
     </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="change README.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="change README.md" />
   </component>
   <component name="VgoProject">
     <settings-migrated>true</settings-migrated>
