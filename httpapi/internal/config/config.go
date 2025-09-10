@@ -18,6 +18,7 @@ type Config struct {
 	WarehouseServiceConfig WarehouseServiceConfig
 	SupplierServiceConfig  SupplierServiceConfig
 	StoreServiceConfig     StoreServiceConfig
+	PaymentServiceConfig   PaymentServiceConfig
 
 	LogLevel              string `envconfig:"LOG_LEVEL" default:"info"`
 	ObservabilitySettings configcore.Observer
@@ -31,6 +32,13 @@ type CatalogServiceConfig struct {
 	HttpWriteTimeout time.Duration `envconfig:"HTTP_WRITE_TIMEOUT" default:"10s"`
 	HttpIdleTimeout  time.Duration `envconfig:"HTTP_IDLE_TIMEOUT" default:"1000s"`
 }
+
+type PaymentServiceConfig struct {
+	ServerHost string `envconfig:"PAYMENT_SERVER_HOST"`
+	ServerPort string `envconfig:"PAYMENT_SERVER_PORT"`
+	ServerType string `envconfig:"PAYMENT_SERVER_TYPE" default:"grpc"`
+}
+
 type OrderServiceConfig struct {
 	ServerHost string `envconfig:"ORDER_SERVER_HOST"`
 	ServerPort string `envconfig:"ORDER_SERVER_PORT"`

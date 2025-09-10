@@ -5,6 +5,7 @@ import (
 	"httpapi/internal/clients/service/catalog"
 
 	"httpapi/internal/clients/service/orders"
+	"httpapi/internal/clients/service/payment"
 	"httpapi/internal/clients/service/stores"
 	"httpapi/internal/clients/service/supplier"
 	"httpapi/internal/clients/service/warehouse"
@@ -17,14 +18,15 @@ type ServicesClients struct {
 	catalogHealth    catalog.HealthServices
 	orderClient      orders.OrderServiceGRPC
 
-	warehouse       warehouse.WarehouseServices
-	warehouseHealth warehouse.HealthServices
-	authUser        auth.UserServices
-	authHealth      auth.HealthServices
-	supplier        supplier.SupplierServices
-	supplierHealth  supplier.SupplierHealthServices
-	store           stores.StoreServices
-	storeHealth     stores.HealthServices
+	warehouse            warehouse.WarehouseServices
+	warehouseHealth      warehouse.HealthServices
+	authUser             auth.UserServices
+	authHealth           auth.HealthServices
+	supplier             supplier.SupplierServices
+	supplierHealth       supplier.SupplierHealthServices
+	store                stores.StoreServices
+	storeHealth          stores.HealthServices
+	paymentMethodService payment.PaymentMethodServiceInterface
 }
 
 // NewServicesClients - создает экземпляр клиентов сервисов
@@ -52,6 +54,28 @@ func (g *ServicesClients) GetAttributeService() catalog.AttributeServices {
 
 // -------------------------------------------
 
+// SetHealthService установка сервиса проверки здоровья
+func (s *ServicesClients) SetHealthService(service catalog.HealthServices) {
+	s.catalogHealth = service
+}
+
+// GetHealthService получение сервиса проверки здоровья
+func (s *ServicesClients) GetHealthService() catalog.HealthServices {
+	return s.catalogHealth
+}
+
+// -------------------------------------------
+
+// SetPaymentMethodService установка сервиса методов платежей
+func (s *ServicesClients) SetPaymentMethodService(service payment.PaymentMethodServiceInterface) {
+	s.paymentMethodService = service
+}
+
+// GetPaymentMethodService получение сервиса методов платежей
+func (s *ServicesClients) GetPaymentMethodService() payment.PaymentMethodServiceInterface {
+	return s.paymentMethodService
+}
+
 // SetAuthService - устанавливает клиент сервиса пользователей
 func (g *ServicesClients) SetAuthService(auth auth.UserServices) {
 	g.authUser = auth
@@ -63,22 +87,6 @@ func (g *ServicesClients) GetAuthService() auth.UserServices {
 }
 
 // -------------------------------------------
-
-// SetHealthService - устанавливает клиент сервиса проверки работоспособности сервиса каталога
-func (g *ServicesClients) SetHealthService(health catalog.HealthServices) {
-	if health == nil {
-		return
-	}
-	g.catalogHealth = health
-}
-
-// GetHealthService - возвращает клиент сервиса проверки работоспособности сервиса каталога
-func (g *ServicesClients) GetHealthService() catalog.HealthServices {
-	if g.catalogHealth != nil {
-		return g.catalogHealth
-	}
-	return nil
-}
 
 // ----------------------------
 func (g *ServicesClients) SetOrderService(orders orders.OrderServiceGRPC) {

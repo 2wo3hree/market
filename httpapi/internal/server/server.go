@@ -98,3 +98,11 @@ func AddStoreApiRoutes(app *fiber.App, response *httptools.Responder, storeHandl
 	storeRouterV1 := app.Group("/v1/store/")
 	addStoreRoutesV1(storeRouterV1, *response, storeHandlers, healthHandlers)
 }
+
+// AddPaymentApiRoutes добавляет роуты к внутреннему серверу payment
+func AddPaymentApiRoutes(app *fiber.App, response *httptools.Responder, paymentHandlers *handlers.PaymentHandlers, logger *zap.Logger) {
+
+	// версия Payment API v1
+	paymentRouterV1 := app.Group("/v1/payment/")
+	addPaymentRoutesV1(paymentRouterV1, *response, paymentHandlers)
+}

@@ -4,6 +4,7 @@ import (
 	"time"
 
 	pb "github.com/market/tools/pkg/catalog/grpc/gen"
+	paymentpb "github.com/market/tools/pkg/payment/grpc/gen"
 )
 
 // CategorySearchOut ответ со списком категорий / подкатегорий товаров
@@ -110,7 +111,98 @@ func ConvertToCategoryDeleteOut(res *pb.CategoryDeleteResponse) *CategoryDeleteO
 	}
 }
 
-// ================================================
+// PaymentMethodSearchOut ответ со списком методов платежей
+type PaymentMethodSearchOut struct {
+	Data []*PaymentMethodOut `json:"data"`
+}
+
+// PaymentMethodOut ответ с методом платежа
+type PaymentMethodOut struct {
+	Id          int64      `json:"id"`
+	Name        string     `json:"name"`
+	Type        string     `json:"type"`
+	Description string     `json:"description"`
+	IsActive    bool       `json:"is_active"`
+	CreatedAt   time.Time  `json:"created_at"`
+	CreatedBy   int        `json:"created_by"`
+	UpdatedAt   *time.Time `json:"updated_at"`
+	UpdatedBy   int        `json:"updated_by"`
+}
+
+// PaymentMethodDeleteOut ответ на удаление метода платежа
+type PaymentMethodDeleteOut struct {
+	Time *time.Time `json:"time"`
+}
+
+func ConvertToPaymentMethodSearchOut(res *paymentpb.PaymentMethodSearchResponse) *PaymentMethodSearchOut {
+	if res == nil {
+		return nil
+	}
+	items := make([]*PaymentMethodOut, 0, len(res.GetData()))
+
+	for _, data := range res.Data {
+		createdAt, _ := time.Parse(time.RFC3339, data.GetCreatedAt())
+		var updatedAt *time.Time
+		if data.GetUpdatedAt() != "" {
+			t, _ := time.Parse(time.RFC3339, data.GetUpdatedAt())
+			updatedAt = &t
+		}
+
+		item := &PaymentMethodOut{
+			Id:          data.GetId(),
+			Name:        data.GetName(),
+			Type:        data.GetType(),
+			Description: data.GetDescription(),
+			IsActive:    data.GetIsActive(),
+			CreatedAt:   createdAt,
+			CreatedBy:   int(data.GetCreatedBy()),
+			UpdatedAt:   updatedAt,
+			UpdatedBy:   int(data.GetUpdatedBy()),
+		}
+		items = append(items, item)
+	}
+
+	return &PaymentMethodSearchOut{
+		Data: items,
+	}
+}
+
+func ConvertToPaymentMethodOut(res *paymentpb.PaymentMethodResponse) *PaymentMethodOut {
+	if res == nil {
+		return nil
+	}
+
+	createdAt, _ := time.Parse(time.RFC3339, res.GetCreatedAt())
+	var updatedAt *time.Time
+	if res.GetUpdatedAt() != "" {
+		t, _ := time.Parse(time.RFC3339, res.GetUpdatedAt())
+		updatedAt = &t
+	}
+
+	item := &PaymentMethodOut{
+		Id:          res.GetId(),
+		Name:        res.GetName(),
+		Type:        res.GetType(),
+		Description: res.GetDescription(),
+		IsActive:    res.GetIsActive(),
+		CreatedAt:   createdAt,
+		CreatedBy:   int(res.GetCreatedBy()),
+		UpdatedAt:   updatedAt,
+		UpdatedBy:   int(res.GetUpdatedBy()),
+	}
+
+	return item
+}
+
+func ConvertToPaymentMethodDeleteOut(res *paymentpb.PaymentMethodDeleteResponse) *PaymentMethodDeleteOut {
+	if res == nil {
+		return nil
+	}
+	deletedAt, _ := time.Parse(time.RFC3339, res.GetTime())
+	return &PaymentMethodDeleteOut{
+		Time: &deletedAt,
+	}
+}
 
 // UserSearchOut - response with a list of users
 type UserSearchOut struct {

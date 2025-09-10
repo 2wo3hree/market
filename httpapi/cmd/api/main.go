@@ -1,3 +1,25 @@
+// Market System HTTP API
+//
+//	@title			Market System API
+//	@version		1.0
+//	@description	HTTP API для Market System - микросервисной системы интернет-магазина
+//	@termsOfService	http://swagger.io/terms/
+//
+//	@contact.name	API Support
+//	@contact.url	http://www.swagger.io/support
+//	@contact.email	support@swagger.io
+//
+//	@license.name	MIT
+//	@license.url	https://opensource.org/licenses/MIT
+//
+//	@host		127.0.0.1:8080
+//	@BasePath	/
+//	@schemes	http
+//
+//	@securityDefinitions.basic	BasicAuth
+//
+//	@externalDocs.description	OpenAPI
+//	@externalDocs.url			https://swagger.io/resources/open-api/
 package main
 
 import (
@@ -43,7 +65,9 @@ func main() {
 		// set rpc/grpc client for catalog
 		catalogClient, healthClient, err := clients.SetCatalogClient(cfg.CatalogServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+			logger.Warn("Can't connect to catalog server, catalog routes will be disabled",
+				zap.Error(err))
+			return
 		}
 		servicesClients.SetCatalogService(catalogClient)
 		servicesClients.SetHealthService(healthClient)
@@ -60,7 +84,9 @@ func main() {
 
 		authClient, authHealthClient, err := clients.SetAuthClient(cfg.AuthServiceConfig, logger)
 		if err != nil {
-			log.Panic("can't start rpc/grpc clients for connect auth server", err)
+			logger.Warn("Can't connect to auth server, auth routes will be disabled",
+				zap.Error(err))
+			return
 		}
 
 		servicesClients.SetAuthService(authClient)
@@ -72,7 +98,9 @@ func main() {
 
 		warehouseClient, healthClientWarehouse, err := clients.SetWarehouseClient(cfg.WarehouseServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect warehouse server", err)
+			logger.Warn("Can't connect to warehouse server, warehouse routes will be disabled",
+				zap.Error(err))
+			return
 		}
 
 		servicesClients.SetWarehouseService(warehouseClient)
@@ -91,7 +119,9 @@ func main() {
 		// set rpc/grpc client for supplier
 		supplierClient, supplierHealthClient, err := clients.SetSupplierClient(cfg.SupplierServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect supplier server", err)
+			logger.Warn("Can't connect to supplier server, supplier routes will be disabled",
+				zap.Error(err))
+			return
 		}
 
 		servicesClients.SetSupplierService(supplierClient)
@@ -104,7 +134,9 @@ func main() {
 		// set rpc/grpc client
 		orderClient, err := clients.SetOrderClient(cfg.OrderServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect catalog server", err)
+			logger.Warn("Can't connect to order server, order routes will be disabled",
+				zap.Error(err))
+			return
 		}
 		servicesClients.SetOrderService(orderClient)
 	}()
@@ -115,11 +147,28 @@ func main() {
 		// set rpc/grpc client for store
 		storeClient, storeHealthClient, err := clients.SetStoreClient(cfg.StoreServiceConfig, logger)
 		if err != nil {
-			log.Panic("Can't start rpc/grpc clients for connect store server", err)
+			logger.Warn("Can't connect to store server, store routes will be disabled",
+				zap.Error(err))
+			return
 		}
 
 		servicesClients.SetStoreService(storeClient)
 		servicesClients.SetStoreHealthService(storeHealthClient)
+	}()
+
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+
+		// set payment client
+		paymentClient, err := clients.SetPaymentClient(cfg.PaymentServiceConfig, logger)
+		if err != nil {
+			logger.Warn("Can't connect to payment server, payment routes will be disabled",
+				zap.Error(err))
+			return
+		}
+
+		servicesClients.SetPaymentMethodService(paymentClient)
 	}()
 	wg.Wait()
 
@@ -136,6 +185,9 @@ func main() {
 
 	// инициализация handlers
 	timeoutWrite := cfg.CatalogServiceConfig.HttpWriteTimeout
+
+	// инициализация payment service и handlers
+	paymentHandler := handlers.NewPaymentHandlers(decoder, servicesClients.GetPaymentMethodService(), timeoutWrite, logger)
 	catalogHandler := handlers.NewCatalogHandlers(decoder, servicesClients.GetCatalogService(), timeoutWrite, logger)
 	attributeHandler := handlers.NewAttributeHandlers(decoder, servicesClients.GetAttributeService(), timeoutWrite, logger)
 	healthHandler := handlers.NewHealthHandlers(servicesClients.GetHealthService(), servicesClients.GetAuthHealthService(),
@@ -180,6 +232,7 @@ func main() {
 	server.AddAuthApiRoutes(webServer, &responder, authHandler, healthHandler)
 	server.AddWarehouseApiRoutes(webServer, &responder, warehouseHandler, healthHandler)
 	server.AddStoreApiRoutes(webServer, &responder, storeHandler, healthHandler)
+	server.AddPaymentApiRoutes(webServer, &responder, paymentHandler, logger)
 
 	// запуск публичного web-сервера
 	addr := fmt.Sprintf("%s:%s", cfg.HttpApiServerConfig.ServerHost, cfg.HttpApiServerConfig.ServerPort)

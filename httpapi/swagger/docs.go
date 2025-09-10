@@ -9,7 +9,16 @@ const docTemplate = `{
     "info": {
         "description": "{{escape .Description}}",
         "title": "{{.Title}}",
-        "contact": {},
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "url": "http://www.swagger.io/support",
+            "email": "support@swagger.io"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
         "version": "{{.Version}}"
     },
     "host": "{{.Host}}",
@@ -60,7 +69,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.UserRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.UserRequest"
                         }
                     }
                 ],
@@ -68,7 +77,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.UserResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.UserResponse"
                         }
                     },
                     "400": {
@@ -113,7 +122,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.SearchUsersRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.SearchUsersRequest"
                         }
                     }
                 ],
@@ -121,7 +130,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.UsersResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.UsersResponse"
                         }
                     },
                     "400": {
@@ -172,7 +181,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.UserResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.UserResponse"
                         }
                     },
                     "400": {
@@ -222,7 +231,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.UserRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.UserRequest"
                         }
                     }
                 ],
@@ -230,7 +239,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.UserResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.UserResponse"
                         }
                     },
                     "400": {
@@ -324,7 +333,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.AttributeRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.AttributeRequest"
                         }
                     }
                 ],
@@ -332,7 +341,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dto.AttributeResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.AttributeResponse"
                         }
                     },
                     "400": {
@@ -377,7 +386,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.AttributeSearchRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.AttributeSearchRequest"
                         }
                     }
                 ],
@@ -385,7 +394,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dto.Attributes"
+                            "$ref": "#/definitions/httpapi_internal_dto.Attributes"
                         }
                     },
                     "400": {
@@ -436,7 +445,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dto.AttributeResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.AttributeResponse"
                         }
                     },
                     "400": {
@@ -486,7 +495,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.AttributeUpdateRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.AttributeUpdateRequest"
                         }
                     }
                 ],
@@ -494,7 +503,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dto.AttributeResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.AttributeResponse"
                         }
                     },
                     "400": {
@@ -588,7 +597,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.CategoryRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.CategoryRequest"
                         }
                     }
                 ],
@@ -596,7 +605,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.CategoryResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.CategoryResponse"
                         }
                     },
                     "400": {
@@ -641,7 +650,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.SearchCategoriesRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.SearchCategoriesRequest"
                         }
                     }
                 ],
@@ -651,7 +660,7 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/dto.Category"
+                                "$ref": "#/definitions/httpapi_internal_dto.Category"
                             }
                         }
                     },
@@ -703,7 +712,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.CategoryResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.CategoryResponse"
                         }
                     },
                     "400": {
@@ -753,7 +762,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.CategoryRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.CategoryRequest"
                         }
                     }
                 ],
@@ -761,7 +770,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.CategoryResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.CategoryResponse"
                         }
                     },
                     "400": {
@@ -879,7 +888,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/order.OrderCrtUpdRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrderCrtUpdRequest"
                         }
                     }
                 ],
@@ -887,7 +896,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/order.OrderResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrderResponse"
                         }
                     },
                     "400": {
@@ -932,7 +941,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/order.OrderSearchRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrderSearchRequest"
                         }
                     }
                 ],
@@ -940,7 +949,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/order.OrdersResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrdersResponse"
                         }
                     },
                     "400": {
@@ -991,7 +1000,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/order.OrderResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrderResponse"
                         }
                     },
                     "400": {
@@ -1041,7 +1050,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/order.OrderCrtUpdRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrderCrtUpdRequest"
                         }
                     }
                 ],
@@ -1049,7 +1058,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/order.OrderResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_order.OrderResponse"
                         }
                     },
                     "400": {
@@ -1122,6 +1131,273 @@ const docTemplate = `{
                 }
             }
         },
+        "/v1/payment/method": {
+            "put": {
+                "description": "запрос на создание нового метода платежа",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentMethod"
+                ],
+                "summary": "создание нового метода платежа",
+                "operationId": "payment-method-create",
+                "parameters": [
+                    {
+                        "description": "payment method info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/httpapi_internal_dto.PaymentMethodRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httpapi_internal_dto.PaymentMethod"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/payment/method/search/": {
+            "post": {
+                "description": "запрос на поиск методов платежей",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentMethod"
+                ],
+                "summary": "возвращает список методов платежей",
+                "operationId": "payment-method-search",
+                "parameters": [
+                    {
+                        "description": "request filter",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/httpapi_internal_dto.SearchPaymentMethodsRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/httpapi_internal_dto.PaymentMethod"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/payment/method/{id}": {
+            "get": {
+                "description": "запрос на получение объекта метода платежа по идентификатору",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentMethod"
+                ],
+                "summary": "возвращает метод платежа по идентификатору",
+                "operationId": "payment-method-item",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "payment method id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httpapi_internal_dto.PaymentMethod"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "description": "запрос на обновление метода платежа",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentMethod"
+                ],
+                "summary": "обновление метода платежа",
+                "operationId": "payment-method-update",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "payment method id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "payment method info",
+                        "name": "req",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/httpapi_internal_dto.PaymentMethodRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httpapi_internal_dto.PaymentMethod"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "запрос обновление информации об удалении метода платежа",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "PaymentMethod"
+                ],
+                "summary": "обновляет информацию об удалении метода платежа",
+                "operationId": "payment-method-delete",
+                "parameters": [
+                    {
+                        "type": "integer",
+                        "description": "payment method id",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.SuccessResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad request",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "404": {
+                        "description": "Not found",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal error",
+                        "schema": {
+                            "$ref": "#/definitions/httptools.Response"
+                        }
+                    }
+                }
+            }
+        },
         "/v1/store/": {
             "put": {
                 "description": "запрос на создание нового магазина",
@@ -1143,7 +1419,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/store.StoreRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.StoreRequest"
                         }
                     }
                 ],
@@ -1151,7 +1427,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/store.StoreResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.StoreResponse"
                         }
                     },
                     "400": {
@@ -1220,7 +1496,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/store.SearchStoreRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.SearchStoreRequest"
                         }
                     }
                 ],
@@ -1228,7 +1504,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/store.StoresResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.StoresResponse"
                         }
                     },
                     "400": {
@@ -1279,7 +1555,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/store.StoreResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.StoreResponse"
                         }
                     },
                     "400": {
@@ -1329,7 +1605,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/store.StoreRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.StoreRequest"
                         }
                     }
                 ],
@@ -1337,7 +1613,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/store.StoreResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_store.StoreResponse"
                         }
                     },
                     "400": {
@@ -1431,7 +1707,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/supplier.SupplierRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierRequest"
                         }
                     }
                 ],
@@ -1439,7 +1715,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/supplier.SupplierResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierResponse"
                         }
                     },
                     "400": {
@@ -1508,7 +1784,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/supplier.SearchSupplierRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SearchSupplierRequest"
                         }
                     }
                 ],
@@ -1516,7 +1792,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/supplier.SuppliersResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SuppliersResponse"
                         }
                     },
                     "400": {
@@ -1567,7 +1843,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/supplier.SupplierResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierResponse"
                         }
                     },
                     "400": {
@@ -1617,7 +1893,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/supplier.SupplierRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierRequest"
                         }
                     }
                 ],
@@ -1625,7 +1901,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/supplier.SupplierResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierResponse"
                         }
                     },
                     "400": {
@@ -1719,7 +1995,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.WarehouseRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.WarehouseRequest"
                         }
                     }
                 ],
@@ -1727,7 +2003,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.WarehouseResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.WarehouseResponse"
                         }
                     },
                     "400": {
@@ -1796,7 +2072,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.SearchWarehousesRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.SearchWarehousesRequest"
                         }
                     }
                 ],
@@ -1806,7 +2082,7 @@ const docTemplate = `{
                         "schema": {
                             "type": "array",
                             "items": {
-                                "$ref": "#/definitions/dto.Warehouse"
+                                "$ref": "#/definitions/httpapi_internal_dto.Warehouse"
                             }
                         }
                     },
@@ -1858,7 +2134,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.WarehouseResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.WarehouseResponse"
                         }
                     },
                     "400": {
@@ -1908,7 +2184,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dto.WarehouseRequest"
+                            "$ref": "#/definitions/httpapi_internal_dto.WarehouseRequest"
                         }
                     }
                 ],
@@ -1916,7 +2192,7 @@ const docTemplate = `{
                     "200": {
                         "description": "Success",
                         "schema": {
-                            "$ref": "#/definitions/dto.WarehouseResponse"
+                            "$ref": "#/definitions/httpapi_internal_dto.WarehouseResponse"
                         }
                     },
                     "400": {
@@ -1991,7 +2267,7 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "dto.Attribute": {
+        "httpapi_internal_dto.Attribute": {
             "type": "object",
             "properties": {
                 "id": {
@@ -2005,7 +2281,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.AttributeRequest": {
+        "httpapi_internal_dto.AttributeRequest": {
             "type": "object",
             "properties": {
                 "name": {
@@ -2016,15 +2292,15 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.AttributeResponse": {
+        "httpapi_internal_dto.AttributeResponse": {
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/dto.Attribute"
+                    "$ref": "#/definitions/httpapi_internal_dto.Attribute"
                 }
             }
         },
-        "dto.AttributeSearchRequest": {
+        "httpapi_internal_dto.AttributeSearchRequest": {
             "type": "object",
             "properties": {
                 "limit": {
@@ -2044,7 +2320,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.AttributeUpdateRequest": {
+        "httpapi_internal_dto.AttributeUpdateRequest": {
             "type": "object",
             "properties": {
                 "name": {
@@ -2055,18 +2331,18 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.Attributes": {
+        "httpapi_internal_dto.Attributes": {
             "type": "object",
             "properties": {
                 "data": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/dto.Attribute"
+                        "$ref": "#/definitions/httpapi_internal_dto.Attribute"
                     }
                 }
             }
         },
-        "dto.Category": {
+        "httpapi_internal_dto.Category": {
             "type": "object",
             "properties": {
                 "created_at": {
@@ -2098,7 +2374,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.CategoryRequest": {
+        "httpapi_internal_dto.CategoryRequest": {
             "type": "object",
             "properties": {
                 "description": {
@@ -2115,18 +2391,70 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.CategoryResponse": {
+        "httpapi_internal_dto.CategoryResponse": {
             "type": "object",
             "properties": {
                 "details": {
                     "$ref": "#/definitions/httptools.Details"
                 },
                 "item": {
-                    "$ref": "#/definitions/dto.Category"
+                    "$ref": "#/definitions/httpapi_internal_dto.Category"
                 }
             }
         },
-        "dto.SearchCategoriesRequest": {
+        "httpapi_internal_dto.PaymentMethod": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "created_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "is_active": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "updated_at": {
+                    "type": "string"
+                },
+                "updated_by": {
+                    "type": "integer"
+                }
+            }
+        },
+        "httpapi_internal_dto.PaymentMethodRequest": {
+            "type": "object",
+            "properties": {
+                "created_by": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "is_active": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "httpapi_internal_dto.SearchCategoriesRequest": {
             "type": "object",
             "properties": {
                 "description": {
@@ -2152,7 +2480,33 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.SearchUsersRequest": {
+        "httpapi_internal_dto.SearchPaymentMethodsRequest": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "is_active": {
+                    "type": "string"
+                },
+                "limit": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "offset": {
+                    "type": "integer"
+                },
+                "order_by": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "httpapi_internal_dto.SearchUsersRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2208,7 +2562,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.SearchWarehousesRequest": {
+        "httpapi_internal_dto.SearchWarehousesRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2243,7 +2597,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.User": {
+        "httpapi_internal_dto.User": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2305,7 +2659,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.UserRequest": {
+        "httpapi_internal_dto.UserRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2369,24 +2723,24 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.UserResponse": {
+        "httpapi_internal_dto.UserResponse": {
             "type": "object",
             "properties": {
                 "details": {
                     "$ref": "#/definitions/httptools.Details"
                 },
                 "item": {
-                    "$ref": "#/definitions/dto.User"
+                    "$ref": "#/definitions/httpapi_internal_dto.User"
                 }
             }
         },
-        "dto.UsersResponse": {
+        "httpapi_internal_dto.UsersResponse": {
             "type": "object",
             "properties": {
                 "data": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/dto.User"
+                        "$ref": "#/definitions/httpapi_internal_dto.User"
                     }
                 },
                 "details": {
@@ -2394,7 +2748,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.Warehouse": {
+        "httpapi_internal_dto.Warehouse": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2435,7 +2789,7 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.WarehouseRequest": {
+        "httpapi_internal_dto.WarehouseRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2461,42 +2815,18 @@ const docTemplate = `{
                 }
             }
         },
-        "dto.WarehouseResponse": {
+        "httpapi_internal_dto.WarehouseResponse": {
             "type": "object",
             "properties": {
                 "details": {
                     "$ref": "#/definitions/httptools.Details"
                 },
                 "item": {
-                    "$ref": "#/definitions/dto.Warehouse"
+                    "$ref": "#/definitions/httpapi_internal_dto.Warehouse"
                 }
             }
         },
-        "httptools.Details": {
-            "type": "object",
-            "properties": {
-                "total": {
-                    "type": "integer"
-                }
-            }
-        },
-        "httptools.Response": {
-            "type": "object",
-            "properties": {
-                "message": {
-                    "type": "string"
-                }
-            }
-        },
-        "httptools.SuccessResponse": {
-            "type": "object",
-            "properties": {
-                "success": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "order.Order": {
+        "httpapi_internal_dto_order.Order": {
             "type": "object",
             "properties": {
                 "created_at": {
@@ -2514,7 +2844,7 @@ const docTemplate = `{
                 "orderItem": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/order.OrderItem"
+                        "$ref": "#/definitions/httpapi_internal_dto_order.OrderItem"
                     }
                 },
                 "parent_id": {
@@ -2555,7 +2885,7 @@ const docTemplate = `{
                 }
             }
         },
-        "order.OrderCrtUpdRequest": {
+        "httpapi_internal_dto_order.OrderCrtUpdRequest": {
             "type": "object",
             "properties": {
                 "createBy": {
@@ -2593,7 +2923,7 @@ const docTemplate = `{
                 }
             }
         },
-        "order.OrderItem": {
+        "httpapi_internal_dto_order.OrderItem": {
             "type": "object",
             "properties": {
                 "Idempotency_key": {
@@ -2649,18 +2979,18 @@ const docTemplate = `{
                 }
             }
         },
-        "order.OrderResponse": {
+        "httpapi_internal_dto_order.OrderResponse": {
             "type": "object",
             "properties": {
                 "data": {
-                    "$ref": "#/definitions/order.Order"
+                    "$ref": "#/definitions/httpapi_internal_dto_order.Order"
                 },
                 "deatils": {
                     "$ref": "#/definitions/httptools.Details"
                 }
             }
         },
-        "order.OrderSearchRequest": {
+        "httpapi_internal_dto_order.OrderSearchRequest": {
             "type": "object",
             "properties": {
                 "createFrom": {
@@ -2692,13 +3022,13 @@ const docTemplate = `{
                 }
             }
         },
-        "order.OrdersResponse": {
+        "httpapi_internal_dto_order.OrdersResponse": {
             "type": "object",
             "properties": {
                 "data": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/order.Order"
+                        "$ref": "#/definitions/httpapi_internal_dto_order.Order"
                     }
                 },
                 "details": {
@@ -2706,7 +3036,7 @@ const docTemplate = `{
                 }
             }
         },
-        "store.SearchStoreRequest": {
+        "httpapi_internal_dto_store.SearchStoreRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2741,7 +3071,7 @@ const docTemplate = `{
                 }
             }
         },
-        "store.Store": {
+        "httpapi_internal_dto_store.Store": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2782,36 +3112,10 @@ const docTemplate = `{
                 }
             }
         },
-        "store.StoreRequest": {
-            "type": "object",
-            "properties": {
-                "address": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "lat": {
-                    "type": "string"
-                },
-                "lng": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "phone1": {
-                    "type": "integer"
-                },
-                "phone2": {
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                }
-            }
+        "httpapi_internal_dto_store.StoreRequest": {
+            "type": "object"
         },
-        "store.StoreResponse": {
+        "httpapi_internal_dto_store.StoreResponse": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2852,18 +3156,18 @@ const docTemplate = `{
                 }
             }
         },
-        "store.StoresResponse": {
+        "httpapi_internal_dto_store.StoresResponse": {
             "type": "object",
             "properties": {
                 "data": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/store.Store"
+                        "$ref": "#/definitions/httpapi_internal_dto_store.Store"
                     }
                 }
             }
         },
-        "supplier.SearchSupplierRequest": {
+        "httpapi_internal_dto_supplier.SearchSupplierRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2885,11 +3189,11 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "status": {
-                    "$ref": "#/definitions/supplier.SupplierStatus"
+                    "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierStatus"
                 }
             }
         },
-        "supplier.Supplier": {
+        "httpapi_internal_dto_supplier.Supplier": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2923,7 +3227,7 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "status": {
-                    "$ref": "#/definitions/supplier.SupplierStatus"
+                    "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierStatus"
                 },
                 "updated_at": {
                     "type": "string"
@@ -2933,7 +3237,7 @@ const docTemplate = `{
                 }
             }
         },
-        "supplier.SupplierRequest": {
+        "httpapi_internal_dto_supplier.SupplierRequest": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2961,11 +3265,11 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "status": {
-                    "$ref": "#/definitions/supplier.SupplierStatus"
+                    "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierStatus"
                 }
             }
         },
-        "supplier.SupplierResponse": {
+        "httpapi_internal_dto_supplier.SupplierResponse": {
             "type": "object",
             "properties": {
                 "address": {
@@ -2999,14 +3303,14 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "status": {
-                    "$ref": "#/definitions/supplier.SupplierStatus"
+                    "$ref": "#/definitions/httpapi_internal_dto_supplier.SupplierStatus"
                 },
                 "updated_at": {
                     "type": "string"
                 }
             }
         },
-        "supplier.SupplierStatus": {
+        "httpapi_internal_dto_supplier.SupplierStatus": {
             "type": "integer",
             "enum": [
                 1,
@@ -3019,31 +3323,64 @@ const docTemplate = `{
                 "StatusThreePending"
             ]
         },
-        "supplier.SuppliersResponse": {
+        "httpapi_internal_dto_supplier.SuppliersResponse": {
             "type": "object",
             "properties": {
                 "data": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/supplier.Supplier"
+                        "$ref": "#/definitions/httpapi_internal_dto_supplier.Supplier"
                     }
                 },
                 "details": {
                     "$ref": "#/definitions/httptools.Details"
                 }
             }
+        },
+        "httptools.Details": {
+            "type": "object",
+            "properties": {
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "httptools.Response": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "httptools.SuccessResponse": {
+            "type": "object",
+            "properties": {
+                "success": {
+                    "type": "boolean"
+                }
+            }
         }
+    },
+    "securityDefinitions": {
+        "BasicAuth": {
+            "type": "basic"
+        }
+    },
+    "externalDocs": {
+        "description": "OpenAPI",
+        "url": "https://swagger.io/resources/open-api/"
     }
 }`
 
 // SwaggerInfo holds exported Swagger Info so clients can modify it
 var SwaggerInfo = &swag.Spec{
-	Version:          "",
-	Host:             "",
-	BasePath:         "",
-	Schemes:          []string{},
-	Title:            "",
-	Description:      "",
+	Version:          "1.0",
+	Host:             "127.0.0.1:8080",
+	BasePath:         "/",
+	Schemes:          []string{"http"},
+	Title:            "Market System API",
+	Description:      "HTTP API для Market System - микросервисной системы интернет-магазина",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
 	LeftDelim:        "{{",

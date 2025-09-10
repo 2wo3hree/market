@@ -1,0 +1,254 @@
+GET http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-10T184930.404.json
+
+###
+
+GET http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-10T184841.404.json
+
+###
+
+DELETE http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 0
+
+<> 2025-09-10T184837.200.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+Content-Length: 44
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "type": "cbpay",
+  "description": "bn"
+}
+
+<> 2025-09-10T184759.200.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+Content-Length: 21
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "type": "cbpay"
+}
+
+<> 2025-09-10T184724.200.json
+
+###
+
+POST http://127.0.0.1:8080/v1/payment/method/search
+Content-Type: application/json
+Content-Length: 41
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "first",
+  "type": "paypal"
+}
+
+<> 2025-09-10T184651.200.json
+
+###
+
+GET http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-10T184604.200.json
+
+###
+
+GET http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-10T184558.200.json
+
+###
+
+GET http://127.0.0.1:8080/v1/payment/method/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-10T184551.200.json
+
+###
+
+GET http://127.0.0.1:8080/v1/payment/4
+Content-Type: application/json
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+<> 2025-09-10T184541.404.txt
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method
+Content-Type: application/json
+Content-Length: 64
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "first1",
+  "type": "paypal",
+  "description": "n"
+}
+
+<> 2025-09-10T184505.200.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method
+Content-Type: application/json
+Content-Length: 63
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "first",
+  "type": "paypal",
+  "description": "n"
+}
+
+<> 2025-09-10T184447.500.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method
+Content-Type: application/json
+Content-Length: 63
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "first",
+  "type": "paypal",
+  "description": "n"
+}
+
+<> 2025-09-10T184437.500.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method
+Content-Type: application/json
+Content-Length: 63
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "first",
+  "type": "paypal",
+  "description": "n"
+}
+
+<> 2025-09-10T184429.200.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method
+Content-Type: application/json
+Content-Length: 66
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "type": "paypal",
+  "description": "n",
+  "is_default": true
+}
+
+<> 2025-09-10T184214.500.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method
+Content-Type: application/json
+Content-Length: 62
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "type": "paypal",
+  "details": "n",
+  "is_default": true
+}
+
+<> 2025-09-10T184053.500.json
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/method/create
+Content-Type: application/json
+Content-Length: 62
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "type": "paypal",
+  "details": "n",
+  "is_default": true
+}
+
+<> 2025-09-10T184038.404.txt
+
+###
+
+PUT http://127.0.0.1:8080/v1/payment/create
+Content-Type: application/json
+Content-Length: 62
+User-Agent: IntelliJ HTTP Client/GoLand 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "type": "paypal",
+  "details": "n",
+  "is_default": true
+}
+
+<> 2025-09-10T183915.404.txt
+
+###
+

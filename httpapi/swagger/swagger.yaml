@@ -1,5 +1,6 @@
+basePath: /
 definitions:
-  dto.Attribute:
+  httpapi_internal_dto.Attribute:
     properties:
       id:
         type: integer
@@ -8,19 +9,19 @@ definitions:
       value:
         type: string
     type: object
-  dto.AttributeRequest:
+  httpapi_internal_dto.AttributeRequest:
     properties:
       name:
         type: string
       value:
         type: string
     type: object
-  dto.AttributeResponse:
+  httpapi_internal_dto.AttributeResponse:
     properties:
       data:
-        $ref: '#/definitions/dto.Attribute'
+        $ref: '#/definitions/httpapi_internal_dto.Attribute'
     type: object
-  dto.AttributeSearchRequest:
+  httpapi_internal_dto.AttributeSearchRequest:
     properties:
       limit:
         type: integer
@@ -33,21 +34,21 @@ definitions:
       value:
         type: string
     type: object
-  dto.AttributeUpdateRequest:
+  httpapi_internal_dto.AttributeUpdateRequest:
     properties:
       name:
         type: string
       value:
         type: string
     type: object
-  dto.Attributes:
+  httpapi_internal_dto.Attributes:
     properties:
       data:
         items:
-          $ref: '#/definitions/dto.Attribute'
+          $ref: '#/definitions/httpapi_internal_dto.Attribute'
         type: array
     type: object
-  dto.Category:
+  httpapi_internal_dto.Category:
     properties:
       created_at:
         type: string
@@ -68,7 +69,7 @@ definitions:
       updated_by:
         type: integer
     type: object
-  dto.CategoryRequest:
+  httpapi_internal_dto.CategoryRequest:
     properties:
       description:
         type: string
@@ -79,14 +80,48 @@ definitions:
       parent_id:
         type: integer
     type: object
-  dto.CategoryResponse:
+  httpapi_internal_dto.CategoryResponse:
     properties:
       details:
         $ref: '#/definitions/httptools.Details'
       item:
-        $ref: '#/definitions/dto.Category'
+        $ref: '#/definitions/httpapi_internal_dto.Category'
     type: object
-  dto.SearchCategoriesRequest:
+  httpapi_internal_dto.PaymentMethod:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      is_active:
+        type: boolean
+      name:
+        type: string
+      type:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  httpapi_internal_dto.PaymentMethodRequest:
+    properties:
+      created_by:
+        type: integer
+      description:
+        type: string
+      is_active:
+        type: string
+      name:
+        type: string
+      type:
+        type: string
+    type: object
+  httpapi_internal_dto.SearchCategoriesRequest:
     properties:
       description:
         type: string
@@ -103,7 +138,24 @@ definitions:
       parent_id:
         type: integer
     type: object
-  dto.SearchUsersRequest:
+  httpapi_internal_dto.SearchPaymentMethodsRequest:
+    properties:
+      description:
+        type: string
+      is_active:
+        type: string
+      limit:
+        type: integer
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      type:
+        type: string
+    type: object
+  httpapi_internal_dto.SearchUsersRequest:
     properties:
       address:
         type: string
@@ -140,7 +192,7 @@ definitions:
       username:
         type: string
     type: object
-  dto.SearchWarehousesRequest:
+  httpapi_internal_dto.SearchWarehousesRequest:
     properties:
       address:
         type: string
@@ -163,7 +215,7 @@ definitions:
       status:
         type: string
     type: object
-  dto.User:
+  httpapi_internal_dto.User:
     properties:
       address:
         type: string
@@ -204,7 +256,7 @@ definitions:
       username:
         type: string
     type: object
-  dto.UserRequest:
+  httpapi_internal_dto.UserRequest:
     properties:
       address:
         maxLength: 100
@@ -251,23 +303,23 @@ definitions:
         minLength: 2
         type: string
     type: object
-  dto.UserResponse:
+  httpapi_internal_dto.UserResponse:
     properties:
       details:
         $ref: '#/definitions/httptools.Details'
       item:
-        $ref: '#/definitions/dto.User'
+        $ref: '#/definitions/httpapi_internal_dto.User'
     type: object
-  dto.UsersResponse:
+  httpapi_internal_dto.UsersResponse:
     properties:
       data:
         items:
-          $ref: '#/definitions/dto.User'
+          $ref: '#/definitions/httpapi_internal_dto.User'
         type: array
       details:
         $ref: '#/definitions/httptools.Details'
     type: object
-  dto.Warehouse:
+  httpapi_internal_dto.Warehouse:
     properties:
       address:
         type: string
@@ -294,7 +346,7 @@ definitions:
       updated_by:
         type: integer
     type: object
-  dto.WarehouseRequest:
+  httpapi_internal_dto.WarehouseRequest:
     properties:
       address:
         type: string
@@ -311,29 +363,14 @@ definitions:
       status:
         type: string
     type: object
-  dto.WarehouseResponse:
+  httpapi_internal_dto.WarehouseResponse:
     properties:
       details:
         $ref: '#/definitions/httptools.Details'
       item:
-        $ref: '#/definitions/dto.Warehouse'
+        $ref: '#/definitions/httpapi_internal_dto.Warehouse'
     type: object
-  httptools.Details:
-    properties:
-      total:
-        type: integer
-    type: object
-  httptools.Response:
-    properties:
-      message:
-        type: string
-    type: object
-  httptools.SuccessResponse:
-    properties:
-      success:
-        type: boolean
-    type: object
-  order.Order:
+  httpapi_internal_dto_order.Order:
     properties:
       created_at:
         type: string
@@ -345,7 +382,7 @@ definitions:
         type: integer
       orderItem:
         items:
-          $ref: '#/definitions/order.OrderItem'
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderItem'
         type: array
       parent_id:
         description: в случае отмены заявки
@@ -373,7 +410,7 @@ definitions:
       warehouse_id:
         type: integer
     type: object
-  order.OrderCrtUpdRequest:
+  httpapi_internal_dto_order.OrderCrtUpdRequest:
     properties:
       createBy:
         type: integer
@@ -398,7 +435,7 @@ definitions:
       warehouse_id:
         type: integer
     type: object
-  order.OrderItem:
+  httpapi_internal_dto_order.OrderItem:
     properties:
       Idempotency_key:
         type: string
@@ -435,14 +472,14 @@ definitions:
       update_by:
         type: integer
     type: object
-  order.OrderResponse:
+  httpapi_internal_dto_order.OrderResponse:
     properties:
       data:
-        $ref: '#/definitions/order.Order'
+        $ref: '#/definitions/httpapi_internal_dto_order.Order'
       deatils:
         $ref: '#/definitions/httptools.Details'
     type: object
-  order.OrderSearchRequest:
+  httpapi_internal_dto_order.OrderSearchRequest:
     properties:
       createFrom:
         type: string
@@ -463,16 +500,16 @@ definitions:
       totalTo:
         type: integer
     type: object
-  order.OrdersResponse:
+  httpapi_internal_dto_order.OrdersResponse:
     properties:
       data:
         items:
-          $ref: '#/definitions/order.Order'
+          $ref: '#/definitions/httpapi_internal_dto_order.Order'
         type: array
       details:
         $ref: '#/definitions/httptools.Details'
     type: object
-  store.SearchStoreRequest:
+  httpapi_internal_dto_store.SearchStoreRequest:
     properties:
       address:
         type: string
@@ -495,7 +532,7 @@ definitions:
       status:
         type: string
     type: object
-  store.Store:
+  httpapi_internal_dto_store.Store:
     properties:
       address:
         type: string
@@ -522,26 +559,9 @@ definitions:
       updated_by:
         type: integer
     type: object
-  store.StoreRequest:
-    properties:
-      address:
-        type: string
-      id:
-        type: integer
-      lat:
-        type: string
-      lng:
-        type: string
-      name:
-        type: string
-      phone1:
-        type: integer
-      phone2:
-        type: integer
-      status:
-        type: string
+  httpapi_internal_dto_store.StoreRequest:
     type: object
-  store.StoreResponse:
+  httpapi_internal_dto_store.StoreResponse:
     properties:
       address:
         type: string
@@ -568,14 +588,14 @@ definitions:
       updated_by:
         type: integer
     type: object
-  store.StoresResponse:
+  httpapi_internal_dto_store.StoresResponse:
     properties:
       data:
         items:
-          $ref: '#/definitions/store.Store'
+          $ref: '#/definitions/httpapi_internal_dto_store.Store'
         type: array
     type: object
-  supplier.SearchSupplierRequest:
+  httpapi_internal_dto_supplier.SearchSupplierRequest:
     properties:
       address:
         type: string
@@ -590,9 +610,9 @@ definitions:
       offset:
         type: integer
       status:
-        $ref: '#/definitions/supplier.SupplierStatus'
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
     type: object
-  supplier.Supplier:
+  httpapi_internal_dto_supplier.Supplier:
     properties:
       address:
         type: string
@@ -615,13 +635,13 @@ definitions:
       phone2:
         type: string
       status:
-        $ref: '#/definitions/supplier.SupplierStatus'
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
       updated_at:
         type: string
       updated_by:
         type: integer
     type: object
-  supplier.SupplierRequest:
+  httpapi_internal_dto_supplier.SupplierRequest:
     properties:
       address:
         type: string
@@ -640,9 +660,9 @@ definitions:
       phone2:
         type: string
       status:
-        $ref: '#/definitions/supplier.SupplierStatus'
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
     type: object
-  supplier.SupplierResponse:
+  httpapi_internal_dto_supplier.SupplierResponse:
     properties:
       address:
         type: string
@@ -665,11 +685,11 @@ definitions:
       phone2:
         type: string
       status:
-        $ref: '#/definitions/supplier.SupplierStatus'
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
       updated_at:
         type: string
     type: object
-  supplier.SupplierStatus:
+  httpapi_internal_dto_supplier.SupplierStatus:
     enum:
     - 1
     - 2
@@ -679,17 +699,46 @@ definitions:
     - StatusOneActive
     - StatusTwoBlocked
     - StatusThreePending
-  supplier.SuppliersResponse:
+  httpapi_internal_dto_supplier.SuppliersResponse:
     properties:
       data:
         items:
-          $ref: '#/definitions/supplier.Supplier'
+          $ref: '#/definitions/httpapi_internal_dto_supplier.Supplier'
         type: array
       details:
         $ref: '#/definitions/httptools.Details'
     type: object
+  httptools.Details:
+    properties:
+      total:
+        type: integer
+    type: object
+  httptools.Response:
+    properties:
+      message:
+        type: string
+    type: object
+  httptools.SuccessResponse:
+    properties:
+      success:
+        type: boolean
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: 127.0.0.1:8080
 info:
-  contact: {}
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: HTTP API для Market System - микросервисной системы интернет-магазина
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Market System API
+  version: "1.0"
 paths:
   /v1/auth/ping/:
     get:
@@ -719,14 +768,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.UserRequest'
+          $ref: '#/definitions/httpapi_internal_dto.UserRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.UserResponse'
+            $ref: '#/definitions/httpapi_internal_dto.UserResponse'
         "400":
           description: Bad request
           schema:
@@ -793,7 +842,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.UserResponse'
+            $ref: '#/definitions/httpapi_internal_dto.UserResponse'
         "400":
           description: Bad request
           schema:
@@ -825,14 +874,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.UserRequest'
+          $ref: '#/definitions/httpapi_internal_dto.UserRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.UserResponse'
+            $ref: '#/definitions/httpapi_internal_dto.UserResponse'
         "400":
           description: Bad request
           schema:
@@ -860,14 +909,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.SearchUsersRequest'
+          $ref: '#/definitions/httpapi_internal_dto.SearchUsersRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.UsersResponse'
+            $ref: '#/definitions/httpapi_internal_dto.UsersResponse'
         "400":
           description: Bad request
           schema:
@@ -895,14 +944,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.AttributeRequest'
+          $ref: '#/definitions/httpapi_internal_dto.AttributeRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dto.AttributeResponse'
+            $ref: '#/definitions/httpapi_internal_dto.AttributeResponse'
         "400":
           description: Bad Request
           schema:
@@ -969,7 +1018,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dto.AttributeResponse'
+            $ref: '#/definitions/httpapi_internal_dto.AttributeResponse'
         "400":
           description: Bad Request
           schema:
@@ -1001,14 +1050,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.AttributeUpdateRequest'
+          $ref: '#/definitions/httpapi_internal_dto.AttributeUpdateRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dto.AttributeResponse'
+            $ref: '#/definitions/httpapi_internal_dto.AttributeResponse'
         "400":
           description: Bad Request
           schema:
@@ -1036,14 +1085,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.AttributeSearchRequest'
+          $ref: '#/definitions/httpapi_internal_dto.AttributeSearchRequest'
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dto.Attributes'
+            $ref: '#/definitions/httpapi_internal_dto.Attributes'
         "400":
           description: Bad Request
           schema:
@@ -1071,14 +1120,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.CategoryRequest'
+          $ref: '#/definitions/httpapi_internal_dto.CategoryRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.CategoryResponse'
+            $ref: '#/definitions/httpapi_internal_dto.CategoryResponse'
         "400":
           description: Bad request
           schema:
@@ -1147,7 +1196,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.CategoryResponse'
+            $ref: '#/definitions/httpapi_internal_dto.CategoryResponse'
         "400":
           description: Bad request
           schema:
@@ -1179,14 +1228,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.CategoryRequest'
+          $ref: '#/definitions/httpapi_internal_dto.CategoryRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.CategoryResponse'
+            $ref: '#/definitions/httpapi_internal_dto.CategoryResponse'
         "400":
           description: Bad request
           schema:
@@ -1214,7 +1263,7 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.SearchCategoriesRequest'
+          $ref: '#/definitions/httpapi_internal_dto.SearchCategoriesRequest'
       produces:
       - application/json
       responses:
@@ -1222,7 +1271,7 @@ paths:
           description: Success
           schema:
             items:
-              $ref: '#/definitions/dto.Category'
+              $ref: '#/definitions/httpapi_internal_dto.Category'
             type: array
         "400":
           description: Bad request
@@ -1267,14 +1316,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/order.OrderCrtUpdRequest'
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderCrtUpdRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/order.OrderResponse'
+            $ref: '#/definitions/httpapi_internal_dto_order.OrderResponse'
         "400":
           description: Bad request
           schema:
@@ -1341,7 +1390,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/order.OrderResponse'
+            $ref: '#/definitions/httpapi_internal_dto_order.OrderResponse'
         "400":
           description: Bad request
           schema:
@@ -1373,14 +1422,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/order.OrderCrtUpdRequest'
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderCrtUpdRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/order.OrderResponse'
+            $ref: '#/definitions/httpapi_internal_dto_order.OrderResponse'
         "400":
           description: Bad request
           schema:
@@ -1408,14 +1457,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/order.OrderSearchRequest'
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderSearchRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/order.OrdersResponse'
+            $ref: '#/definitions/httpapi_internal_dto_order.OrdersResponse'
         "400":
           description: Bad request
           schema:
@@ -1431,6 +1480,184 @@ paths:
       summary: возвращает список  заказов
       tags:
       - Orders
+  /v1/payment/method:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание нового метода платежа
+      operationId: payment-method-create
+      parameters:
+      - description: payment method info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.PaymentMethodRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание нового метода платежа
+      tags:
+      - PaymentMethod
+  /v1/payment/method/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении метода платежа
+      operationId: payment-method-delete
+      parameters:
+      - description: payment method id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении метода платежа
+      tags:
+      - PaymentMethod
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта метода платежа по идентификатору
+      operationId: payment-method-item
+      parameters:
+      - description: payment method id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает метод платежа по идентификатору
+      tags:
+      - PaymentMethod
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление метода платежа
+      operationId: payment-method-update
+      parameters:
+      - description: payment method id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: payment method info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.PaymentMethodRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновление метода платежа
+      tags:
+      - PaymentMethod
+  /v1/payment/method/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск методов платежей
+      operationId: payment-method-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.SearchPaymentMethodsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            items:
+              $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список методов платежей
+      tags:
+      - PaymentMethod
   /v1/store/:
     put:
       consumes:
@@ -1443,14 +1670,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/store.StoreRequest'
+          $ref: '#/definitions/httpapi_internal_dto_store.StoreRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/store.StoreResponse'
+            $ref: '#/definitions/httpapi_internal_dto_store.StoreResponse'
         "400":
           description: Bad request
           schema:
@@ -1517,7 +1744,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/store.StoreResponse'
+            $ref: '#/definitions/httpapi_internal_dto_store.StoreResponse'
         "400":
           description: Bad request
           schema:
@@ -1549,14 +1776,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/store.StoreRequest'
+          $ref: '#/definitions/httpapi_internal_dto_store.StoreRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/store.StoreResponse'
+            $ref: '#/definitions/httpapi_internal_dto_store.StoreResponse'
         "400":
           description: Bad request
           schema:
@@ -1600,14 +1827,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/store.SearchStoreRequest'
+          $ref: '#/definitions/httpapi_internal_dto_store.SearchStoreRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/store.StoresResponse'
+            $ref: '#/definitions/httpapi_internal_dto_store.StoresResponse'
         "400":
           description: Bad request
           schema:
@@ -1635,14 +1862,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/supplier.SupplierRequest'
+          $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/supplier.SupplierResponse'
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierResponse'
         "400":
           description: Bad request
           schema:
@@ -1709,7 +1936,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/supplier.SupplierResponse'
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierResponse'
         "400":
           description: Bad request
           schema:
@@ -1741,14 +1968,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/supplier.SupplierRequest'
+          $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/supplier.SupplierResponse'
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierResponse'
         "400":
           description: Bad request
           schema:
@@ -1792,14 +2019,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/supplier.SearchSupplierRequest'
+          $ref: '#/definitions/httpapi_internal_dto_supplier.SearchSupplierRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/supplier.SuppliersResponse'
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SuppliersResponse'
         "400":
           description: Bad request
           schema:
@@ -1827,14 +2054,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.WarehouseRequest'
+          $ref: '#/definitions/httpapi_internal_dto.WarehouseRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.WarehouseResponse'
+            $ref: '#/definitions/httpapi_internal_dto.WarehouseResponse'
         "400":
           description: Bad request
           schema:
@@ -1901,7 +2128,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.WarehouseResponse'
+            $ref: '#/definitions/httpapi_internal_dto.WarehouseResponse'
         "400":
           description: Bad request
           schema:
@@ -1933,14 +2160,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.WarehouseRequest'
+          $ref: '#/definitions/httpapi_internal_dto.WarehouseRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.WarehouseResponse'
+            $ref: '#/definitions/httpapi_internal_dto.WarehouseResponse'
         "400":
           description: Bad request
           schema:
@@ -1984,7 +2211,7 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.SearchWarehousesRequest'
+          $ref: '#/definitions/httpapi_internal_dto.SearchWarehousesRequest'
       produces:
       - application/json
       responses:
@@ -1992,7 +2219,7 @@ paths:
           description: Success
           schema:
             items:
-              $ref: '#/definitions/dto.Warehouse'
+              $ref: '#/definitions/httpapi_internal_dto.Warehouse'
             type: array
         "400":
           description: Bad request
@@ -2009,4 +2236,9 @@ paths:
       summary: возвращает список складов
       tags:
       - Warehouse
+schemes:
+- http
+securityDefinitions:
+  BasicAuth:
+    type: basic
 swagger: "2.0"
