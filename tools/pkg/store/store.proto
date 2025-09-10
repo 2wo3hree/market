@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package store;
+
+option go_package = "github.com/market/tools/pkg/store/grpc/gen/store;store";
+
+service StoreGrpc {
+ rpc SearchGrpc(StoreSearchRequest) returns (StoreSearchResponse) {}
+ rpc ItemGrpc(StoreItemRequest) returns (StoreResponse) {}
+ rpc CreateGrpc(StoreCreateRequest) returns (StoreResponse) {}
+ rpc UpdateGrpc(StoreUpdateRequest) returns (StoreResponse) {}
+ rpc DeleteGrpc(StoreDeleteRequest) returns (StoreDeleteResponse) {}
+}
+
+message StoreSearchRequest {
+    string name = 1;
+    string address = 2;
+    string status = 3;
+    string orderBy = 4;
+    int64 phone1 = 5;
+    int64 phone2 = 6;
+    string lat = 7;
+    string lng = 8;
+    int64 limit = 9;
+    int64 offset = 10;
+}
+
+message StoreSearchResponse {
+    repeated StoreResponse data = 1;
+}
+
+message StoreResponse {
+    int64 id = 1;
+    string name = 2;
+    string address = 3;
+    int64 phone1 = 4;
+    int64 phone2 = 5;
+    string lat = 6;
+    string lng = 7;
+    string status = 8;
+    string createdAt = 9;
+    int64 createdBy = 10;
+    string updatedAt = 11;
+    int64 updatedBy = 12;
+}
+
+message StoreItemRequest {
+    int64 id = 1;
+}
+
+message StoreCreateRequest {
+    string name = 1;
+    string address = 2;
+    int64 phone1 = 3;
+    int64 phone2 = 4;
+    string  lat = 5;
+    string  lng = 6;
+    string status = 7;
+    int64 createdBy = 8;
+}
+
+message StoreUpdateRequest {
+    int64 id = 1;
+    string  name = 2;
+    string  address = 3;
+    int64 phone1 = 4;
+    int64 phone2 = 5;
+    string  lat = 6;
+    string  lng = 7;
+    string status = 8;
+    int64 updatedBy = 9;
+}
+
+message StoreDeleteRequest {
+    int64 id = 1;
+    int64 deletedBy = 2;
+}
+
+message StoreDeleteResponse {
+    string time = 1;
+}
+
+service StoreHealthGrpc {
+  rpc PingGrpc(PingRequest) returns (PingResponse) {}
+}
+
+message PingRequest {}
+
+message PingResponse{
+  bool data = 1;
+}

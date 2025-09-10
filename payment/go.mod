@@ -4,11 +4,11 @@ go 1.24.2
 
 require (
 	github.com/jackc/pgx/v5 v5.7.5
-	github.com/lib/pq v1.10.9
 	github.com/market/tools v0.0.0
 	github.com/n-r-w/squirrel v1.4.2
 	go.uber.org/zap v1.27.0
-	google.golang.org/grpc v1.64.0
+	golang.org/x/sync v0.13.0
+	google.golang.org/grpc v1.72.0
 )
 
 replace github.com/market/tools => ../tools
@@ -44,9 +44,8 @@ require (
 	golang.org/x/crypto v0.37.0 // indirect
 	golang.org/x/exp v0.0.0-20240222234643-814bf88cf225 // indirect
 	golang.org/x/net v0.35.0 // indirect
-	golang.org/x/sync v0.13.0 // indirect
 	golang.org/x/sys v0.33.0 // indirect
 	golang.org/x/text v0.24.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20250218202821-56aae31c358a // indirect
-	google.golang.org/protobuf v1.36.5 // indirect
+	google.golang.org/protobuf v1.36.6 // indirect
 )

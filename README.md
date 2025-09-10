@@ -1,6 +1,21 @@
 # HTTP-API
 
 Сервис, предоставляющий API для взаимодействия с сервисами Market Flow по RPC(gRPC) протоколу
+- --
+Для запуска приложения требуется запустить поочерёдно:
+- auth
+- catalog
+- orders
+- store
+- supplier
+- warehouse
+- --
+- payment
+- pubsub
+- notification
+- --
+- httpapi
+- --
 
 ## Локальный запуск в контейнере
 

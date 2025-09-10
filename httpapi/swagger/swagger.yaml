@@ -1,5 +1,54 @@
+basePath: /
 definitions:
-  dto.Category:
+  httpapi_internal_dto.Attribute:
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  httpapi_internal_dto.AttributeRequest:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  httpapi_internal_dto.AttributeResponse:
+    properties:
+      data:
+        $ref: '#/definitions/httpapi_internal_dto.Attribute'
+    type: object
+  httpapi_internal_dto.AttributeSearchRequest:
+    properties:
+      limit:
+        type: integer
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      value:
+        type: string
+    type: object
+  httpapi_internal_dto.AttributeUpdateRequest:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  httpapi_internal_dto.Attributes:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/httpapi_internal_dto.Attribute'
+        type: array
+    type: object
+  httpapi_internal_dto.Category:
     properties:
       created_at:
         type: string
@@ -20,7 +69,7 @@ definitions:
       updated_by:
         type: integer
     type: object
-  dto.CategoryRequest:
+  httpapi_internal_dto.CategoryRequest:
     properties:
       description:
         type: string
@@ -31,14 +80,14 @@ definitions:
       parent_id:
         type: integer
     type: object
-  dto.CategoryResponse:
+  httpapi_internal_dto.CategoryResponse:
     properties:
       details:
         $ref: '#/definitions/httptools.Details'
       item:
-        $ref: '#/definitions/dto.Category'
+        $ref: '#/definitions/httpapi_internal_dto.Category'
     type: object
-  dto.PaymentMethod:
+  httpapi_internal_dto.PaymentMethod:
     properties:
       created_at:
         type: string
@@ -59,8 +108,10 @@ definitions:
       updated_by:
         type: integer
     type: object
-  dto.PaymentMethodRequest:
+  httpapi_internal_dto.PaymentMethodRequest:
     properties:
+      created_by:
+        type: integer
       description:
         type: string
       is_active:
@@ -70,7 +121,7 @@ definitions:
       type:
         type: string
     type: object
-  dto.SearchCategoriesRequest:
+  httpapi_internal_dto.SearchCategoriesRequest:
     properties:
       description:
         type: string
@@ -87,7 +138,7 @@ definitions:
       parent_id:
         type: integer
     type: object
-  dto.SearchPaymentMethodsRequest:
+  httpapi_internal_dto.SearchPaymentMethodsRequest:
     properties:
       description:
         type: string
@@ -103,6 +154,559 @@ definitions:
         type: string
       type:
         type: string
+    type: object
+  httpapi_internal_dto.SearchUsersRequest:
+    properties:
+      address:
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: string
+      external_id:
+        type: string
+      external_type:
+        type: string
+      first_name:
+        type: string
+      is_blocked:
+        type: string
+      last_name:
+        type: string
+      limit:
+        type: integer
+      middle_name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      phone1:
+        type: integer
+      phone1_verified:
+        type: string
+      phone2:
+        type: integer
+      phone2_verified:
+        type: string
+      username:
+        type: string
+    type: object
+  httpapi_internal_dto.SearchWarehousesRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      limit:
+        type: integer
+      lon:
+        type: string
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+    type: object
+  httpapi_internal_dto.User:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      external_id:
+        type: string
+      external_type:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: integer
+      is_blocked:
+        type: boolean
+      last_name:
+        type: string
+      middle_name:
+        type: string
+      phone1:
+        type: integer
+      phone1_verified:
+        type: boolean
+      phone2:
+        type: integer
+      phone2_verified:
+        type: boolean
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+      username:
+        type: string
+    type: object
+  httpapi_internal_dto.UserRequest:
+    properties:
+      address:
+        maxLength: 100
+        minLength: 2
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      external_id:
+        type: string
+      external_type:
+        type: string
+      first_name:
+        maxLength: 20
+        minLength: 2
+        type: string
+      is_blocked:
+        type: boolean
+      last_name:
+        maxLength: 20
+        minLength: 2
+        type: string
+      middle_name:
+        maxLength: 20
+        minLength: 2
+        type: string
+      password:
+        maxLength: 20
+        minLength: 8
+        type: string
+      phone1:
+        maximum: 9999999999
+        type: integer
+      phone1_verified:
+        type: boolean
+      phone2:
+        maximum: 9999999999
+        type: integer
+      phone2_verified:
+        type: boolean
+      username:
+        maxLength: 20
+        minLength: 2
+        type: string
+    type: object
+  httpapi_internal_dto.UserResponse:
+    properties:
+      details:
+        $ref: '#/definitions/httptools.Details'
+      item:
+        $ref: '#/definitions/httpapi_internal_dto.User'
+    type: object
+  httpapi_internal_dto.UsersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/httpapi_internal_dto.User'
+        type: array
+      details:
+        $ref: '#/definitions/httptools.Details'
+    type: object
+  httpapi_internal_dto.Warehouse:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      id:
+        type: integer
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  httpapi_internal_dto.WarehouseRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+    type: object
+  httpapi_internal_dto.WarehouseResponse:
+    properties:
+      details:
+        $ref: '#/definitions/httptools.Details'
+      item:
+        $ref: '#/definitions/httpapi_internal_dto.Warehouse'
+    type: object
+  httpapi_internal_dto_order.Order:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      orderItem:
+        items:
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderItem'
+        type: array
+      parent_id:
+        description: в случае отмены заявки
+        type: integer
+      product_id:
+        description: ид конкретного товара
+        type: integer
+      quantity:
+        description: количество 1 товара
+        type: integer
+      request_number:
+        type: string
+      status:
+        type: string
+      store_id:
+        type: integer
+      suppliers_id:
+        type: integer
+      total_amount:
+        type: integer
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  httpapi_internal_dto_order.OrderCrtUpdRequest:
+    properties:
+      createBy:
+        type: integer
+      description:
+        type: string
+      id:
+        type: string
+      parent_id:
+        type: integer
+      quantity:
+        type: integer
+      status:
+        type: string
+      store_id:
+        type: integer
+      suppliers_id:
+        type: integer
+      total_amount:
+        type: integer
+      updateBy:
+        type: integer
+      warehouse_id:
+        type: integer
+    type: object
+  httpapi_internal_dto_order.OrderItem:
+    properties:
+      Idempotency_key:
+        type: string
+      create_at:
+        type: string
+      create_by:
+        type: integer
+      delete_at:
+        type: string
+      delete_by:
+        type: integer
+      description:
+        type: string
+      discount_ratio:
+        type: integer
+      id:
+        type: integer
+      old_uni_price:
+        type: integer
+      order_id:
+        type: integer
+      products_id:
+        type: integer
+      quantity:
+        type: integer
+      status:
+        type: string
+      total_price:
+        type: integer
+      unit_price:
+        type: integer
+      update_at:
+        type: string
+      update_by:
+        type: integer
+    type: object
+  httpapi_internal_dto_order.OrderResponse:
+    properties:
+      data:
+        $ref: '#/definitions/httpapi_internal_dto_order.Order'
+      deatils:
+        $ref: '#/definitions/httptools.Details'
+    type: object
+  httpapi_internal_dto_order.OrderSearchRequest:
+    properties:
+      createFrom:
+        type: string
+      createTo:
+        type: string
+      description:
+        type: string
+      limit:
+        type: integer
+      offset:
+        type: integer
+      order_by:
+        type: string
+      status:
+        type: string
+      totalFrom:
+        type: integer
+      totalTo:
+        type: integer
+    type: object
+  httpapi_internal_dto_order.OrdersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/httpapi_internal_dto_order.Order'
+        type: array
+      details:
+        $ref: '#/definitions/httptools.Details'
+    type: object
+  httpapi_internal_dto_store.SearchStoreRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      limit:
+        type: integer
+      lng:
+        type: string
+      name:
+        type: string
+      offset:
+        type: integer
+      order_by:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+    type: object
+  httpapi_internal_dto_store.Store:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      id:
+        type: integer
+      lat:
+        type: string
+      lng:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  httpapi_internal_dto_store.StoreRequest:
+    type: object
+  httpapi_internal_dto_store.StoreResponse:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      id:
+        type: integer
+      lat:
+        type: string
+      lng:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: integer
+      phone2:
+        type: integer
+      status:
+        type: string
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  httpapi_internal_dto_store.StoresResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/httpapi_internal_dto_store.Store'
+        type: array
+    type: object
+  httpapi_internal_dto_supplier.SearchSupplierRequest:
+    properties:
+      address:
+        type: string
+      lat:
+        type: string
+      limit:
+        type: integer
+      lon:
+        type: string
+      name:
+        type: string
+      offset:
+        type: integer
+      status:
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
+    type: object
+  httpapi_internal_dto_supplier.Supplier:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: string
+      phone2:
+        type: string
+      status:
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
+      updated_at:
+        type: string
+      updated_by:
+        type: integer
+    type: object
+  httpapi_internal_dto_supplier.SupplierRequest:
+    properties:
+      address:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: string
+      phone2:
+        type: string
+      status:
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
+    type: object
+  httpapi_internal_dto_supplier.SupplierResponse:
+    properties:
+      address:
+        type: string
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      description:
+        type: string
+      id:
+        type: integer
+      lat:
+        type: string
+      lon:
+        type: string
+      name:
+        type: string
+      phone1:
+        type: string
+      phone2:
+        type: string
+      status:
+        $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierStatus'
+      updated_at:
+        type: string
+    type: object
+  httpapi_internal_dto_supplier.SupplierStatus:
+    enum:
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - StatusOneActive
+    - StatusTwoBlocked
+    - StatusThreePending
+  httpapi_internal_dto_supplier.SuppliersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/httpapi_internal_dto_supplier.Supplier'
+        type: array
+      details:
+        $ref: '#/definitions/httptools.Details'
     type: object
   httptools.Details:
     properties:
@@ -119,9 +723,391 @@ definitions:
       success:
         type: boolean
     type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: 127.0.0.1:8080
 info:
-  contact: {}
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: HTTP API для Market System - микросервисной системы интернет-магазина
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Market System API
+  version: "1.0"
 paths:
+  /v1/auth/ping/:
+    get:
+      consumes:
+      - application/json
+      description: returns bool if user service is working
+      operationId: health-user-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: returns true if user service is working
+      tags:
+      - Health
+  /v1/auth/user/:
+    put:
+      consumes:
+      - application/json
+      description: request to create a user
+      operationId: user-user-create
+      parameters:
+      - description: user info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.UserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.UserResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: create a user
+      tags:
+      - User
+  /v1/auth/user/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: request to delete a user
+      operationId: user-user-delete
+      parameters:
+      - description: user id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: delete a user
+      tags:
+      - User
+    get:
+      consumes:
+      - application/json
+      description: request to find a user
+      operationId: user-user-item
+      parameters:
+      - description: user id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.UserResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: returns a user by id
+      tags:
+      - User
+    put:
+      consumes:
+      - application/json
+      description: request to update a user
+      operationId: user-user-update
+      parameters:
+      - description: user id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: user info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.UserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.UserResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: update a user
+      tags:
+      - User
+  /v1/auth/user/search/:
+    post:
+      consumes:
+      - application/json
+      description: request to find users by filter
+      operationId: user-user-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.SearchUsersRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.UsersResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: returns list of users
+      tags:
+      - User
+  /v1/catalog/attribute:
+    put:
+      consumes:
+      - application/json
+      description: Создает новый атрибут
+      operationId: catalog-attribute-create
+      parameters:
+      - description: Данные атрибута
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.AttributeRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Создать атрибут
+      tags:
+      - Attribute
+  /v1/catalog/attribute/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Удаляет атрибут по id
+      operationId: catalog-attribute-delete
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Удалить атрибут
+      tags:
+      - Attribute
+    get:
+      consumes:
+      - application/json
+      description: Возвращает атрибут по идентификатору
+      operationId: catalog-attribute-item
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Получить атрибут по id
+      tags:
+      - Attribute
+    put:
+      consumes:
+      - application/json
+      description: Обновляет атрибут по id
+      operationId: catalog-attribute-update
+      parameters:
+      - description: ID атрибута
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Данные атрибута
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.AttributeUpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.AttributeResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Обновить атрибут
+      tags:
+      - Attribute
+  /v1/catalog/attribute/search/:
+    post:
+      consumes:
+      - application/json
+      description: Возвращает список атрибутов по фильтру
+      operationId: catalog-attribute-search
+      parameters:
+      - description: Фильтр поиска
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.AttributeSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.Attributes'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: Поиск атрибутов
+      tags:
+      - Attribute
   /v1/catalog/category:
     put:
       consumes:
@@ -134,14 +1120,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.CategoryRequest'
+          $ref: '#/definitions/httpapi_internal_dto.CategoryRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.CategoryResponse'
+            $ref: '#/definitions/httpapi_internal_dto.CategoryResponse'
         "400":
           description: Bad request
           schema:
@@ -210,7 +1196,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.CategoryResponse'
+            $ref: '#/definitions/httpapi_internal_dto.CategoryResponse'
         "400":
           description: Bad request
           schema:
@@ -242,14 +1228,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.CategoryRequest'
+          $ref: '#/definitions/httpapi_internal_dto.CategoryRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.CategoryResponse'
+            $ref: '#/definitions/httpapi_internal_dto.CategoryResponse'
         "400":
           description: Bad request
           schema:
@@ -277,7 +1263,7 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.SearchCategoriesRequest'
+          $ref: '#/definitions/httpapi_internal_dto.SearchCategoriesRequest'
       produces:
       - application/json
       responses:
@@ -285,7 +1271,7 @@ paths:
           description: Success
           schema:
             items:
-              $ref: '#/definitions/dto.Category'
+              $ref: '#/definitions/httpapi_internal_dto.Category'
             type: array
         "400":
           description: Bad request
@@ -318,6 +1304,182 @@ paths:
       summary: возвращает bool ответ catalog сервера о работоспособности
       tags:
       - Health
+  /v1/order/order:
+    post:
+      consumes:
+      - application/json
+      description: запрос на создание нового заказа
+      operationId: order-order-create
+      parameters:
+      - description: order info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderCrtUpdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_order.OrderResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание заказа
+      tags:
+      - Orders
+  /v1/order/order/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос на удаление заказ
+      operationId: order-order-delete
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: удаляет заказ
+      tags:
+      - Orders
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта заказа
+      operationId: order-order-item
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_order.OrderResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает заказ по уникальному идентификатору
+      tags:
+      - Orders
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление заказ
+      operationId: order-order-update
+      parameters:
+      - description: order id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: order info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderCrtUpdRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_order.OrderResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет заказ
+      tags:
+      - Orders
+  /v1/order/order/search:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск  заказов
+      operationId: order-order-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_order.OrderSearchRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_order.OrdersResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список  заказов
+      tags:
+      - Orders
   /v1/payment/method:
     put:
       consumes:
@@ -330,14 +1492,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.PaymentMethodRequest'
+          $ref: '#/definitions/httpapi_internal_dto.PaymentMethodRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.PaymentMethod'
+            $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
         "400":
           description: Bad request
           schema:
@@ -404,7 +1566,7 @@ paths:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.PaymentMethod'
+            $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
         "400":
           description: Bad request
           schema:
@@ -436,14 +1598,14 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.PaymentMethodRequest'
+          $ref: '#/definitions/httpapi_internal_dto.PaymentMethodRequest'
       produces:
       - application/json
       responses:
         "200":
           description: Success
           schema:
-            $ref: '#/definitions/dto.PaymentMethod'
+            $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
         "400":
           description: Bad request
           schema:
@@ -471,7 +1633,7 @@ paths:
         name: req
         required: true
         schema:
-          $ref: '#/definitions/dto.SearchPaymentMethodsRequest'
+          $ref: '#/definitions/httpapi_internal_dto.SearchPaymentMethodsRequest'
       produces:
       - application/json
       responses:
@@ -479,7 +1641,7 @@ paths:
           description: Success
           schema:
             items:
-              $ref: '#/definitions/dto.PaymentMethod'
+              $ref: '#/definitions/httpapi_internal_dto.PaymentMethod'
             type: array
         "400":
           description: Bad request
@@ -496,4 +1658,587 @@ paths:
       summary: возвращает список методов платежей
       tags:
       - PaymentMethod
+  /v1/store/:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание нового магазина
+      operationId: store-create
+      parameters:
+      - description: store info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_store.StoreRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_store.StoreResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание нового магазина
+      tags:
+      - Store
+  /v1/store/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении магазина
+      operationId: store-delete
+      parameters:
+      - description: store id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении магазина
+      tags:
+      - Store
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение магазина по идентификатору
+      operationId: store-item
+      parameters:
+      - description: store id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_store.StoreResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает магазин по идентификатору
+      tags:
+      - Store
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление магазина
+      operationId: store-update
+      parameters:
+      - description: permission id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: repository info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_store.StoreRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_store.StoreResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляение магазина
+      tags:
+      - Store
+  /v1/store/ping/:
+    get:
+      consumes:
+      - application/json
+      description: запрос ping ответ store сервера о работоспособности
+      operationId: health-store-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: возвращает bool ответ store сервера о работоспособности
+      tags:
+      - Health
+  /v1/store/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск магазинов
+      operationId: store-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_store.SearchStoreRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_store.StoresResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список магазинов по фильтру
+      tags:
+      - Store
+  /v1/supplier:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание new supplier
+      operationId: supplier-create
+      parameters:
+      - description: suppliers info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание new supplier
+      tags:
+      - Supplier
+  /v1/supplier/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении supplier
+      operationId: supplier-delete
+      parameters:
+      - description: suppliers id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении supplier
+      tags:
+      - Supplier
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение объекта suppliers по идентификатору
+      operationId: supplier-item
+      parameters:
+      - description: suppliers id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает suppliers по идентификатору
+      tags:
+      - Supplier
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление supplier
+      operationId: supplier-update
+      parameters:
+      - description: supplier id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: supplier info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SupplierResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновление supplier
+      tags:
+      - Supplier
+  /v1/supplier/ping/:
+    get:
+      consumes:
+      - application/json
+      description: запрос ping ответ supplier сервера о работоспособности
+      operationId: health-supplier-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: возвращает bool ответ supplier сервера о работоспособности
+      tags:
+      - Health
+  /v1/supplier/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск  suppliers
+      operationId: supplier-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto_supplier.SearchSupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto_supplier.SuppliersResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список  suppliers
+      tags:
+      - Supplier
+  /v1/warehouse:
+    put:
+      consumes:
+      - application/json
+      description: запрос на создание нового склада
+      operationId: warehouse-create
+      parameters:
+      - description: warehouse info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.WarehouseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.WarehouseResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: создание нового склада
+      tags:
+      - Warehouse
+  /v1/warehouse/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: запрос обновление информации об удалении склада
+      operationId: warehouse-delete
+      parameters:
+      - description: warehouse id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновляет информацию об удалении склада
+      tags:
+      - Warehouse
+    get:
+      consumes:
+      - application/json
+      description: запрос на получение склада по идентификатору
+      operationId: warehouse-item
+      parameters:
+      - description: warehouse id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.WarehouseResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает склад по идентификатору
+      tags:
+      - Warehouse
+    put:
+      consumes:
+      - application/json
+      description: запрос на обновление склада
+      operationId: warehouse-update
+      parameters:
+      - description: permission id
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: repository info
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.WarehouseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httpapi_internal_dto.WarehouseResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: обновление склада
+      tags:
+      - Warehouse
+  /v1/warehouse/ping/:
+    get:
+      consumes:
+      - application/json
+      description: запрос ping ответ warehouse сервера о работоспособности
+      operationId: health-warehouse-ping
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: '#/definitions/httptools.SuccessResponse'
+      summary: возвращает bool ответ warehouse сервера о работоспособности
+      tags:
+      - Health
+  /v1/warehouse/search/:
+    post:
+      consumes:
+      - application/json
+      description: запрос на поиск складов
+      operationId: warehouse-search
+      parameters:
+      - description: request filter
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/httpapi_internal_dto.SearchWarehousesRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Success
+          schema:
+            items:
+              $ref: '#/definitions/httpapi_internal_dto.Warehouse'
+            type: array
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "404":
+          description: Not found
+          schema:
+            $ref: '#/definitions/httptools.Response'
+        "500":
+          description: Internal error
+          schema:
+            $ref: '#/definitions/httptools.Response'
+      summary: возвращает список складов
+      tags:
+      - Warehouse
+schemes:
+- http
+securityDefinitions:
+  BasicAuth:
+    type: basic
 swagger: "2.0"

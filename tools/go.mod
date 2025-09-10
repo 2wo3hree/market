@@ -1,6 +1,6 @@
 module github.com/market/tools
 
-go 1.24.2
+go 1.24
 
 require (
 	github.com/gofiber/fiber/v2 v2.52.2
@@ -17,8 +17,8 @@ require (
 	go.opentelemetry.io/otel/sdk v1.36.0
 	go.opentelemetry.io/otel/sdk/metric v1.36.0
 	go.uber.org/zap v1.27.0
-	google.golang.org/grpc v1.64.0
-	google.golang.org/protobuf v1.36.5
+	google.golang.org/grpc v1.72.0
+	google.golang.org/protobuf v1.36.6
 )
 
 require (

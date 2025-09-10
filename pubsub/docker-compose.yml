@@ -36,9 +36,10 @@ services:
       - "5672:5672"
       - "15672:15672"
     networks:
-      - mylocal
+      - market_network
     expose:
       - "5673"
+
 networks:
-  mylocal:
+  market_network:
     external: true

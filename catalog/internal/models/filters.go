@@ -13,3 +13,11 @@ type CategoriesFilter struct {
 	IsArchive   bool   `json:"is_archive"`
 	OrderBy     string `json:"order_by"`
 }
+
+// AttributeFilter фильтр для поиска атрибутов
+type AttributeFilter struct {
+	helpers.Pagination
+	Name    string `json:"name"`
+	Value   string `json:"value"`
+	OrderBy string `json:"order_by"`
+}

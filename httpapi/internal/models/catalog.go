@@ -21,3 +21,16 @@ type Category struct {
 	DeletedAt   sql.NullTime  `json:"deleted_at"`
 	DeletedBy   sql.NullInt64 `json:"deleted_by"`
 }
+
+type Attributes []*Attribute
+
+// Attribute бизнес-сущность атрибута
+type Attribute struct {
+	Id        int64         `json:"id"`
+	Name      string        `json:"name"`
+	Value     string        `json:"value"`
+	CreatedAt time.Time     `json:"created_at"`
+	CreatedBy int           `json:"created_by"`
+	UpdatedAt sql.NullTime  `json:"updated_at"`
+	UpdatedBy sql.NullInt64 `json:"updated_by"`
+}

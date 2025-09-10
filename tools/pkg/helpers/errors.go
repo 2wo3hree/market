@@ -18,6 +18,7 @@ const (
 	StatusForbiddenError          = "forbidden error"
 	StatusUnauthorizedError       = "unauthorized user request"
 	StatusInternalError           = "internal error"
+	StatusOrderError              = "order error"
 )
 
 const (

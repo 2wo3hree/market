@@ -3,7 +3,8 @@ package logs
 import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
-	"go_rpc/task4.3.1.1/api_notify/config"
+
+	"notification/config"
 )
 
 const (

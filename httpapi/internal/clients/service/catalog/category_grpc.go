@@ -43,7 +43,6 @@ func (c *categoryClientGrpc) Search(ctx context.Context, in *models.CategorySear
 			return
 		}
 		ch <- response
-		return
 	}()
 
 	info := "client grpc catalog service category search items"
@@ -76,7 +75,6 @@ func (c *categoryClientGrpc) Item(ctx context.Context, in int64) (*models.Catego
 			return
 		}
 		ch <- response
-		return
 	}()
 
 	info := "client grpc catalog service category get item"
@@ -102,7 +100,6 @@ func (c *categoryClientGrpc) Create(ctx context.Context, in *models.CategoryCrea
 			return
 		}
 		ch <- response
-		return
 	}()
 
 	info := "client grpc catalog service category create item"
@@ -128,7 +125,6 @@ func (c *categoryClientGrpc) Update(ctx context.Context, in *models.CategoryUpda
 			return
 		}
 		ch <- response
-		return
 	}()
 
 	info := "client grpc catalog service category update item"
@@ -154,7 +150,6 @@ func (c *categoryClientGrpc) Delete(ctx context.Context, in *models.CategoryDele
 			return
 		}
 		ch <- response
-		return
 	}()
 
 	info := "client grpc catalog service category delete item"

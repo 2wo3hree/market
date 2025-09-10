@@ -1,0 +1,32 @@
+version: '3'
+
+tasks:
+  clean:
+    desc: Очистить кэш Go
+    cmds:
+      - go clean -cache -modcache
+
+  # remove-binary:
+  #   desc: Удалить бинарник
+  #   cmds:
+  #     - rm -f api
+
+  build:
+    desc: Собрать бинарник
+    cmds:
+      - go build ./cmd/api
+
+  # docker-rebuild:
+  #   desc: Перезапустить docker-compose с пересборкой
+  #   cmds:
+  #     - bash -c "docker-compose down -v"
+  #     - bash -c "docker-compose up --build"
+  # env-check:
+  #   cmds:
+  #     - echo "PATH=$$PATH"
+  #     - which docker
+  #     - which docker-compose
+
+  reset:
+    desc: Выполнить все шаги - clean, remove-binary,  docker-rebuild
+    deps: [clean,  build]

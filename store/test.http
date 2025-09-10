@@ -1,0 +1,37 @@
+### Получить магазин по ID
+GET http://localhost:8080/v1/store/7
+Content-Type: application/json
+
+### Создать магазин
+PUT http://localhost:8080/v1/store
+Content-Type: application/json
+
+{
+    "address": "Бухарестская 30",
+    "lat": "51",
+    "lng": "51",
+    "name": "Склад 1",
+    "phone1": 88005553535,
+    "phone2": 88005553536,
+    "status": "карантин"
+}
+
+### Найти магазин по фильтру
+POST http://localhost:8080/v1/store/search/
+Content-Type: application/json
+
+{
+    "address": "Бух"
+}
+
+### Обновить магазин по ID
+PUT http://localhost:8080/v1/store/7
+Content-Type: application/json
+
+{
+    "address": "Невский 24"
+}
+
+### Удалить магазин по ID
+DELETE http://localhost:8080/v1/store/7
+Content-Type: application/json

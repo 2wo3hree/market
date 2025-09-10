@@ -42,7 +42,6 @@ func (c *catalogHealthClientGrpc) Ping(ctx context.Context, in *models.PingIn) (
 			return
 		}
 		ch <- response
-		return
 	}()
 
 	select {

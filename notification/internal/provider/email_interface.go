@@ -2,9 +2,11 @@ package provider
 
 import (
 	"fmt"
-	"go.uber.org/zap"
-	"go_rpc/task4.3.1.1/api_notify/config"
 	"net/smtp"
+
+	"go.uber.org/zap"
+
+	"notification/config"
 )
 
 type Sender interface {

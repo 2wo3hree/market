@@ -1,17 +1,18 @@
 # Используем официальный образ Go как базовый
-FROM golang:1.24-alpine as builder
+FROM golang:1.24-alpine AS builder
 
 # Устанавливаем рабочую директорию внутри контейнера
-WORKDIR /dist/httpapi
+WORKDIR /dist
 
 # Копируем исходники приложения в рабочую директорию
-COPY ./ ./
+COPY ./httpapi ./httpapi
+COPY ./tools ./tools
 
 # Скачиваем все зависимости
 RUN cd ./httpapi && go mod tidy
 
 # Собираем приложение
-RUN cd ./httpapi/cmd/api && go build -o /dist/main
+RUN cd ./httpapi/cmd/api && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /dist/main
 
 RUN cp ./httpapi/.env /dist/.env
 

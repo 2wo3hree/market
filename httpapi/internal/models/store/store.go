@@ -1,0 +1,23 @@
+package store
+
+import (
+	"database/sql"
+	"time"
+)
+
+type Stores []*Store
+
+type Store struct {
+	Id        int64         `json:"id"`
+	Name      string        `json:"name"`
+	Address   string        `json:"address"`
+	Phone1    int64         `json:"phone1"`
+	Phone2    int64         `json:"phone2"`
+	Lat       string        `json:"lat"`
+	Lng       string        `json:"lng"`
+	Status    string        `json:"status"`
+	CreatedAt time.Time     `json:"created_at"`
+	CreatedBy int64         `json:"created_by"`
+	UpdatedAt *time.Time    `json:"updated_at"`
+	UpdatedBy sql.NullInt64 `json:"updated_by"`
+}

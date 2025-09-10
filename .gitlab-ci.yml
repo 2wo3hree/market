@@ -1,0 +1,16 @@
+stages:
+  - build  # этап сборки
+
+build-store:
+  stage: build  # имя этапа
+  image: golang:1.24-alpine  # официальный образ Go
+  before_script:
+    - cd store  # переходим в папку с go.mod
+    - go mod tidy  # обновляем зависимости
+  script:
+    - cd cmd/api  # переходим к main.go
+    - GOOS=linux GOARCH=amd64 go build -o store-api
+  artifacts:
+    paths:
+      - store/cmd/api/store-api  # путь к бинарнику, который будет сохранён
+    expire_in: 1 week  # артефакт будет храниться неделю
