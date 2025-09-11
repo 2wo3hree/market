@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{.Values.migrator.name}}
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "0"
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: {{.Values.migrator.name}}
+          image: {{.Values.migrator.image.name}}:{{.Values.migrator.image.tag}}
+          env:
+            - name: GOOSE_DRIVER
+              value: {{.Values.migrator.driver}}
+            - name: GOOSE_DBSTRING
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-credentials
+                  key: postgres-uri
+          volumeMounts:
+            - name: migrations
+              mountPath: /migrations
+      volumes:
+        - name: migrations
+          configMap:
+            name: {{.Values.migrator.name}}-migrations
+

@@ -1,0 +1,4 @@
+1. Get the application URL by running these commands:
+  export NODE_PORT={{ .Values.server.nodePort }}
+  echo "gRPC exposed on NodePort ${NODE_PORT}"
+

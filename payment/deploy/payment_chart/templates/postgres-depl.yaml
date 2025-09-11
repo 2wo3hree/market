@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{.Values.postgres.name}}-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{.Values.postgres.name}}
+  template:
+    metadata:
+      labels:
+        app: {{.Values.postgres.name}}
+    spec:
+      containers:
+        - name: {{.Values.postgres.name}}
+          image: "{{ .Values.postgres.image.repository }}:{{ .Values.postgres.image.tag }}"
+          imagePullPolicy: {{ .Values.postgres.image.pullPolicy }}
+          env:
+            - name: POSTGRES_DB
+              value: payment
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+          ports:
+            - containerPort: {{.Values.postgres.port}}
+          volumeMounts:
+            - mountPath: {{.Values.postgres.mountPath}}
+              name: postgres-data
+          resources:
+            limits:
+              cpu: {{.Values.postgres.resources.limits.cpu}}
+              memory: {{.Values.postgres.resources.limits.memory}}
+            requests:
+              cpu: {{.Values.postgres.resources.requests.cpu}}
+              memory: {{.Values.postgres.resources.requests.memory}}
+      volumes:
+        - name: postgres-data
+          persistentVolumeClaim:
+            claimName: {{.Values.postgres.name}}-pvc
+

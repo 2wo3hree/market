@@ -1,0 +1,53 @@
+server:
+  name: payment-server
+  version: v1
+  app_debug: true
+  log_level: info
+  port: 50052
+  host: payment
+  type: grpc
+  nodePort: 30552
+  image:
+    repository: gon4arov/payment-server
+    tag: latest
+    pullPolicy: Always
+  resources:
+    limits:
+      cpu: "1"
+      memory: "512Mi"
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+  observability:
+    trace_timeout: "5s"
+    metrics_timeout: "10s"
+
+postgres:
+  name: postgres
+  port: 5432
+  cluster_ip_port: 5432
+  image:
+    repository: postgres
+    tag: 15-alpine
+    pullPolicy: IfNotPresent
+  resources:
+    limits:
+      cpu: "0.5"
+      memory: "1Gi"
+    requests:
+      cpu: "0.5"
+      memory: "1Gi"
+  mountPath: /var/lib/postgresql/data
+  storageSize: "1Gi"
+  accessMode: ReadWriteOnce
+
+migrator:
+  dependsOn:
+    - postgres-depl
+  name: migrator
+  image:
+    name: ghcr.io/kukymbr/goose-docker
+    tag: 3.22.1
+  migrations_path: ./migrations
+  driver: postgres
+
