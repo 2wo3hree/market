@@ -26,7 +26,7 @@ func main() {
 
 	// Создаем логгер
 	logger := logs.NewLogger(cfg, zapcore.AddSync(os.Stdout))
-
+	//
 	// инициализация БД
 	db, err := dbtools.NewClient(context.Background(), cfg.DatabaseURI)
 	if err != nil {

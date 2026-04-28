@@ -1,141 +1,134 @@
-# HTTP-API
+# 🚀 Market Flow System v2
 
-Сервис, предоставляющий API для взаимодействия с сервисами Market Flow по RPC(gRPC) протоколу
-- --
-Для запуска приложения требуется запустить поочерёдно:
-- auth
-- catalog
-- orders
-- store
-- supplier
-- warehouse
-- --
-- payment
-- pubsub
-- notification
-- --
-- httpapi
-- --
+<p align="center">
+  <img src="https://img.shields.io/badge/Architecture-Microservices-orange?style=for-the-badge" alt="Architecture">
+  <img src="https://img.shields.io/badge/Language-Go-blue?style=for-the-badge&logo=go" alt="Language">
+  <img src="https://img.shields.io/badge/Protocols-gRPC%20%26%20REST-green?style=for-the-badge" alt="Protocols">
+  <img src="https://img.shields.io/badge/Database-PostgreSQL-336791?style=for-the-badge&logo=postgresql" alt="Database">
+</p>
 
-## Локальный запуск в контейнере
+---
 
-### Для локального запуска системы необходимо выполнить следующий действия:
+## 🌟 Introduction
 
-Проверить существующие SSH-ключи (лежат в .ssh)
-```bash
-cd home
-ls -al ~/.ssh
-cat id_rsa.pub
+**Market Flow System v2** is a professional-grade microservices ecosystem designed for modern e-commerce. Built with a focus on high availability, strict typing via gRPC, and seamless scalability, this system handles everything from product catalogs to complex order processing and notifications.
+
+## ✨ Key Features
+
+- **⚡ High Performance**: Low-latency internal communication using gRPC.
+- **🔌 API Gateway**: Unified entry point for external clients with gRPC-Gateway (REST support).
+- **🛡️ Secure Auth**: Dedicated authentication and identity management service.
+- **📦 Distributed Catalog**: Efficient product and category management with PostgreSQL.
+- **🔔 Real-time Notifications**: Multi-channel notification system for user engagement.
+- **🏗️ Dockerized**: Fully containerized environment for consistent deployment.
+- **📜 Auto-generated Docs**: Integrated Swagger/OpenAPI documentation.
+
+---
+
+## 🏗 System Architecture
+
+The system utilizes a **Hexagonal Architecture** within services and a **Choreography/Orchestration** pattern for inter-service communication.
+
+```mermaid
+graph TD
+    Client[Web/Mobile Client] -->|REST/JSON| Gateway[HTTP-API Gateway]
+    Gateway -->|gRPC| Auth[Auth Service]
+    Gateway -->|gRPC| Catalog[Catalog Service]
+    Gateway -->|gRPC| Orders[Orders Service]
+    Gateway -->|gRPC| Store[Store Service]
+    
+    Catalog --> DB1[(PostgreSQL)]
+    Orders --> DB2[(PostgreSQL)]
+    
+    Orders -.->|Events| PubSub[Pub/Sub Service]
+    PubSub -.-> Notification[Notification Service]
 ```
 
-Копировать ключ, использовать его.
+---
 
-Иначе - сгенерировать новый ключ 
+## 🛠 Tech Stack
+
+| Component | Technology |
+| :--- | :--- |
+| **Backend** | [Go (Golang)](https://go.dev/) |
+| **Inter-service** | [gRPC](https://grpc.io/) & [Protobuf](https://developers.google.com/protocol-buffers) |
+| **API Gateway** | [gRPC-Gateway](https://github.com/grpc-ecosystem/grpc-gateway) |
+| **Persistence** | [PostgreSQL 15](https://www.postgresql.org/) |
+| **Migrations** | [Goose](https://github.com/pressly/goose) |
+| **DevOps** | [Docker](https://www.docker.com/), [Docker Compose](https://docs.docker.com/compose/) |
+
+---
+
+## 🚦 Getting Started
+
+### 1️⃣ Prerequisites
+- **Go** (1.21+)
+- **Docker & Docker Compose**
+- **Git** (configured with SSH for Kata Academy)
+
+### 2️⃣ Installation
 ```bash
-ssh-keygen
-cd .ssh
-ls -la
-cat id_rsa.pub
-```
-Копировать ключ, использовать его.
-
-### Добавить публичный ключ в https://studentgit.kata.academy/ 
-Проект --> User Settings --> SSH Keys --> Вставить ключ --> Дать название
-
-### Клонировать сервисы:
-Перейти в папку проекта market_system
-```bash
+# Clone the repository
 git clone ssh://git@studentgit.kata.academy/o.mukhamadullina/market_system_2.git
+cd market_system_2
+
+# Create the shared network
+docker network create market_network
 ```
 
-### Запустить сервисы:
+### 3️⃣ Running Services
+To start the system, launch the services in the following order:
+1. **Infrastructure**: `catalog`, `auth`, `orders`, `store`, `supplier`, `warehouse`
+2. **Support**: `payment`, `pubsub`, `notification`
+3. **Gateway**: `httpapi`
 
-Создать сеть:
+Example for one service:
 ```bash
-sudo docker network create market_network
+cd catalog
+docker compose up -d --build
 ```
 
-Поочередно запустить контейнеры:
+---
+
+## 📖 API & Development
+
+### 🔗 Useful Links
+- **Swagger Documentation**: [http://127.0.0.1:8080/swagger/index.html](http://127.0.0.1:8080/swagger/index.html)
+- **Local Testing**: Explore `.http` files in the `/requests` folder.
+
+### 🔨 Development Commands
+**Generate gRPC Code:**
 ```bash
-cd <service name>
-docker compose up
-// docker compose up --build catalog
+cd tools/pkg
+protoc -I . catalog/catalog.proto --go_out=./gen --go-grpc_out=./gen
 ```
 
-### Тестирование сервисов с помощью Golang Plugin HTTP Client:
-
-```bash
-cd requests
-cp http-client.env.example.json http-client.env.json 
-```
-
-```
-Открыть <service name>.http
-Выбрать Environment (сверху) run with local
-Запустить поочерёдно запросы
-Изменения для локального тестирования можно вносить в http-client.env.json 
-Эти изменения коммититься в git не будут.
-```
-
-# Генерация сваггер документации:
+**Generate Swagger:**
 ```bash
 cd httpapi
 make swagger-gw
 ```
-посмотреть документацию http://127.0.0.1:8080/swagger/index.html
 
-# Примеры запросов для интеграционного тестирования сущности:
-создать категорию:
-```bash
-curl -X PUT http://127.0.0.1:8080/v1/catalog/category/ -H 'Content-Type:application/json' -d '{"name":"toys", "parent_id":0, "description":"some text"}'
-```
+---
 
-получить категорию:
-```bash
-curl -X GET http://127.0.0.1:8080/v1/catalog/category/1 -H 'Content-Type:application/json'
-```
-
-получить список категорий по фильтру:
-```bash
-curl -X POST http://127.0.0.1:8080/v1/catalog/category/search -H 'Content-Type:application/json' -d '{"name":"toys"}'
-```
-
-обновить информацию о категории:
-```bash
-curl -X PUT http://127.0.0.1:8080/v1/catalog/category/1 -H 'Content-Type:application/json' -d '{"description":"test test"}'
-```
-
-удалить категорию:
-```bash
-curl -X DELETE http://127.0.0.1:8080/v1/catalog/category/1 -H 'Content-Type:application/json'
-```
-
-
-# Работа с gRPC:
-
-### Установка:
+## 📂 Project Structure
 
 ```bash
-go install \
-   github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway \
-   github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2 \
-   google.golang.org/protobuf/cmd/protoc-gen-go \
-   google.golang.org/grpc/cmd/protoc-gen-go-grpc
+.
+├── auth/           # Identity & Permissions
+├── catalog/        # Products, Categories & Inventory
+├── httpapi/        # REST API Gateway
+├── orders/         # Order Lifecycle Management
+├── payment/        # Payment Integrations
+├── pubsub/         # Event-driven Messaging
+├── requests/       # Pre-configured API tests
+└── tools/          # Proto definitions & Shared utils
 ```
 
-### Генерация proto в tools:
-```bash
-cd tools/pkg
-protoc -I catalog catalog/catalog.proto --go_out=./catalog/grpc/gen --go_opt=paths=source_relative --go-grpc_out=./catalog/grpc/gen --go-grpc_opt=paths=source_relative
-```
+---
 
-
-# Стандартные рекомендации по работе с проектом
-```bash
-cd existing_repo
-git remote add origin https://studentgit.kata.academy/o.mukhamadullina/market_system_2.git
-git branch -M main
-git push -uf origin main
-```
-
-
+<p align="center">
+  Developed as part of the <b>Market Flow Ecosystem</b>.
+  <br>
+  <sub>"Building the future of e-commerce, one microservice at a time."</sub>
+</p>

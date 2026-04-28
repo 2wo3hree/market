@@ -5,28 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="03299a52-36ba-4268-9b35-d7e6a75206dd" name="Changes" comment="change README.md">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/httpRequests/http-client.cookies" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/httpRequests/http-client.cookies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/httpRequests/http-requests-log.http" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/httpRequests/http-requests-log.http" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/auth/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/auth/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/auth/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/auth/go.sum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/catalog/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/catalog/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/httpapi/internal/server/server.go" beforeDir="false" afterPath="$PROJECT_DIR$/httpapi/internal/server/server.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/orders/.env" beforeDir="false" afterPath="$PROJECT_DIR$/orders/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/orders/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/orders/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/orders/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/orders/go.sum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/payment/.env" beforeDir="false" afterPath="$PROJECT_DIR$/payment/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/payment/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/payment/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/store/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/store/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/store/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/store/go.sum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/supplier/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/supplier/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/supplier/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/supplier/go.sum" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/warehouse/go.mod" beforeDir="false" afterPath="$PROJECT_DIR$/warehouse/go.mod" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/warehouse/go.sum" beforeDir="false" afterPath="$PROJECT_DIR$/warehouse/go.sum" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/payment/cmd/api/main.go" beforeDir="false" afterPath="$PROJECT_DIR$/payment/cmd/api/main.go" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,12 +66,13 @@
     &quot;git-widget-placeholder&quot;: &quot;MAR2-7&quot;,
     &quot;go.import.settings.migrated&quot;: &quot;true&quot;,
     &quot;go.sdk.automatically.set&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;//wsl.localhost/Ubuntu/home/olga/dop/market_system_2/catalog&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/konstantingoncarov&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;rest.client.default.execution.environment&quot;: &quot;local&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;settings.editor.splitter.proportion&quot;: &quot;0.27373737&quot;
   },
   &quot;keyToStringList&quot;: {
     &quot;DatabaseDriversLRU&quot;: [
@@ -105,25 +86,32 @@
       <recent name="\\wsl.localhost\Ubuntu\home\olga\dop\market_system_2\requests" />
     </key>
   </component>
-  <component name="RunManager" selected="HTTP Request.payment | Item payment">
-    <configuration name="payment | Delete item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Delete item payment" index="8" runType="Run single request">
+  <component name="RunManager" selected="HTTP Request.payment | #1">
+    <configuration name="payment | Delete item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" index="8" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="payment | Item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Item payment" index="2" runType="Run single request">
+    <configuration name="payment | Search payment castom filter" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" index="3" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="payment | Search payment castom filter" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Search payment castom filter" index="3" runType="Run single request">
+    <configuration name="payment | Update item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" index="7" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="payment | Update item payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Update item payment" index="7" runType="Run single request">
+    <configuration name="payment | Update type payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" index="5" runType="Run single request">
       <method v="2" />
     </configuration>
-    <configuration name="payment | Update type payment" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/requests/payment.http" executionIdentifier="Update type payment" index="5" runType="Run single request">
+    <configuration name="payment | #1" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" environment="&lt;No Environment&gt;" path="$PROJECT_DIR$/requests/payment.http" runType="Run single request">
       <method v="2" />
     </configuration>
+    <list>
+      <item itemvalue="HTTP Request.payment | Delete item payment" />
+      <item itemvalue="HTTP Request.payment | #1" />
+      <item itemvalue="HTTP Request.payment | Search payment castom filter" />
+      <item itemvalue="HTTP Request.payment | Update item payment" />
+      <item itemvalue="HTTP Request.payment | Update type payment" />
+    </list>
     <recent_temporary>
       <list>
-        <item itemvalue="HTTP Request.payment | Item payment" />
+        <item itemvalue="HTTP Request.payment | #1" />
         <item itemvalue="HTTP Request.payment | Delete item payment" />
         <item itemvalue="HTTP Request.payment | Update item payment" />
         <item itemvalue="HTTP Request.payment | Update type payment" />
